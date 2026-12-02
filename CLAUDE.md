@@ -18,7 +18,7 @@ Implementar uma central local de estudos de inglês, de uso pessoal, com quatro 
 
 ## Leitura obrigatória e prioridade
 
-Leia `docs/ARCHITECTURE.md`, `docs/CONTENT_FORMAT.md` e `docs/ROADMAP.md` antes de codificar. Leia `docs/AUDIO.md` para tarefas de áudio. Para cada módulo, leia seu arquivo em `docs/modules/`, o schema correspondente e o exemplo. `references/` contém as auditorias de origem; consulte quando precisar de detalhes, sem copiar a arquitetura proprietária. As auditorias têm lacunas e não são requisitos normativos. As decisões fixas prevalecem. Divergências entre schema e documentação devem ser resolvidas explicitamente antes de publicar uma mudança; não altere unilateralmente o contrato.
+Leia `docs/ARCHITECTURE.md`, `docs/CONTENT_FORMAT.md` e `docs/ROADMAP.md` antes de codificar. Leia `docs/AUDIO.md` para tarefas de áudio. Leia `docs/DESIGN.md` antes de qualquer tarefa de tela, template ou CSS; ele é o padrão visual de todos os módulos. Para cada módulo, leia seu arquivo em `docs/modules/`, o schema correspondente e o exemplo. `references/` contém as auditorias de origem; consulte quando precisar de detalhes, sem copiar a arquitetura proprietária. As auditorias têm lacunas e não são requisitos normativos. As decisões fixas prevalecem. Divergências entre schema e documentação devem ser resolvidas explicitamente antes de publicar uma mudança; não altere unilateralmente o contrato.
 
 ## Procedimento de trabalho
 
