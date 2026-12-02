@@ -29,6 +29,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+from tools.audio_index import apply_pron  # noqa: E402  (compartilhado com tools.audio_batch)
+
 SAMPLES = [
     {
         "id": "smoke_en_am_michael",
@@ -52,9 +54,6 @@ SAMPLES = [
         "pron": {},
     },
 ]
-
-STRESS = str.maketrans("", "", "ˈˌ")
-
 
 def block_network() -> None:
     def _refuse(*_a, **_k):
@@ -90,26 +89,6 @@ def peak_rss_mb() -> float:
     psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(PMC), wintypes.DWORD]
     psapi.GetProcessMemoryInfo(k32.GetCurrentProcess(), ctypes.byref(pmc), pmc.cb)
     return pmc.PeakWorkingSetSize / (1024 * 1024)
-
-
-def apply_pron(tokenizer, text: str, g2p_lang: str, pron: dict[str, str]) -> tuple[str, int]:
-    """Fonemiza o texto e troca a leitura padrão de cada palavra de `pron`.
-
-    Compara sem marcas de acento tônico, porque o espeak-ng pode rebaixar o
-    acento dentro da frase. Retorna (fonemas, número de substituições).
-    """
-    phonemes = tokenizer.phonemize(text, g2p_lang)
-    total = 0
-    for word, forced in pron.items():
-        default = tokenizer.phonemize(word, g2p_lang).translate(STRESS)
-        parts = re.split(r"(\s+)", phonemes)
-        for i, part in enumerate(parts):
-            m = re.fullmatch(r"([^\w]*)(.+?)([.,;:!?…]*)", part)
-            if m and m.group(2).translate(STRESS) == default:
-                parts[i] = m.group(1) + forced + m.group(3)
-                total += 1
-        phonemes = "".join(parts)
-    return phonemes, total
 
 
 def main(argv: list[str] | None = None) -> int:

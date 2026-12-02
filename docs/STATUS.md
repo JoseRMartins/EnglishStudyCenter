@@ -1,7 +1,62 @@
 # STATUS
 
 ## Etapa atual
-Etapa 1 (núcleo) **concluída** em 02/12/2026: critérios de aceite do ROADMAP cobertos por testes automáticos (106 passed) e doctor sem falhas. Próximo passo: etapa 2 (áudio em lote), somente a pedido do usuário.
+Etapa 2 (áudio em lote) **implementada e testada** em 02/12/2026: critérios automáticos do ROADMAP cobertos (127 passed), doctor sem falhas, lote de teste EN/PT real gerado com retomada após interrupção. **Pendente do usuário:** ouvir `staging/guided_audio/teste-etapa2/review.html` e aprovar. Próximo passo depois da aprovação: etapa 3 (Guided Audio), somente a pedido do usuário.
+
+## Etapa 2 — Áudio em lote (02/12/2026)
+
+### O que foi implementado
+| Item | Arquivos |
+|---|---|
+| CLI de lote: um ou mais pacotes, `--dry-run` (conta e estima), `--review`, `--cache`; rede bloqueada no processo; modelo carregado só se houver clipe a sintetizar | `tools/audio_batch.py` |
+| Presets e `en_any` (sha256 do texto mod 8, ordem de `config/audio.json`), hash canônico de entrada, `apply_pron` (movido do smoke test, que agora o importa) | `tools/audio_index.py`, `tools/smoke_audio.py` |
+| Síntese: uma sessão ONNX CPU (intra-op 2, inter-op 1), velocidade 1.0, `pron` → fonemas com `is_phonemes=True` (falha se a palavra não for encontrada) | `KokoroSynth` |
+| Encoding: WAV temporário (soundfile) → FFmpeg `loudnorm=I=-16:TP=-1.5:LRA=11` → MP3 mono 24 kHz 64 kbps; troca atômica; WAV apagado | `encode_mp3`, `synthesize_clip` |
+| Índice `audio_build.json` (`schema_version` 1, `assets` com `input_sha256`, `file_sha256`, `duration_ms`, `file`; mais `generator` e `encoding_profile` informativos) gravado depois de **cada** clipe (temporário + `fsync` + replace) | `save_index` |
+| Pular válidos: mesmo ID + mesmo hash de entrada + arquivo com o mesmo SHA-256 → não sintetiza nem carrega o modelo | `plan` |
+| Reaproveitar: hash igual a outro clipe do lote vira cópia; cache por conteúdo em `staging/_audio_cache/<input_sha256>.mp3/.json` (frases fixas e instruções geram uma vez entre pacotes/capítulos) | `plan`, `copy_from_cache`, `save_to_cache` |
+| Retomada: índice parcial guarda só o concluído; ao reiniciar apaga a pasta de trabalho `.audio_work/`, ignora trava órfã (`msvcrt.locking`, solta quando o processo morre) e regenera MP3 truncado/alterado. Dois lotes no mesmo pacote ao mesmo tempo são recusados | `PackageLock`, `run_batch` |
+| Órfãos: IDs que saíram do mapa `audio` são removidos do índice e de `audio/` | `prune_orphans` |
+| Checagens: ffprobe (mp3, mono, 24 kHz, duração), silêncio (pico < 0,01) = falha fora do índice, ms/caractere fora de 35–110 = suspeito, diferença síntese × MP3 > 200 ms = suspeito | `_check_and_measure`, `synthesize_clip` |
+| `review.html` (um por execução: no pacote, ou `--review` para vários pacotes de um capítulo) com uma amostra de cada voz, todos os itens com `pron`, com heterônimo, instruções PT (papel `instruction`), suspeitos e falhas; fonemas, voz resolvida, ms/car. e data de geração por clipe; `review.json` com todos os detalhes e tempos | `write_review` |
+| Testes | `tests/test_audio_batch.py` (21), `tests/fixtures/etapa2_lote_teste.json` |
+
+Pausas continuam sendo eventos do player; nada de silêncio sintetizado. O app web não importa `audio_batch` (teste).
+
+### Lote de teste real (EN/PT)
+Pacote `staging/guided_audio/teste-etapa2` (cópia de `tests/fixtures/etapa2_lote_teste.json`): 14 itens de áudio, frases criadas pelo Claude para testar o motor (material derivado, não são do livro), fonte fictícia com hash de zeros, portanto **não publicável** de propósito. Cobre as 8 vozes EN aprovadas (6 via `en_any`, `am_michael` via `en_teacher`, `am_fenrir` por nome), `pm_alex` via `pt_teacher`, `pron` de `read` no passado, `read` no presente sem `pron`, número por extenso em PT e um texto repetido em outro ID.
+
+| Comando | Resultado |
+|---|---|
+| `.\.venv\Scripts\python.exe -m tools.audio_batch staging\guided_audio\teste-etapa2 --dry-run` | 14 clipes, 13 a sintetizar, 402 caracteres, estimativa ~41 s |
+| mesmo comando sem `--dry-run`, **processo morto à força** (Stop-Process) depois do 4º clipe | índice com 4 assets; sobraram `.audio_work/` e `.audio_batch.lock` |
+| mesmo comando de novo (retomada) | 4 já prontos, 1 duplicado (`read_answer` = `read_past`), 9 sintetizados, 0 falhas, 0 suspeitos; 51,3 s no total (modelo 3,1 s, síntese 38,8 s, RTF 1,96); pico de RAM 483 MB; restos removidos |
+| mesmo comando de novo | 14 já prontos em 0,4 s, sem carregar o modelo; arquivos intactos |
+| `.\.venv\Scripts\python.exe -m tools.validate staging\guided_audio\teste-etapa2 --ready` | MP3, índice, hashes, encoding e durações sem erro; único erro: fonte fictícia `books/_teste/etapa2.txt` (esperado); avisos: `read_present` sem `pron` (intencional) e `tom` fora do léxico |
+| Navegador (pasta servida em 127.0.0.1 só para o teste) | os 30 players do `review.html` carregaram, durações iguais às do índice |
+
+Fonemas: `read_past` = `aɪ ɹˈɛd ðə nˈuːz jˈɛstɚdˌeɪ.` (1 troca de `pron`); `read_present` = `aɪ ɹˈiːd ðə nˈuːz ˈɛvɹi mˈɔːɹnɪŋ.` Tempos por clipe (síntese → áudio): de 2,6 s → 2,0 s (`fenrir_hi`) a 5,1 s → 3,0 s (`pt_numbers`); 52–81 ms/caractere. RTF 1,96 nesta execução (inclui aquecimento da sessão em frases curtas); a estimativa do `--dry-run` usa 0,095 s/caractere da etapa 0 e subestimou ~25%.
+
+### Critérios de aceite da etapa 2
+| Critério | Evidência |
+|---|---|
+| Lote de teste EN/PT | lote real acima; `test_batch_generates_valid_package_and_review` (pacote passa em `--ready`) |
+| "I read the news yesterday" com `pron` sai /ɹˈɛd/ | lote real (`read_past`); `test_real_kokoro_read_past_with_pron` (Kokoro de verdade, processo da CLI com rede bloqueada, confere fonemas e `--ready`) |
+| Repetir pula itens válidos | lote real (0,4 s); `test_repeat_skips_valid_items_without_loading_model` (modelo nem é carregado, arquivos não mudam) |
+| Alteração de texto/voz regenera só o necessário | `test_change_regenerates_only_that_clip` (texto, voz PT, voz EN, `pron`: só aquele clipe, os outros MP3 byte a byte iguais); `test_text_change_without_rerun_blocks_ready`; `test_removed_audio_is_pruned` |
+| Arquivo faltante impede publicação | `test_missing_file_blocks_publication_and_is_regenerated` (`--ready` e `publish` recusam; o lote regenera só ele e a publicação passa) |
+| Retomada após interrupção | lote real morto com Stop-Process; `test_resume_after_interruption` (Ctrl+C no 4º clipe: índice parcial, `--ready` recusa, retomada sintetiza só o restante); `test_resume_after_hard_kill_leftovers` |
+| Extras | duplicados sintetizados uma vez, cache entre pacotes, um review para vários pacotes, clipe silencioso falha, pacote inválido recusado antes de carregar o modelo, lote concorrente recusado, `--dry-run` não grava nada, `en_any` estável e só com vozes aprovadas |
+
+### Comandos e resultados finais
+| Comando | Resultado |
+|---|---|
+| `.\.venv\Scripts\python.exe -m tools.doctor --hash` | 0 falhas, 0 avisos |
+| `.\.venv\Scripts\python.exe -m pytest -q` | **127 passed** em 223 s (9 etapa 0 + 97 etapa 1 + 21 etapa 2) |
+
+### Pendências da etapa 2
+1. **Usuário:** abrir `staging\guided_audio\teste-etapa2\review.html` no navegador (duplo clique) e ouvir; dizer ao Claude os IDs com problema. É a aprovação sonora exigida antes de usar o lote em conteúdo real.
+2. Decisão registrada: `audio_batch` exige validação estrutural (não `--draft`), para o lote de teste rodar sem fonte real; o fluxo normal continua `validate --draft` → `audio_batch` → `validate --ready` → `publish`.
 
 ## Etapa 1 — Núcleo (02/12/2026)
 

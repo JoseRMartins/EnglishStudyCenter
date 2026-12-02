@@ -1,0 +1,203 @@
+{
+ "schema_version": 1,
+ "module": "guided_audio",
+ "id": "teste-etapa2",
+ "revision": 1,
+ "title": "Teste da etapa 2 — lote de áudio (material derivado; não publicar)",
+ "source": {
+  "kind": "book_txt",
+  "file": "books/_teste/etapa2.txt",
+  "scope": "Lote de teste do motor de áudio; frases criadas pelo Claude, não são do livro",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "audio": {
+  "inst_listen": {
+   "text": "Listen and repeat.",
+   "lang": "en-US",
+   "voice": "en_teacher"
+  },
+  "read_past": {
+   "text": "I read the news yesterday.",
+   "lang": "en-US",
+   "voice": "en_teacher",
+   "pron": {
+    "read": "ɹˈɛd"
+   }
+  },
+  "read_present": {
+   "text": "I read the news every morning.",
+   "lang": "en-US",
+   "voice": "en_teacher"
+  },
+  "pt_instr": {
+   "text": "Agora, diga em inglês.",
+   "lang": "pt-BR",
+   "voice": "pt_teacher"
+  },
+  "pt_cue": {
+   "text": "Eu li as notícias ontem.",
+   "lang": "pt-BR",
+   "voice": "pt_teacher"
+  },
+  "read_answer": {
+   "text": "I read the news yesterday.",
+   "lang": "en-US",
+   "voice": "en_teacher",
+   "pron": {
+    "read": "ɹˈɛd"
+   }
+  },
+  "pt_numbers": {
+   "text": "Esta aula tem três blocos e dura quinze minutos.",
+   "lang": "pt-BR",
+   "voice": "pt_teacher"
+  },
+  "any_help": {
+   "text": "Can you help me, please?",
+   "lang": "en-US",
+   "voice": "en_any"
+  },
+  "any_friends": {
+   "text": "We visited our friends last Sunday.",
+   "lang": "en-US",
+   "voice": "en_any"
+  },
+  "any_chairs": {
+   "text": "There are two chairs next to the desk.",
+   "lang": "en-US",
+   "voice": "en_any"
+  },
+  "any_clean": {
+   "text": "I always clean up my desk after work.",
+   "lang": "en-US",
+   "voice": "en_any"
+  },
+  "any_brother": {
+   "text": "I visited my brother last week.",
+   "lang": "en-US",
+   "voice": "en_any"
+  },
+  "any_week": {
+   "text": "I visited our friends last week.",
+   "lang": "en-US",
+   "voice": "en_any"
+  },
+  "fenrir_hi": {
+   "text": "Hi! My name is Tom. Nice to meet you.",
+   "lang": "en-US",
+   "voice": "am_fenrir"
+  }
+ },
+ "objectives": [
+  "Conferir vozes, pron e instruções em português do lote de áudio."
+ ],
+ "blocks": [
+  {
+   "id": "b_teste",
+   "title": "Lote de teste",
+   "tracks": [
+    {
+     "id": "t_repeat",
+     "title": "Listen and repeat (pron de read no passado)",
+     "events": [
+      {
+       "type": "play",
+       "audio_id": "inst_listen",
+       "role": "instruction"
+      },
+      {
+       "type": "play",
+       "audio_id": "read_past",
+       "role": "model"
+      },
+      {
+       "type": "pause",
+       "seconds": 3
+      },
+      {
+       "type": "play",
+       "audio_id": "read_past",
+       "role": "model"
+      }
+     ]
+    },
+    {
+     "id": "t_translate",
+     "title": "Diga em inglês (texto repetido em outro ID: deve virar cópia, não nova síntese)",
+     "events": [
+      {
+       "type": "play",
+       "audio_id": "pt_instr",
+       "role": "instruction"
+      },
+      {
+       "type": "play",
+       "audio_id": "pt_cue",
+       "role": "cue"
+      },
+      {
+       "type": "pause",
+       "seconds": "auto"
+      },
+      {
+       "type": "play",
+       "audio_id": "read_answer",
+       "role": "answer"
+      }
+     ]
+    },
+    {
+     "id": "t_voices",
+     "title": "Vozes: en_any (as oito vozes EN), voz direta e read no presente (sem pron)",
+     "events": [
+      {
+       "type": "play",
+       "audio_id": "pt_numbers",
+       "role": "instruction"
+      },
+      {
+       "type": "play",
+       "audio_id": "read_present",
+       "role": "model"
+      },
+      {
+       "type": "play",
+       "audio_id": "any_help",
+       "role": "model"
+      },
+      {
+       "type": "play",
+       "audio_id": "any_friends",
+       "role": "model"
+      },
+      {
+       "type": "play",
+       "audio_id": "any_chairs",
+       "role": "model"
+      },
+      {
+       "type": "play",
+       "audio_id": "any_clean",
+       "role": "model"
+      },
+      {
+       "type": "play",
+       "audio_id": "any_brother",
+       "role": "model"
+      },
+      {
+       "type": "play",
+       "audio_id": "any_week",
+       "role": "model"
+      },
+      {
+       "type": "play",
+       "audio_id": "fenrir_hi",
+       "role": "model"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
