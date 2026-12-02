@@ -150,6 +150,8 @@ O `.venv` depende de `.tools/python312/`; não apagar essa pasta.
 | Anki | Uso só no PC; importação do histórico na última etapa | Usuário |
 | Agendamento de cartões | FSRS (`fsrs`) | Proposta do Claude, revisável |
 | Uso | Só no PC; sem celular, sem exportação de aula em MP3 único | Usuário |
+| Geração de conteúdo | Por capítulo, sob demanda, no ritmo do estudo: Guided Audio + Interactive Practice + Flashcards do capítulo; Grammar Lab à parte, por tópico da grade | Usuário, 02/12/2026 |
+| Repositório GitHub | Privado; `sources/` versionado | Usuário, 02/12/2026 |
 
 ## Achados do teste de síntese
 

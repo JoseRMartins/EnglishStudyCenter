@@ -6,6 +6,8 @@ Estilo Anki simplificado: frase EN de um lado e PT-BR do outro, ambas com áudio
 
 ## Importação inicial (somente conteúdo)
 
+- Importar **um capítulo por vez**, quando o usuário pedir o capítulo (`CLAUDE.md`, "Geração por capítulo"). Um baralho por capítulo, ID `w2-c05` / `w4-c07`. Nunca importar e sintetizar todos os capítulos de uma vez.
+
 - Fontes reais em `sources/anki/` (cópia de 02/12/2026; nunca alterar):
   - `W4/<capítulo>/anki_PT_EN*.csv` + `anki_EN_PT.csv` (caps 5–10): uma nota por linha, separador ` ; ` com espaços, sem cabeçalho. Prefixos a remover: `Como eu falo: ` (frente PT) e `Traduza: ` (frente EN). O par de arquivos vira UM cartão com duas direções; casar pelas frases normalizadas (NFC, trim) e nunca duplicar. Nomes com ` (1)` são o mesmo arquivo, não versões diferentes.
   - `W4/w4_*_Cap1..4.txt`: só frases EN, uma por linha. O PT dessas frases está nos `.apkg`.

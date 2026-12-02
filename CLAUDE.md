@@ -31,7 +31,34 @@ Leia `docs/ARCHITECTURE.md`, `docs/CONTENT_FORMAT.md` e `docs/ROADMAP.md` antes 
 7. Construa em `staging/`, valide o conjunto e gere a playlist de revisão para o usuário ouvir; publique somente depois de passar e, em pacote com vozes ou `pron` novos, depois da aprovação do usuário. Se falhar, mantenha a versão anterior. Nunca sobrescreva fontes. Não mexa em `data/` ou histórico do Anki ao renovar exercícios.
 8. Rode testes relevantes, registre comandos, resultados, falhas e etapa em `docs/STATUS.md`. Não declare concluído com placeholders, áudio ausente, botões falsos ou testes não executados. Se houver um bloqueio, informe exatamente qual e como reproduzir.
 
-## Pedidos de geração depois de implementado
+## Geração por capítulo (fluxo principal de uso)
+
+O conteúdo é gerado sob demanda, um capítulo por vez, no ritmo do estudo do usuário. Nunca gerar o livro inteiro de uma vez: custa horas de síntese neste PC e muito contexto.
+
+Pedido típico: `Hoje vamos estudar o capítulo 5 do W2` ou `Gerar capítulo 5 do W2`.
+
+| Livro | Capítulo N | Lições | Pasta em `sources/books/` |
+|---|---|---|---|
+| W2 | 1 Food & Drink, 2 Languages & Countries, 3 Personal Information & Routine, 4 Lifestyle & Weekly Planning, 5 Getting Around, 6 Studies - ideas & opinions, 7 Feelings & Professions, 8 Eating Out, 9 Going Shopping, 10 Hobbies & Traveling | 6(N-1)+1 a 6N | `W2/<nome do capítulo>/` |
+| W4 | 1 a 10 | 60+6(N-1)+1 a 60+6N | `W4/W4 Cap<N> - <nome>/` |
+
+Cada capítulo tem 3 arquivos `Lessons_XX-YY.txt`. O pedido gera, nesta ordem:
+
+1. **Guided Audio:** 1 aula por arquivo de lições (3 por capítulo). ID `w2-c05-l25-26`.
+2. **Interactive Practice:** 1 pacote por arquivo de lições (3 por capítulo). Mesmo padrão de ID.
+3. **Flashcards:** 1 baralho com as frases do capítulo, das fontes de `sources/anki/` daquele capítulo (`docs/modules/FLASHCARDS.md`). ID `w2-c05`.
+
+Regras:
+- Ler só os arquivos do capítulo alvo, `derived/lexicon.json`, a especificação do módulo e o STATUS. Não abrir outros capítulos nem `references/` sem necessidade.
+- Vocabulário permitido: lições até o fim do capítulo alvo (W2 inteiro conta como anterior ao W4). Palavras de capítulos futuros contam como "fora do léxico".
+- Pacote já publicado não é refeito, a menos que o usuário peça para regenerar.
+- Um único `audio_batch` para os pacotes do capítulo e um único `review.html` do capítulo. Antes de sintetizar, informar quantos clipes novos e a estimativa de tempo (RTF medido no STATUS).
+- Publicar os pacotes do capítulo só depois da aprovação do usuário no `review.html` quando houver voz, `pron` ou instrução PT nova; senão, publicar após `validate --ready`.
+- Registrar no STATUS a tabela de capítulos gerados (livro, capítulo, data, pacotes, clipes, tempo de síntese).
+
+**Grammar Lab fica fora desse fluxo.** Ele segue a grade, não os capítulos: `Gerar Grammar Lab do tópico 4.2.1`.
+
+## Outros pedidos de geração
 
 - `Gerar Guided Audio para sources/books/W4/Lessons_61-62.txt` → ler especificação e fonte, produzir somente o pacote desse módulo, sintetizar e validar.
 - `Gerar Interactive Practice para a mesma lição` → material independente, escopo idêntico, sem duplicar a experiência oral sequencial.
