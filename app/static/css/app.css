@@ -1,97 +1,290 @@
-/* English Study Center — CSS local, fontes do sistema, sem dependências. */
+/* English Study Center — padrão visual de docs/DESIGN.md.
+   Tudo local: fontes em ../fonts, ícones em ../icons/sprite.svg, ilustrações em ../img. */
+
+/* ---------- 2.1 Fontes ---------- */
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("../fonts/Fredoka-Variable.ttf") format("truetype");
+  font-weight: 300 700;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("../fonts/RobotoMono-Variable.ttf") format("truetype");
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+/* ---------- 2.2–2.4 Tokens ---------- */
 
 :root {
-  --bg: #f6f4ef;
-  --surface: #ffffff;
-  --ink: #1d1f24;
-  --muted: #5b606b;
-  --line: #dcd8cf;
-  --focus: #1a5fd0;
-  --warn-bg: #fff3d6;
-  --warn-ink: #6b4a00;
-  --ga: #b4462f;   /* Guided Audio */
-  --ip: #1f6f78;   /* Interactive Practice */
-  --fc: #6a4c93;   /* Flashcards */
-  --gl: #3d6b2f;   /* Grammar Lab */
-  --radius: 14px;
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-  line-height: 1.5;
+  --font-text: "Fredoka", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+
+  --menta-pastel: #D7F5E3;    --menta: #3DBE7A;    --menta-dark: #1E6B45;
+  --ceu-pastel: #DCEBFF;      --ceu: #4A90E2;      --ceu-dark: #1F4F8A;
+  --manteiga-pastel: #FFF4C7; --manteiga: #F2B705; --manteiga-dark: #7A5A00;
+  --pessego-pastel: #FFE2D1;  --pessego: #F28B5B;  --pessego-dark: #8A3E18;
+  --lilas-pastel: #ECE3FF;    --lilas: #8E6CEF;    --lilas-dark: #4B2F9E;
+  --rosa-pastel: #FFE0EC;     --rosa: #E8618C;     --rosa-dark: #8A2449;
+
+  --ink: #3A3550;
+  --muted: #9A93AD;
+  --line: #E6E4EE;
+  --bg-soft: #F6F5FA;
+  --surface: #FFFFFF;
+
+  /* Texto secundário legível: --muted (#9A93AD) só alcança 2,9:1 sobre branco,
+     então legendas e descrições usam este tom (6,4:1 no branco, 5,9:1 no fundo). */
+  --ink-soft: #625B78;
+
+  --sidebar-w: 96px;
+  --header-h: 64px;
+  --radius-card: 18px;
+  --press-ms: 120ms;
+  --sticker-shadow: 0 3px 0 rgba(58, 53, 80, .18);
+
+  /* Cor "do módulo" corrente. Na home e nas telas neutras vale --ink (seção 2.5). */
+  --c-pastel: var(--bg-soft);
+  --c-strong: var(--ink);
+  --c-dark: var(--ink);
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
-main { flex: 1; width: min(1080px, 100% - 2.5rem); margin: 0 auto; padding: 2rem 0 3rem; }
-main:focus { outline: none; }
+/* 2.4: cor fixa de cada módulo, usada pela página inteira (theme-*) ou por um cartão (mod-*). */
+.theme-guided_audio, .mod-guided_audio { --c-pastel: var(--ceu-pastel); --c-strong: var(--ceu); --c-dark: var(--ceu-dark); }
+.theme-interactive_practice, .mod-interactive_practice { --c-pastel: var(--lilas-pastel); --c-strong: var(--lilas); --c-dark: var(--lilas-dark); }
+.theme-flashcards, .mod-flashcards { --c-pastel: var(--rosa-pastel); --c-strong: var(--rosa); --c-dark: var(--rosa-dark); }
+.theme-grammar_lab, .mod-grammar_lab { --c-pastel: var(--manteiga-pastel); --c-strong: var(--manteiga); --c-dark: var(--manteiga-dark); }
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg-soft); }
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--bg-soft);
+}
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5rem; }
+h1 { font-size: 28px; font-weight: 700; }
+h2 { font-size: 22px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; color: var(--c-dark); }
 
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+p { margin: 0 0 1rem; }
 
-.skip { position: absolute; left: -999px; top: 0; background: var(--surface); padding: .5rem 1rem; }
-.skip:focus { left: 1rem; z-index: 10; }
+/* 2.5: foco visível, 3 px na cor forte do módulo (ou --ink), afastado 3 px. */
+:focus-visible { outline: 3px solid var(--c-strong); outline-offset: 3px; }
+.theme-home :focus-visible { outline-color: var(--ink); }
+#main:focus { outline: none; }
 
-.topbar {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem;
-  padding: 1rem max(1.25rem, (100% - 1080px) / 2);
-  border-bottom: 1px solid var(--line); background: var(--surface);
+code, kbd, samp, .literal { font-family: var(--font-mono); font-size: 15px; }
+code { background: var(--surface); border: 1px solid var(--line); padding: 0 .35em; border-radius: 6px; font-size: .9em; }
+
+.skip {
+  position: fixed; left: -999px; top: 8px; z-index: 100;
+  background: var(--surface); color: var(--ink); padding: 8px 16px;
+  border: 2px solid var(--ink); border-radius: 12px; font-weight: 600;
 }
-.brand { font-weight: 700; font-size: 1.1rem; text-decoration: none; letter-spacing: .01em; }
-.crumbs { color: var(--muted); font-size: .95rem; }
-.crumbs a { color: var(--muted); }
+.skip:focus { left: calc(var(--sidebar-w) + 16px); }
 
-.page-title { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 .25rem; line-height: 1.2; }
-.lead { color: var(--muted); margin: 0 0 2rem; font-size: 1.05rem; }
-.muted { color: var(--muted); }
+/* ---------- 4. Shell ---------- */
 
-/* Home: quatro cards grandes */
-.modules { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
-@media (min-width: 560px) { .modules { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .modules { grid-template-columns: repeat(4, 1fr); } }
+/* A barra lateral é navegação geral: Home fica sempre em --ink, em qualquer módulo. */
+.sidebar {
+  --c-pastel: var(--bg-soft); --c-strong: var(--ink); --c-dark: var(--ink);
+  position: fixed; inset: 0 auto 0 0; z-index: 20;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.side-list { list-style: none; margin: 0; padding: 12px 0; }
+.side-item {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 4px;
+  text-decoration: none; color: var(--ink);
+}
+.side-item:focus-visible { outline-offset: -3px; }
+.side-label { font-size: 12px; line-height: 1.2; font-weight: 500; }
+.side-item.is-active { background: var(--bg-soft); }
+.side-item.is-active::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+  width: 4px; background: var(--c-strong); border-radius: 4px 0 0 4px;
+}
+.side-item.is-active .side-label { font-weight: 700; }
+
+.appbar {
+  position: fixed; top: 0; right: 0; left: var(--sidebar-w); z-index: 10;
+  height: var(--header-h);
+  display: flex; align-items: center;
+  padding: 0 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.appbar-title { margin: 0; font-size: 22px; font-weight: 700; color: var(--ink); }
+
+.main-area {
+  margin-left: var(--sidebar-w);
+  padding-top: var(--header-h);
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+.main-inner {
+  flex: 1;
+  width: 100%; max-width: calc(1120px + 64px);
+  margin: 0 auto;
+  padding: 32px;
+}
+.foot {
+  max-width: calc(1120px + 64px); width: 100%; margin: 0 auto;
+  padding: 16px 32px 24px;
+  color: var(--ink-soft); font-size: 13px; text-align: center;
+}
+
+/* ---------- 3.3 Adesivo ---------- */
+
+.sticker {
+  flex: none;
+  display: inline-grid; place-items: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--c-strong);
+  color: #FFFFFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: var(--sticker-shadow);
+}
+.sticker-56 { width: 56px; height: 56px; }
+.sticker-24 { width: 24px; height: 24px; border-width: 2px; }
+.icon { display: block; width: 45%; height: 45%; fill: currentColor; }
+
+/* ---------- 3.1 Cartão apertável ---------- */
+
+.press {
+  display: block;
+  background: var(--surface);
+  border: 2px solid var(--c-strong);
+  border-bottom-width: 5px;
+  border-radius: var(--radius-card);
+  padding: 22px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--press-ms) ease, border-bottom-width var(--press-ms) ease;
+}
+a.press:hover { transform: translateY(-2px); }
+a.press:active { transform: translateY(3px); border-bottom-width: 2px; }
+
+/* ---------- 3.2 Pílula ---------- */
+
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px; font-weight: 700; line-height: 1.5;
+  letter-spacing: .06em; text-transform: uppercase;
+  background: var(--c-strong); color: #FFFFFF;
+}
+/* Variante suave: fundo pastel, texto escuro. */
+.pill-soft { background: var(--c-pastel); color: var(--c-dark); }
+/* Aviso (pêssego é reservada a retorno e aviso, seção 2.4). */
+.pill-warn { background: var(--pessego-pastel); color: var(--pessego-dark); box-shadow: inset 0 0 0 2px var(--pessego); }
+
+/* ---------- Títulos de página ---------- */
+
+.page-head { margin-bottom: 24px; }
+.page-head h1 { margin: 0 0 4px; }
+.lead { margin: 0; color: var(--ink-soft); font-size: 16px; }
+.muted { color: var(--ink-soft); }
+
+.crumbs { margin: 0 0 12px; font-size: 14px; color: var(--ink-soft); }
+.crumbs a { color: var(--c-dark); font-weight: 500; }
+.crumbs span[aria-hidden] { margin: 0 4px; }
+
+/* ---------- Home: grade 2×2 de módulos ---------- */
+
+.modules {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.modules > li { display: flex; }
+
 .module-card {
-  display: flex; flex-direction: column; gap: .5rem; height: 100%; min-height: 220px;
-  padding: 1.5rem; background: var(--surface); border: 1px solid var(--line);
-  border-top: 6px solid var(--accent); border-radius: var(--radius);
-  text-decoration: none; transition: transform .12s ease, box-shadow .12s ease;
+  flex: 1;
+  display: flex; flex-direction: column;
+  padding: 0;
+  overflow: hidden;
 }
-.module-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgb(0 0 0 / .08); }
-.module-guided_audio { --accent: var(--ga); }
-.module-interactive_practice { --accent: var(--ip); }
-.module-flashcards { --accent: var(--fc); }
-.module-grammar_lab { --accent: var(--gl); }
-.module-kicker { color: var(--accent); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
-.module-name { font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
-.module-desc { color: var(--muted); flex: 1; }
-.module-count { font-size: .95rem; font-weight: 600; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.card-art {
+  position: relative;
+  display: grid; place-items: center;
+  height: 168px;
+  background: var(--c-pastel);
+  border-bottom: 2px solid var(--c-strong);
+}
+.card-art img { display: block; width: auto; height: 150px; max-width: 100%; }
+.card-art .sticker { position: absolute; left: 22px; bottom: -28px; }
+.card-body {
+  flex: 1;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 36px 24px 22px;
+}
+.card-name { margin: 0; font-size: 22px; font-weight: 700; color: var(--ink); }
+.card-sub { font-size: 14px; font-weight: 600; color: var(--c-dark); }
+.card-desc { margin: 4px 0 0; color: var(--ink-soft); font-size: 15px; flex: 1; }
+.card-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
-.badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
-.badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+/* ---------- Catálogo, pacote, erro ---------- */
 
-/* Catálogo */
-.empty, .broken, .notice {
-  background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); padding: 1.25rem 1.5rem;
+.box {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+  margin-bottom: 24px;
 }
-.empty h2, .broken h2 { margin-top: 0; font-size: 1.2rem; }
-.broken { margin-top: 2rem; border-style: solid; background: var(--warn-bg); color: var(--warn-ink); }
-.notice { border-style: solid; }
-.packages { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
-.package-row {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem;
-  padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; text-decoration: none;
-}
-.package-row:hover { border-color: var(--ink); }
+.box > :last-child { margin-bottom: 0; }
+.box h2 { font-size: 18px; }
+.box-module { border-color: var(--c-strong); border-bottom-width: 5px; }
+.box-warn { background: var(--pessego-pastel); border-color: var(--pessego); border-bottom-width: 5px; color: var(--pessego-dark); }
+.box-warn h2 { color: var(--pessego-dark); }
+
+.packages { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+.package-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; padding: 16px 20px; }
 .package-title { font-weight: 600; }
-.package-meta { color: var(--muted); font-size: .9rem; }
+.package-meta { color: var(--ink-soft); font-size: 14px; }
 
-code { background: #ece8df; padding: .05rem .35rem; border-radius: 4px; font-size: .92em; }
+.prose h2 { margin-top: 24px; }
+.prose ul, .prose ol { padding-left: 1.4em; margin: 0 0 1rem; }
 
 .button {
-  display: inline-block; padding: .6rem 1.1rem; border-radius: 10px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 8px 20px;
+  font-size: 16px; font-weight: 600;
+  background: var(--ink); color: #FFFFFF;
+  border: 2px solid var(--ink); border-bottom-width: 5px;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: transform var(--press-ms) ease, border-bottom-width var(--press-ms) ease;
+}
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: translateY(3px); border-bottom-width: 2px; }
+
+/* ---------- Responsivo e movimento ---------- */
+
+@media (max-width: 899px) {
+  .modules { grid-template-columns: 1fr; }
 }
 
-.foot { text-align: center; color: var(--muted); font-size: .85rem; padding: 1.25rem; border-top: 1px solid var(--line); }
-
 @media (prefers-reduced-motion: reduce) {
-  .module-card { transition: none; }
-  .module-card:hover { transform: none; }
+  .press, .button { transition: none; }
+  a.press:hover, a.press:active, .button:hover, .button:active { transform: none; }
 }

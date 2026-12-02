@@ -1,3 +1,7 @@
+{#- Shell de todas as páginas (docs/DESIGN.md, seção 4).
+    Filhos podem definir, fora dos blocos: `active` ('home' marca o item da barra
+    lateral) e `theme` (chave do módulo, que pinta foco e destaques na cor dele). -#}
+{%- set sprite = url_for('static', filename='icons/sprite.svg') -%}
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -6,15 +10,31 @@
   <title>{% block title %}English Study Center{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
 </head>
-<body>
+<body class="theme-{{ theme | default('home') }}">
   <a class="skip" href="#main">Pular para o conteúdo</a>
-  <header class="topbar">
-    <a class="brand" href="{{ url_for('core.home') }}">English Study Center</a>
-    {% block crumbs %}{% endblock %}
+
+  <nav class="sidebar" aria-label="Áreas">
+    <ul class="side-list" role="list">
+      <li>
+        <a class="side-item{% if active == 'home' %} is-active{% endif %}" href="{{ url_for('core.home') }}"{% if active == 'home' %} aria-current="page"{% endif %}>
+          <span class="sticker"><svg class="icon" aria-hidden="true" focusable="false"><use href="{{ sprite }}#house"></use></svg></span>
+          <span class="side-label">Home</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <header class="appbar">
+    <p class="appbar-title">English Study Center</p>
   </header>
-  <main id="main" tabindex="-1">
-    {% block main %}{% endblock %}
-  </main>
-  <footer class="foot">Local · offline · 127.0.0.1</footer>
+
+  <div class="main-area">
+    <main id="main" class="main-inner" tabindex="-1">
+      {% block main %}{% endblock %}
+    </main>
+    <footer class="foot">
+      Local · offline · 127.0.0.1 · Ícones: Font Awesome Free, CC BY 4.0 · Fontes: Fredoka e Roboto Mono, SIL OFL 1.1
+    </footer>
+  </div>
 </body>
 </html>

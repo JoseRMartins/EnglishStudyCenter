@@ -1,0 +1,87 @@
+{
+  "_comment": "Arquivos de terceiros em app/static, copiados sem alteração. Conferidos por tests e tools.doctor.",
+  "sources": {
+    "google/fonts": {
+      "repo": "https://github.com/google/fonts",
+      "commit": "659809eda7ec80537c26fcc286990c183a71dab0",
+      "downloaded": "2026-12-02"
+    },
+    "FortAwesome/Font-Awesome": {
+      "repo": "https://github.com/FortAwesome/Font-Awesome",
+      "tag": "7.3.1",
+      "downloaded": "2026-12-02"
+    }
+  },
+  "files": [
+    {
+      "path": "fonts/Fredoka-Variable.ttf",
+      "source": "google/fonts",
+      "url": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/fredoka/Fredoka%5Bwdth,wght%5D.ttf",
+      "license": "SIL OFL 1.1",
+      "sha256": "2ba02e68b152868aef9ba28e24b3648c7d457fe6f25c761f2c2c53fb61a73fc8"
+    },
+    {
+      "path": "fonts/Fredoka-OFL.txt",
+      "source": "google/fonts",
+      "url": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/fredoka/OFL.txt",
+      "license": "SIL OFL 1.1",
+      "sha256": "5c9e7eee5c6b25f4b05b8d53b2e470ea4962f9ced742d044a98f7d95d1375bab"
+    },
+    {
+      "path": "fonts/RobotoMono-Variable.ttf",
+      "source": "google/fonts",
+      "url": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/robotomono/RobotoMono%5Bwght%5D.ttf",
+      "license": "SIL OFL 1.1",
+      "sha256": "66a80e79d17e4c7cabd162e2916578a4cc08fd19eef6e2a643305eae9c567b2b"
+    },
+    {
+      "path": "fonts/RobotoMono-OFL.txt",
+      "source": "google/fonts",
+      "url": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/robotomono/OFL.txt",
+      "license": "SIL OFL 1.1",
+      "sha256": "50ab8dd54680d3473f649c9db86fece88434d097c7834475c1c72d2f8c429215"
+    },
+    {
+      "path": "icons/house.svg",
+      "source": "FortAwesome/Font-Awesome",
+      "url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/house.svg",
+      "license": "CC BY 4.0",
+      "sha256": "8b076b5846f917058aca54d8892168c9727aa2082e5d45d221f40bb1866d7c87"
+    },
+    {
+      "path": "icons/headphones.svg",
+      "source": "FortAwesome/Font-Awesome",
+      "url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/headphones.svg",
+      "license": "CC BY 4.0",
+      "sha256": "1e5b6654103894d60b798133b526660bf52927c311923abc421f8b7fed999bbd"
+    },
+    {
+      "path": "icons/puzzle-piece.svg",
+      "source": "FortAwesome/Font-Awesome",
+      "url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/puzzle-piece.svg",
+      "license": "CC BY 4.0",
+      "sha256": "750e85c1ffb407f7f939046a2a3eae97992b389f5c635847073fc46743e1d072"
+    },
+    {
+      "path": "icons/layer-group.svg",
+      "source": "FortAwesome/Font-Awesome",
+      "url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/layer-group.svg",
+      "license": "CC BY 4.0",
+      "sha256": "d195d817f4082d61015a2879cdc3dec857e1267d13fba93a63208302917533e2"
+    },
+    {
+      "path": "icons/flask.svg",
+      "source": "FortAwesome/Font-Awesome",
+      "url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/flask.svg",
+      "license": "CC BY 4.0",
+      "sha256": "e92f7f274854db3c88b4945cfc1f5a51f5f7b29cfc6119dad271d6fdd4b37ffe"
+    },
+    {
+      "path": "icons/LICENSE.txt",
+      "source": "FortAwesome/Font-Awesome",
+      "url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/LICENSE.txt",
+      "license": "CC BY 4.0 / SIL OFL 1.1 / MIT",
+      "sha256": "20c6f40715a567c97b80f6944beb8bb325835cab47ea7dcab89ee3b8e077eced"
+    }
+  ]
+}

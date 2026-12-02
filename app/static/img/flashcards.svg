@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" width="320" height="150">
+  <!-- Flashcards (Rosa): pilha de cartões e um cartão virando. Desenho original do projeto. -->
+  <rect x="62" y="50" width="124" height="80" rx="12" fill="#FFFFFF" stroke="#E8618C" stroke-width="4" transform="rotate(-7 124 90)"/>
+  <rect x="70" y="44" width="124" height="80" rx="12" fill="#FFFFFF" stroke="#E8618C" stroke-width="4" transform="rotate(-2 132 84)"/>
+  <rect x="80" y="38" width="124" height="80" rx="12" fill="#FFFFFF" stroke="#E8618C" stroke-width="4"/>
+  <rect x="98" y="58" width="62" height="9" rx="4.5" fill="#8A2449"/>
+  <rect x="98" y="76" width="86" height="6" rx="3" fill="#E8618C"/>
+  <rect x="98" y="90" width="54" height="6" rx="3" fill="#E8618C"/>
+  <path d="M232 42 L268 30 Q272 29 272 33 V117 Q272 121 268 120 L232 132 Q228 133 228 129 V46 Q228 43 232 42 Z"
+        fill="#E8618C" stroke="#8A2449" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M238 62 L262 55 M238 78 L262 71 M238 94 L254 89" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M176 28 Q204 4 236 18" fill="none" stroke="#8A2449" stroke-width="4" stroke-linecap="round"/>
+  <path d="M226 10 L237 18 L225 25" fill="none" stroke="#8A2449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

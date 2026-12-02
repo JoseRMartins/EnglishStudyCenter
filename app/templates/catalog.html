@@ -1,15 +1,18 @@
 {% extends "base.html" %}
+{% set theme = module.key %}
 {% block title %}{{ module.title }} — English Study Center{% endblock %}
-{% block crumbs %}<nav class="crumbs" aria-label="Navegação"><a href="{{ url_for('core.home') }}">Início</a> <span aria-hidden="true">/</span> <span>{{ module.title }}</span></nav>{% endblock %}
 {% block main %}
-<h1 class="page-title module-{{ module.key }}-text">{{ module.title }}</h1>
-<p class="lead">{{ module.description }}</p>
+<nav class="crumbs" aria-label="Navegação"><a href="{{ url_for('core.home') }}">Home</a> <span aria-hidden="true">/</span> <span>{{ module.title }}</span></nav>
+<div class="page-head">
+  <h1>{{ module.title }}</h1>
+  <p class="lead">{{ module.description }}</p>
+</div>
 
 {% set good = packages | selectattr('ok') | list %}
 {% set broken = packages | rejectattr('ok') | list %}
 
 {% if not good %}
-<section class="empty" aria-live="polite">
+<section class="box box-module" aria-live="polite">
   <h2>Nenhum pacote publicado</h2>
   <p>Esta área ainda está vazia. Os pacotes são preparados pelo Claude em <code>staging/</code>,
      validados e publicados; depois aparecem aqui.</p>
@@ -18,7 +21,7 @@
 <ul class="packages" role="list">
   {% for p in good %}
   <li>
-    <a class="package-row" href="{{ url_for('core.package_page', module=module.key, package_id=p.id) }}">
+    <a class="press package-row" href="{{ url_for('core.package_page', module=module.key, package_id=p.id) }}">
       <span class="package-title">{{ p.title }}</span>
       <span class="package-meta">{{ p.id }} · revisão {{ p.revision }}</span>
     </a>
@@ -28,10 +31,10 @@
 {% endif %}
 
 {% if broken %}
-<section class="broken">
-  <h2>Pacotes com problema</h2>
+<section class="box box-warn">
+  <h2><span aria-hidden="true">⚠️</span> Pacotes com problema</h2>
   <p>Não abrem até serem corrigidos ou republicados. O resto do módulo continua funcionando.</p>
-  <ul role="list">
+  <ul>
     {% for p in broken %}
     <li><strong>{{ p.id }}</strong>: {{ p.error }}</li>
     {% endfor %}

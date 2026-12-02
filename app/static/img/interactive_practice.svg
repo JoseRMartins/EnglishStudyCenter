@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" width="320" height="150">
+  <!-- Interactive Practice (Lilás): peça de exercício descendo até a lacuna da frase. Desenho original do projeto. -->
+  <rect x="40" y="96" width="74" height="38" rx="11" fill="#FFFFFF" stroke="#8E6CEF" stroke-width="4"/>
+  <rect x="54" y="112" width="44" height="7" rx="3.5" fill="#4B2F9E"/>
+  <path d="M124 96 H150 a10 10 0 0 0 20 0 H196 a11 11 0 0 1 11 11 V123 a11 11 0 0 1 -11 11 H124 a11 11 0 0 1 -11 -11 V107 a11 11 0 0 1 11 -11 Z"
+        fill="none" stroke="#8E6CEF" stroke-width="4" stroke-dasharray="8 7" stroke-linejoin="round"/>
+  <rect x="217" y="96" width="64" height="38" rx="11" fill="#FFFFFF" stroke="#8E6CEF" stroke-width="4"/>
+  <rect x="231" y="112" width="36" height="7" rx="3.5" fill="#4B2F9E"/>
+  <path d="M127 20 H193 a11 11 0 0 1 11 11 V47 a11 11 0 0 1 -11 11 H170 a10 10 0 0 1 -20 0 H127 a11 11 0 0 1 -11 -11 V31 a11 11 0 0 1 11 -11 Z"
+        fill="#8E6CEF" stroke="#4B2F9E" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="138" y="35" width="44" height="7" rx="3.5" fill="#FFFFFF"/>
+  <path d="M160 74 V86 M152 79 L160 87 L168 79" fill="none" stroke="#4B2F9E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#8E6CEF">
+    <circle cx="74" cy="44" r="5"/>
+    <circle cx="246" cy="36" r="4"/>
+    <circle cx="262" cy="58" r="6"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" width="320" height="150">
+  <!-- Grammar Lab (Manteiga): blocos de frase montando uma estrutura. Desenho original do projeto. -->
+  <rect x="56" y="134" width="208" height="5" rx="2.5" fill="#7A5A00"/>
+  <rect x="64" y="98" width="62" height="34" rx="9" fill="#FFFFFF" stroke="#F2B705" stroke-width="4"/>
+  <rect x="131" y="98" width="88" height="34" rx="9" fill="#FFFFFF" stroke="#F2B705" stroke-width="4"/>
+  <rect x="224" y="98" width="34" height="34" rx="9" fill="#FFFFFF" stroke="#F2B705" stroke-width="4"/>
+  <rect x="80" y="112" width="30" height="6" rx="3" fill="#7A5A00"/>
+  <rect x="147" y="112" width="56" height="6" rx="3" fill="#7A5A00"/>
+  <circle cx="241" cy="115" r="4" fill="#7A5A00"/>
+  <rect x="92" y="62" width="74" height="34" rx="9" fill="#FFFFFF" stroke="#F2B705" stroke-width="4"/>
+  <rect x="171" y="62" width="60" height="34" rx="9" fill="#FFFFFF" stroke="#F2B705" stroke-width="4"/>
+  <rect x="108" y="76" width="42" height="6" rx="3" fill="#7A5A00"/>
+  <rect x="186" y="76" width="30" height="6" rx="3" fill="#7A5A00"/>
+  <rect x="126" y="14" width="72" height="34" rx="9" fill="#F2B705" stroke="#7A5A00" stroke-width="4"/>
+  <rect x="143" y="28" width="38" height="6" rx="3" fill="#FFFFFF"/>
+  <path d="M104 22 H116 M98 34 H116 M208 22 H220 M208 34 H226" fill="none" stroke="#7A5A00" stroke-width="4" stroke-linecap="round"/>
+</svg>

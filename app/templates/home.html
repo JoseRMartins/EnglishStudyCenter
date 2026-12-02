@@ -1,19 +1,30 @@
 {% extends "base.html" %}
+{% set active = 'home' %}
 {% block main %}
-<h1 class="page-title">O que vamos estudar hoje?</h1>
-<p class="lead">Quatro áreas independentes. Escolha qualquer uma, em qualquer ordem.</p>
+{% set icons = {'guided_audio': 'headphones', 'interactive_practice': 'puzzle-piece', 'flashcards': 'layer-group', 'grammar_lab': 'flask'} %}
+<div class="page-head">
+  <h1>O que vamos estudar hoje?</h1>
+  <p class="lead">Quatro áreas independentes. Escolha qualquer uma, em qualquer ordem.</p>
+</div>
+
 <ul class="modules" role="list">
   {% for m in modules %}
   {% set n = counts[m.key] %}
   <li>
-    <a class="module-card module-{{ m.key }}" href="{{ url_for('core.module_catalog', module=m.key) }}">
-      <span class="module-kicker">{{ m.subtitle }}</span>
-      <span class="module-name">{{ m.title }}</span>
-      <span class="module-desc">{{ m.description }}</span>
-      <span class="module-count">
-        {% if n.ok == 0 %}Nenhum pacote publicado{% elif n.ok == 1 %}1 pacote{% else %}{{ n.ok }} pacotes{% endif %}
-        {% if n.broken %}<span class="badge badge-warn">{{ n.broken }} com problema</span>{% endif %}
-      </span>
+    <a class="press module-card mod-{{ m.key }}" href="{{ url_for('core.module_catalog', module=m.key) }}">
+      <div class="card-art">
+        <img src="{{ url_for('static', filename='img/' ~ m.key ~ '.svg') }}" alt="" width="320" height="150">
+        <span class="sticker sticker-56"><svg class="icon" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='icons/sprite.svg') }}#{{ icons[m.key] }}"></use></svg></span>
+      </div>
+      <div class="card-body">
+        <h2 class="card-name">{{ m.title }}</h2>
+        <span class="card-sub">{{ m.subtitle }}</span>
+        <p class="card-desc">{{ m.description }}</p>
+        <div class="card-foot">
+          <span class="pill pill-soft">{% if n.ok == 0 %}Nenhum pacote publicado{% elif n.ok == 1 %}1 pacote{% else %}{{ n.ok }} pacotes{% endif %}</span>
+          {% if n.broken %}<span class="pill pill-warn"><span aria-hidden="true">⚠️</span> {{ n.broken }} com problema</span>{% endif %}
+        </div>
+      </div>
     </a>
   </li>
   {% endfor %}

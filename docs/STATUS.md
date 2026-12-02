@@ -1,7 +1,63 @@
 # STATUS
 
 ## Etapa atual
-Etapa 2 (áudio em lote) **concluída** em 02/12/2026: critérios automáticos do ROADMAP cobertos (127 passed), doctor sem falhas, lote de teste EN/PT real gerado com retomada após interrupção e **aprovado pelo usuário por escuta** no `review.html`. Próximo passo: etapa 3 (Guided Audio), com piloto de um capítulo indicado pelo usuário, somente a pedido dele.
+Etapa 2 (áudio em lote) **concluída** em 02/12/2026 e aprovada pelo usuário. Depois dela, a pedido do usuário, a Home e o shell foram refeitos no padrão de `docs/DESIGN.md` (seção abaixo), **aguardando aprovação visual do usuário** pela captura de tela. Próximo passo: etapa 3 (Guided Audio), com piloto de um capítulo indicado pelo usuário, somente a pedido dele.
+
+## Padrão visual — Home e shell (02/12/2026)
+
+Pedido do usuário: aplicar `docs/DESIGN.md` à Home e ao shell; catálogo, pacote e erro só passam a usar o mesmo shell e tokens. Não é etapa do ROADMAP; nenhuma tela de estudo foi criada.
+
+### O que foi feito
+| Item | Arquivos |
+|---|---|
+| Shell (seção 4): barra lateral fixa de 96 px com um único item, Home (adesivo `house`, ativo só na home, `aria-current`); cabeçalho fixo de 64 px com "English Study Center"; área principal em `--bg-soft`, até 1120 px, margem 32 px; rodapé com créditos de ícones e fontes; link "Pular para o conteúdo" | `app/templates/base.html` |
+| Tokens (seção 2) em `:root`: fontes, 6 cores × 3 tons, neutros; cor do módulo via `theme-<módulo>` (página) ou `mod-<módulo>` (cartão); componentes cartão apertável, pílula (sólida, suave, aviso), adesivo 24/40/56 px, caixa, botão; foco 3 px afastado 3 px (`--ink` na home e na barra lateral, cor forte do módulo nas páginas dele); uma coluna abaixo de 900 px; sem deslocamento com `prefers-reduced-motion` | `app/static/css/app.css` |
+| Home: título curto, grade 2×2, cada cartão inteiro é o link, com ilustração, adesivo do ícone do módulo, nome, subtítulo PT, descrição e pílula de contagem; aviso "N com problema" em pílula pêssego com ⚠️ | `app/templates/home.html` |
+| Ilustrações escritas à mão (seção 5), só cor do módulo + branco, traço 4 px, sem degradê, `alt=""` (o texto do cartão diz tudo): fones com ondas (Céu), peça descendo até a lacuna da frase (Lilás), pilha de cartões com um virando (Rosa), blocos de frase montando uma estrutura (Manteiga) | `app/static/img/*.svg` |
+| Ícones: sprite `<symbol>` gerado dos SVGs originais, usado com `<svg><use href=".../sprite.svg#nome">` e `currentColor` (sem SVG inline com `xmlns`, sem estilo inline, compatível com a CSP) | `tools/build_icon_sprite.py`, `app/static/icons/sprite.svg` |
+| Catálogo, pacote e erro: mesmo shell; trilha "Home / módulo" passou do cabeçalho para o topo da área principal (o cabeçalho só tem o título, seção 4); caixas e linhas de pacote com os tokens | `catalog.html`, `package.html`, `error.html` |
+| Manifesto dos arquivos de terceiros (URL, licença, SHA-256) conferido por teste e pelo doctor; `*.ttf` marcado como binário no `.gitattributes` | `app/static/vendor.json`, `tools/doctor.py` (`check_static`), `.gitattributes` |
+| Testes | `tests/test_design.py` (18) |
+
+### Fontes e ícones baixados (02/12/2026, acesso externo autorizado pelo usuário só para estas origens)
+- `google/fonts`, commit `659809eda7ec80537c26fcc286990c183a71dab0` (main em 02/12/2026): `ofl/fredoka/Fredoka[wdth,wght].ttf` e `ofl/robotomono/RobotoMono[wght].ttf`, renomeados para `*-Variable.ttf` (colchetes atrapalham URL), mais o `OFL.txt` de cada família.
+- `FortAwesome/Font-Awesome`, tag `7.3.1` (release mais recente): `svgs/solid/{house,headphones,puzzle-piece,layer-group,flask}.svg` e `LICENSE.txt`, sem alteração.
+
+| Arquivo | Origem | Licença | SHA-256 |
+|---|---|---|---|
+| `app/static/fonts/Fredoka-Variable.ttf` | google/fonts | SIL OFL 1.1 | `2ba02e68b152868aef9ba28e24b3648c7d457fe6f25c761f2c2c53fb61a73fc8` |
+| `app/static/fonts/Fredoka-OFL.txt` | google/fonts | SIL OFL 1.1 | `5c9e7eee5c6b25f4b05b8d53b2e470ea4962f9ced742d044a98f7d95d1375bab` |
+| `app/static/fonts/RobotoMono-Variable.ttf` | google/fonts | SIL OFL 1.1 | `66a80e79d17e4c7cabd162e2916578a4cc08fd19eef6e2a643305eae9c567b2b` |
+| `app/static/fonts/RobotoMono-OFL.txt` | google/fonts | SIL OFL 1.1 | `50ab8dd54680d3473f649c9db86fece88434d097c7834475c1c72d2f8c429215` |
+| `app/static/icons/house.svg` | FortAwesome/Font-Awesome | CC BY 4.0 | `8b076b5846f917058aca54d8892168c9727aa2082e5d45d221f40bb1866d7c87` |
+| `app/static/icons/headphones.svg` | FortAwesome/Font-Awesome | CC BY 4.0 | `1e5b6654103894d60b798133b526660bf52927c311923abc421f8b7fed999bbd` |
+| `app/static/icons/puzzle-piece.svg` | FortAwesome/Font-Awesome | CC BY 4.0 | `750e85c1ffb407f7f939046a2a3eae97992b389f5c635847073fc46743e1d072` |
+| `app/static/icons/layer-group.svg` | FortAwesome/Font-Awesome | CC BY 4.0 | `d195d817f4082d61015a2879cdc3dec857e1267d13fba93a63208302917533e2` |
+| `app/static/icons/flask.svg` | FortAwesome/Font-Awesome | CC BY 4.0 | `e92f7f274854db3c88b4945cfc1f5a51f5f7b29cfc6119dad271d6fdd4b37ffe` |
+| `app/static/icons/LICENSE.txt` | FortAwesome/Font-Awesome | CC BY 4.0 / SIL OFL 1.1 / MIT | `20c6f40715a567c97b80f6944beb8bb325835cab47ea7dcab89ee3b8e077eced` |
+
+### Conferência da seção 7 do DESIGN.md (servidor real `run.py --port 8010`, painel do navegador)
+| Item | Resultado |
+|---|---|
+| 1. Rede desligada | Não desliguei a placa de rede (alteração de sistema). Equivalente verificado: todos os recursos da página vêm de `127.0.0.1:8010` (`performance.getEntriesByType('resource')` sem nenhum externo), `document.fonts`: Fredoka `loaded` na home e Roboto Mono `loaded` no catálogo (onde há `<code>`), as 4 ilustrações com `naturalWidth` 320 e os 5 ícones do sprite renderizados. Testes também barram `http` no HTML e no CSS |
+| 2. Requisições fora de 127.0.0.1 | Nenhuma (aba Rede: HTML, `app.css`, 4 SVG, `sprite.svg`, fonte; tudo `127.0.0.1:8010`) |
+| 3. Contraste | Calculado (WCAG): escuro sobre pastel 5,6–7,7:1; escuro sobre branco 6,4–9,6:1; `--ink` 11,6:1. Pílulas de contagem na variante suave (escuro sobre pastel). Ver pendência 2 sobre branco sobre forte e `--muted` |
+| 4. Teclado | Tab: "Pular para o conteúdo" → Home → os 4 cartões na ordem; foco de 3 px `--ink` afastado 3 px; Enter abre o catálogo |
+| 5. Cores de módulo | Guided Audio Céu, Interactive Practice Lilás, Flashcards Rosa, Grammar Lab Manteiga; menta não usada; pêssego só no aviso de pacote com problema. Teste confere que cada ilustração usa só a cor do seu módulo |
+| 6. Console | Sem erros na home e no catálogo (o único erro visto foi o 404 proposital de `/nao-existe`) |
+| 7. Captura | Home em 1440 × 1120 (Edge headless) entregue ao usuário para aprovação |
+
+### Comandos e resultados
+| Comando | Resultado |
+|---|---|
+| `.\.venv\Scripts\python.exe -m tools.build_icon_sprite --check` | sprite em dia |
+| `.\.venv\Scripts\python.exe -m tools.doctor` | 0 falhas, 0 avisos (inclui `ativos estáticos: 10 arquivos conferem com vendor.json` e `sprite de ícones em dia`) |
+| `.\.venv\Scripts\python.exe -m pytest -q` | **145 passed** em 223 s (127 anteriores + 18 de `tests/test_design.py`) |
+
+### Pendências do padrão visual
+1. Usuário: aprovar a captura da Home.
+2. Contraste para decidir no `DESIGN.md` (não alterei o documento): texto branco sobre a cor forte fica abaixo de 4,5:1 em todas as cores (Céu 3,3; Lilás 3,8; Rosa 3,2; Manteiga 1,8), então o botão primário da seção 3.8 com texto branco não passa no WCAG AA, e na Manteiga nem o ícone branco do adesivo chega a 3:1. `--muted` (`#9A93AD`) dá 2,9:1 no branco; para texto secundário criei `--ink-soft` `#625B78` (6,4:1) e deixei `--muted` sem uso em texto. Nesta entrega nenhum texto branco ficou sobre cor forte.
+3. A mensagem da página 404 continua a padrão do Werkzeug, em inglês (já era assim; fora do escopo de "sem redesenho").
 
 ## Etapa 2 — Áudio em lote (02/12/2026)
 

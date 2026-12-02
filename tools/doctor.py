@@ -222,6 +222,31 @@ def check_layout(r: Report) -> None:
             r.fail(f"{rel} ausente")
 
 
+def check_static(r: Report) -> None:
+    """Fontes e ícones de terceiros intactos (app/static/vendor.json) e sprite em dia."""
+    manifest_path = ROOT / "app" / "static" / "vendor.json"
+    if not manifest_path.is_file():
+        r.fail("app/static/vendor.json ausente")
+        return
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    bad = []
+    for f in manifest.get("files", []):
+        path = ROOT / "app" / "static" / f["path"]
+        if not path.is_file() or sha256_file(path) != f["sha256"]:
+            bad.append(f["path"])
+    if bad:
+        r.fail(f"ativos estáticos ausentes ou alterados: {', '.join(bad)}")
+    else:
+        r.ok(f"ativos estáticos: {len(manifest['files'])} arquivos conferem com vendor.json")
+    from tools import build_icon_sprite
+
+    sprite = ROOT / "app" / "static" / "icons" / "sprite.svg"
+    if sprite.is_file() and sprite.read_text(encoding="utf-8") == build_icon_sprite.build():
+        r.ok("sprite de ícones em dia")
+    else:
+        r.fail("app/static/icons/sprite.svg desatualizado: rode tools.build_icon_sprite")
+
+
 def check_lexicon(r: Report) -> None:
     """derived/lexicon.json existe e corresponde às fontes atuais (senão, aviso)."""
     lex_path = ROOT / "derived" / "lexicon.json"
@@ -276,6 +301,7 @@ def main(argv: list[str] | None = None) -> int:
     check_models(r, cfg, args.hash)
     check_espeak(r)
     check_layout(r)
+    check_static(r)
     check_lexicon(r)
     check_database(r)
     print(f"\nResultado: {r.failures} falha(s), {r.warnings} aviso(s)")

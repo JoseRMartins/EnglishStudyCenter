@@ -1,13 +1,17 @@
 {% extends "base.html" %}
+{% set theme = module.key %}
 {% block title %}{{ c.title }} — {{ module.title }}{% endblock %}
-{% block crumbs %}<nav class="crumbs" aria-label="Navegação"><a href="{{ url_for('core.home') }}">Início</a> <span aria-hidden="true">/</span> <a href="{{ url_for('core.module_catalog', module=module.key) }}">{{ module.title }}</a> <span aria-hidden="true">/</span> <span>{{ c.title }}</span></nav>{% endblock %}
 {% block main %}
-<h1 class="page-title">{{ c.title }}</h1>
-<p class="package-meta">{{ c.source.scope }} · revisão {{ pkg.revision }}</p>
+<nav class="crumbs" aria-label="Navegação"><a href="{{ url_for('core.home') }}">Home</a> <span aria-hidden="true">/</span> <a href="{{ url_for('core.module_catalog', module=module.key) }}">{{ module.title }}</a> <span aria-hidden="true">/</span> <span>{{ c.title }}</span></nav>
+<div class="page-head">
+  <h1>{{ c.title }}</h1>
+  <p class="package-meta">{{ c.source.scope }} · revisão {{ pkg.revision }}</p>
+</div>
 
-<p class="notice">A tela de estudo de {{ module.title }} chega na etapa {{ module.player_stage }} do roadmap.
+<p class="box box-module">A tela de estudo de {{ module.title }} chega na etapa {{ module.player_stage }} do roadmap.
    Por enquanto esta página mostra só a estrutura do pacote publicado.</p>
 
+<div class="box prose">
 {% if c.objectives %}
 <h2>Objetivos</h2>
 <ul>{% for o in c.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
@@ -32,4 +36,5 @@
 <h2>Cartões</h2>
 <p>{{ c.cards | length }} cartão{{ 'ões' if c.cards | length != 1 }}, cada um com áudio EN e PT.</p>
 {% endif %}
+</div>
 {% endblock %}
