@@ -61,6 +61,8 @@
 /* ---------- Base ---------- */
 
 *, *::before, *::after { box-sizing: border-box; }
+/* `hidden` vence qualquer display de componente (flex, grid). */
+[hidden] { display: none !important; }
 
 html { background: var(--bg-soft); }
 body {
@@ -268,7 +270,8 @@ a.press:active { transform: translateY(3px); border-bottom-width: 2px; }
 .button {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: 8px 20px;
-  font-size: 16px; font-weight: 600;
+  font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.2;
+  cursor: pointer;
   background: var(--ink); color: #FFFFFF;
   border: 2px solid var(--ink); border-bottom-width: 5px;
   border-radius: 14px;
@@ -278,10 +281,106 @@ a.press:active { transform: translateY(3px); border-bottom-width: 2px; }
 .button:hover { transform: translateY(-2px); }
 .button:active { transform: translateY(3px); border-bottom-width: 2px; }
 
+/* ---------- 3.7 Barra de progresso ---------- */
+
+.progress { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.progress-fill { height: 100%; width: 0; border-radius: 999px; background: var(--c-strong); }
+
+/* ---------- 3.8 Botões na cor do módulo ---------- */
+
+.button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+/* Texto branco sobre a cor forte só em texto grande (≥ 18,7 px negrito): contraste
+   AA de texto grande (3:1) em Céu, Lilás e Rosa. Ver pendência de contraste no STATUS. */
+.button-primary {
+  background: var(--c-strong); color: #FFFFFF;
+  border-color: var(--c-dark);
+  font-size: 19px; font-weight: 700;
+}
+.button-secondary {
+  background: var(--surface); color: var(--c-dark);
+  border-color: var(--c-strong);
+}
+.button-big { min-height: 56px; padding: 10px 28px; font-size: 20px; }
+
+/* ---------- 3.6 Bloco literal ---------- */
+
+.literal {
+  margin: 0;
+  background: var(--bg-soft);
+  border-left: 4px solid var(--c-strong);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-family: var(--font-mono); font-size: 15px;
+  user-select: text;
+}
+
+/* ---------- Controles de formulário ---------- */
+
+.segmented { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.segmented legend { float: left; margin-right: 8px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.segmented label { position: relative; }
+.segmented input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.segmented span {
+  display: inline-block; min-width: 52px; text-align: center;
+  padding: 6px 12px; border-radius: 999px;
+  border: 2px solid var(--c-strong); color: var(--c-dark); background: var(--surface);
+  font-weight: 600; font-size: 15px; cursor: pointer;
+}
+.segmented input:checked + span { background: var(--c-pastel); box-shadow: inset 0 0 0 2px var(--c-strong); }
+.segmented input:checked + span::before { content: "✓ "; }
+.segmented input:focus-visible + span { outline: 3px solid var(--c-strong); outline-offset: 3px; }
+
+.switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; cursor: pointer; }
+.switch input { width: 20px; height: 20px; accent-color: var(--c-strong); }
+
+/* ---------- Guided Audio ---------- */
+
+.ga-head { display: flex; align-items: center; gap: 16px; }
+.ga-player {
+  background: var(--surface);
+  border: 2px solid var(--c-strong); border-bottom-width: 5px;
+  border-radius: var(--radius-card);
+  padding: 24px;
+  margin-bottom: 24px;
+  display: grid; gap: 16px;
+}
+.ga-now { display: grid; gap: 2px; }
+.ga-block { margin: 0; font-size: 14px; font-weight: 600; color: var(--c-dark); }
+.ga-track { margin: 0; font-size: 26px; font-weight: 700; }
+.ga-count { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.ga-status {
+  margin: 0; padding: 12px 16px;
+  background: var(--c-pastel); color: var(--c-dark);
+  border-radius: 12px; font-size: 18px; font-weight: 600;
+}
+.ga-wait { display: flex; align-items: center; gap: 12px; }
+.ga-wait .progress { flex: 1; height: 14px; }
+.ga-wait-seconds { min-width: 3.5em; text-align: right; font-weight: 700; font-size: 18px; color: var(--c-dark); }
+.ga-start, .ga-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.ga-settings { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; padding-top: 4px; border-top: 1px solid var(--line); padding-top: 16px; }
+.ga-error p { margin: 0 0 12px; }
+.ga-transcript-label { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.ga-lesson-progress { display: grid; gap: 6px; font-size: 14px; }
+.ga-keys { margin: 0; font-size: 13px; }
+
+.ga-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; align-items: start; }
+.ga-columns .box { margin-bottom: 0; }
+.ga-outline h3 { margin: 16px 0 6px; font-size: 16px; }
+.ga-tracklist { margin: 0; padding-left: 2em; display: grid; gap: 2px; }
+.ga-track-btn {
+  width: 100%; text-align: left;
+  font: inherit; font-size: 15px; color: var(--ink);
+  background: transparent; border: 0; border-radius: 8px;
+  padding: 4px 8px; cursor: pointer;
+}
+.ga-track-btn:hover { background: var(--bg-soft); }
+.ga-track-btn[aria-current="step"] { background: var(--c-pastel); color: var(--c-dark); font-weight: 700; }
+.ga-done-mark { color: var(--c-dark); font-weight: 700; }
+
 /* ---------- Responsivo e movimento ---------- */
 
 @media (max-width: 899px) {
-  .modules { grid-template-columns: 1fr; }
+  .modules, .ga-columns { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

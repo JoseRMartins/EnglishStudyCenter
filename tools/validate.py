@@ -52,6 +52,7 @@ class Paths:
     lexicon: Path = ROOT / "derived" / "lexicon.json"
     audio_config: Path = ROOT / "config" / "audio.json"
     heteronyms: Path = ROOT / "config" / "heteronyms.json"
+    ga_instructions: Path = ROOT / "config" / "guided_audio_instructions.json"
 
 
 @dataclass
@@ -284,6 +285,27 @@ class Semantics:
 # Regras com disco (draft / ready)
 
 
+def load_ga_instructions(paths: Paths) -> dict[str, dict]:
+    if not paths.ga_instructions.is_file():
+        return {}
+    return json.loads(paths.ga_instructions.read_text(encoding="utf-8"))["instructions"]
+
+
+def check_ga_instructions(doc: dict, paths: Paths, rep: Report) -> None:
+    """Instruções fixas (docs/modules/GUIDED_AUDIO.md): ID `ins_*` e texto idênticos em todas as aulas."""
+    fixed = load_ga_instructions(paths)
+    by_text = {(e["text"], e["lang"]): k for k, e in fixed.items()}
+    for aid, entry in doc["audio"].items():
+        if aid.startswith("ins_"):
+            want = fixed.get(aid)
+            if want is None:
+                rep.error(f"audio/{aid}: prefixo ins_ é reservado às instruções de {paths.ga_instructions.name}")
+            elif any(entry.get(k) != want.get(k) for k in ("text", "lang", "voice", "pron")):
+                rep.error(f"audio/{aid}: difere da instrução fixa em {paths.ga_instructions.name}")
+        elif (entry["text"], entry["lang"]) in by_text:
+            rep.warn(f"audio/{aid}: mesmo texto da instrução fixa {by_text[(entry['text'], entry['lang'])]}; use esse ID")
+
+
 def check_source(doc: dict, paths: Paths, rep: Report) -> str | None:
     src = doc["source"]
     info = MODULES[doc["module"]]
@@ -374,6 +396,18 @@ def word_covered(word: str, allowed: set[str]) -> bool:
     return False
 
 
+def chapter_last_lesson(doc: dict, paths: Paths) -> int | None:
+    """Última lição do capítulo da fonte (maior Lessons_XX-YY.txt na mesma pasta)."""
+    rel = doc["source"]["file"]
+    if not rel.startswith("books/") or textlang.lesson_numbers(rel.rsplit("/", 1)[-1]) is None:
+        return None
+    path = safe_relpath(paths.sources, rel) if paths.sources.is_dir() else None
+    if path is None or not path.parent.is_dir():
+        return None
+    nums = [textlang.lesson_numbers(p.name) for p in path.parent.glob("Lessons_*.txt")]
+    return max((n[1] for n in nums if n), default=None)
+
+
 def check_vocabulary(doc: dict, source_text: str | None, paths: Paths, rep: Report) -> None:
     if not paths.lexicon.is_file():
         rep.error(f"{paths.lexicon.name} ausente: rode .\\.venv\\Scripts\\python.exe -m tools.build_lexicon")
@@ -387,6 +421,12 @@ def check_vocabulary(doc: dict, source_text: str | None, paths: Paths, rep: Repo
             stale.append(s["file"])
     if stale:
         rep.warn(f"léxico desatualizado ({len(stale)} fonte(s) mudaram ou sumiram): rode tools.build_lexicon")
+    cutoff = chapter_last_lesson(doc, paths)
+    first = lex.get("first_lesson") or {}
+    if cutoff is not None and first:
+        # Regra do CLAUDE.md: só lições até o fim do capítulo alvo; palavras que o
+        # livro só introduz depois contam como fora do léxico.
+        lex_words = {w for w in lex_words if first.get(w, 0) <= cutoff}
     allowed = lex_words | (set(textlang.words(source_text)) if source_text else set())
     clf = textlang.classifier_for_lexicon(lex_words)
     oov = sorted(
@@ -501,6 +541,8 @@ def validate(
     cfg = audio_index.load_config(paths.audio_config)
     heteronyms = set(json.loads(paths.heteronyms.read_text(encoding="utf-8"))["words"])
     Semantics(doc, rep, cfg, heteronyms).run()
+    if doc["module"] == "guided_audio":
+        check_ga_instructions(doc, paths, rep)
     if level == "structural":
         return rep
 

@@ -45,9 +45,13 @@ def build(books: Path) -> dict:
 
     sources_root = books.parent
     all_words: set[str] = set()
+    first_lesson: dict[str, int] = {}
     sources = []
     for path, data, found in zip(files, raw, per_lesson):
         nums = textlang.lesson_numbers(path.name)
+        if nums:
+            for w in found:
+                first_lesson[w] = min(first_lesson.get(w, nums[0]), nums[0])
         sources.append(
             {
                 "file": path.relative_to(sources_root).as_posix(),
@@ -65,6 +69,9 @@ def build(books: Path) -> dict:
         "stats": stats,
         "sources": sources,
         "words": sorted(all_words),
+        # Palavra → primeira lição (numeração global: W2 = 1–60, W4 = 61–120) em que
+        # aparece. O validador usa para limitar o vocabulário até o fim do capítulo alvo.
+        "first_lesson": dict(sorted(first_lesson.items())),
     }
 
 

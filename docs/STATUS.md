@@ -1,7 +1,73 @@
 # STATUS
 
 ## Etapa atual
-Etapa 2 (áudio em lote) **concluída** em 02/12/2026 e aprovada pelo usuário. Depois dela, a pedido do usuário, a Home e o shell foram refeitos no padrão de `docs/DESIGN.md` (seção abaixo), **aprovados pelo usuário** pela captura de tela em 02/12/2026. Próximo passo: etapa 3 (Guided Audio), com piloto de um capítulo indicado pelo usuário, somente a pedido dele.
+Etapa 3 (Guided Audio) **implementada** em 02/12/2026; o usuário escolheu o W4, capítulo 7, para o piloto. Player, comando por capítulo e aula piloto `w4-c07-l97-98` estão prontos: 172 testes passando, doctor sem falhas e piloto em `--ready`. **Aguardando o usuário ouvir** `staging\_chapters\w4-c07\review.html` (instruções PT novas). Só depois da aprovação: publicar o piloto (`tools.chapter publish W4 7 --approved`) e estudar pela aplicação. As aulas 99–100 e 101–102 e a etapa 4 só serão feitas a pedido do usuário.
+
+## Capítulos gerados
+| Livro | Capítulo | Data | Pacotes | Clipes | Tempo de síntese | Situação |
+|---|---|---|---|---|---|---|
+| W4 | 7 (Describing People) | 02/12/2026 | Guided Audio `w4-c07-l97-98` (piloto da etapa 3; 99–100 e 101–102 ainda não) | 117 (115 sintetizados, 2 do cache) | 464,5 s no total (síntese 409,7 s, RTF 1,91; pico 703 MB) | staging, `--ready` ok, aguardando escuta do review |
+
+## Etapa 3 — Guided Audio (02/12/2026)
+
+### O que foi implementado
+| Item | Arquivos |
+|---|---|
+| Página da aula (`/m/guided_audio/<id>`) no padrão do DESIGN.md (cor Céu). Contém: faixa atual, status falado (`role=status`), barra de contagem da pausa, controles, velocidade 0,75/1/1,25×, tempo para responder 1/2/3×, transcrição opcional, progresso da sessão, objetivos e roteiro clicável. Retoma da última faixa salva; aula concluída volta ao início | `app/templates/guided_audio/lesson.html`, `app/views.py` |
+| API de item: `GET /api/m/guided_audio/<id>/items/<faixa>` devolve uma faixa por vez, com URL, duração (`audio_build.json`), papel e texto de cada evento. Pausa `"auto"` já vem calculada: próximo answer/model × 1,5 + 1,5 s, limitada a 3–15 s | `app/modules/guided_audio.py` |
+| Player: máquina de estados idle/playing/waiting/paused/done/error; um único `Audio()` e um timer. Cada navegação incrementa uma geração e descarta callbacks antigos, então não há sobreposição. Pausar congela o tempo que falta; retomar continua de onde parou. Auto avanço só no `ended` real ou no fim da pausa. Erro de mídia para a aula e oferece "Tentar de novo". Velocidade usa `playbackRate` com `preservesPitch`, separada do multiplicador da pausa. Transcrição mostra só o evento atual. Atalhos: K/Espaço, N, P, R, S, T. Preferências ficam em `localStorage`; posição e conclusão vão para `progress` (SQLite) | `app/static/js/guided_audio.js` |
+| CSS: barra de progresso (3.7), botões primário e secundário na cor do módulo (3.8), bloco literal (3.6), grupos de opções e `[hidden]` sempre vencendo | `app/static/css/app.css` |
+| Instruções fixas: 10 falas `ins_*` com mesmo ID e texto em todas as aulas. O validador recusa `ins_*` diferente do config e avisa quando há o mesmo texto com outro ID | `config/guided_audio_instructions.json`, `tools/validate.py` |
+| Vocabulário até o fim do capítulo alvo (regra do CLAUDE.md): o léxico ganhou `first_lesson` (palavra → primeira lição) e o validador descarta palavras de lições posteriores à última do capítulo da fonte | `tools/build_lexicon.py`, `tools/validate.py` |
+| Comando por capítulo: `plan` (arquivos, IDs `w4-c07-l97-98`, SHA-256, situação), `validate --draft/--ready`, `audio` (um único lote e um único `staging/_chapters/<cap>/review.html`) e `publish --approved` | `tools/chapter.py` |
+| Testes | `tests/test_guided_audio.py` (27) |
+
+### Aula piloto `w4-c07-l97-98` (staging)
+- Fonte: `books/W4/W4 Cap7 - Describing People/Lessons_97-98.txt` (SHA-256 `fbfc739d…03d3b8`). Lição 97 completa; da lição 98, só as perguntas do Talk to your friend (o resto não foi extraído).
+- 9 blocos, 21 faixas, 280 eventos, 117 falas, cerca de 12 min a 1×:
+  - abertura;
+  - verbos remember/like;
+  - cabelo, olhos e rosto;
+  - What does he look like? (substituição e resposta);
+  - How tall/How long;
+  - descrições (PT→EN, negativa, pergunta);
+  - frases úteis (reminds me of, haircut, hair up/down);
+  - conversa em duas vozes (`am_fenrir` e `am_puck`) com role-play;
+  - revisão final.
+- Narrador `en_teacher`/`pt_teacher`. Nenhum `pron` e nenhum heterônimo; 0 palavras fora do léxico.
+- Material derivado: das 81 falas EN (sem instruções), 27 são linhas idênticas às do livro; as outras 54 são exemplos, combinações de palavras, pistas e respostas-modelo escritos pelo Claude a partir da lição. As 35 falas PT são traduções e instruções do Claude.
+- Clipes marcados como suspeitos (ms/caractere > 110): `w_wavy`, `w_bangs`, `w_beard`, `w_dark_skin`, `k_she`, `k_they`, `k_my_father`, `c_bangs`. São todos de 1–2 palavras, em que o silêncio fixo do início pesa na conta; precisam de escuta.
+
+### Comandos e resultados
+| Comando | Resultado |
+|---|---|
+| `.\.venv\Scripts\python.exe -m tools.build_lexicon` | 1993 palavras de 60 arquivos; 1721 até a lição 102 |
+| `.\.venv\Scripts\python.exe -m tools.chapter plan W4 7` | 3 arquivos (97–98, 99–100, 101–102), IDs e hashes |
+| `.\.venv\Scripts\python.exe -m tools.chapter validate W4 7 --draft` | 0 erros, 0 avisos (antes da revisão: `remind` e `smile` fora do léxico; frases reescritas e uma substituição ambígua corrigida) |
+| `.\.venv\Scripts\python.exe -m tools.chapter audio W4 7 --dry-run` | 117 clipes, 115 a sintetizar, 3235 caracteres, estimativa ~310 s (subestima ~25%) |
+| `.\.venv\Scripts\python.exe -m tools.chapter audio W4 7` | 115 sintetizados, 2 do cache, 0 falhas, 8 suspeitos; 464,5 s; RTF 1,91; pico 703 MB |
+| `.\.venv\Scripts\python.exe -m tools.chapter validate W4 7 --ready` | 0 erros, 0 avisos |
+| `.\.venv\Scripts\python.exe -m pytest -q` | **172 passed** em 265 s (145 anteriores + 27 da etapa 3) |
+| `.\.venv\Scripts\python.exe -m tools.doctor` | 0 falhas, 0 avisos |
+
+### Critérios de aceite da etapa 3 (teste no navegador: piloto publicado numa pasta temporária, servidor em 127.0.0.1:8011, som silenciado por script)
+| Critério | Evidência |
+|---|---|
+| Áudio sem tela | Depois do clique em "Começar", a aula avança sozinha de faixa em faixa até "🎉 Aula concluída" |
+| Pausas | Sequência instrução → modelo → pausa → modelo confirmada pelo registro de eventos. Pausa auto com 2× = 7,0 s medidos (3,5 s × 2). Pular pausa avança na hora |
+| Modelo | Cada pista é seguida de pausa e da resposta-modelo; o validador exige isso |
+| Navegação | Próxima no meio da pausa toca só a nova faixa; anterior, repetir e roteiro clicável também funcionam. Atalhos N e T e Enter no botão funcionam |
+| Sem sobreposição | Um único `Audio()`; nenhum `play` novo enquanto pausado (contado no registro); callbacks de geração antiga são ignorados |
+| Pausa e retomada | Na espera: contagem congelada (barra e segundos iguais após 2,5 s); retomar continua do resto. No áudio: retoma o mesmo clipe |
+| Erro | `play()` com falha simulada mostra o aviso e para o fluxo; "Tentar de novo" retoma o mesmo evento |
+| Offline | Todas as requisições foram a 127.0.0.1 (HTML, CSS, JS, fontes, item, MP3 com Range); só os MP3 tocados foram baixados |
+| Piloto de TXT real | `w4-c07-l97-98`, lições 97–98 reais |
+| Console | Sem erros; o bloco de dados `application/json` não viola a CSP |
+
+### Pendências da etapa 3
+1. Usuário: ouvir `staging\_chapters\w4-c07\review.html`. Ele tem 4 vozes (amostra), as 10 instruções PT fixas novas, que serão aprovadas uma vez para todas as aulas, e os 8 clipes suspeitos. Depois, aprovar ou pedir ajustes.
+2. Depois da aprovação: `.\.venv\Scripts\python.exe -m tools.chapter publish W4 7 --approved` e estudar pela aplicação. O teste com ouvido humano (som, ritmo das pausas) é do usuário.
+3. Aulas 99–100 e 101–102 do capítulo 7 e Interactive Practice/Flashcards do capítulo: só a pedido.
 
 ## Padrão visual — Home e shell (02/12/2026)
 

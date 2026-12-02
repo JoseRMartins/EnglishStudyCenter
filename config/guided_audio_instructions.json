@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "description": "Instruções faladas fixas do Guided Audio. Mesmo ID e mesmo texto em todas as aulas, para o cache gerar uma vez e o usuário aprovar uma vez (docs/modules/GUIDED_AUDIO.md). O validador recusa ins_* diferente daqui.",
+  "instructions": {
+    "ins_listen_repeat": {"text": "Listen and repeat.", "lang": "en-US", "voice": "en_teacher"},
+    "ins_say_in_english": {"text": "Agora, diga em inglês.", "lang": "pt-BR", "voice": "pt_teacher"},
+    "ins_substitute": {"text": "Agora, troque a palavra na frase e diga a frase nova.", "lang": "pt-BR", "voice": "pt_teacher"},
+    "ins_negative": {"text": "Agora, passe a frase para a negativa.", "lang": "pt-BR", "voice": "pt_teacher"},
+    "ins_question": {"text": "Agora, transforme a frase em pergunta.", "lang": "pt-BR", "voice": "pt_teacher"},
+    "ins_answer": {"text": "Agora, responda à pergunta em inglês. Depois, compare com a resposta modelo.", "lang": "pt-BR", "voice": "pt_teacher"},
+    "ins_listen_dialogue": {"text": "Ouça a conversa.", "lang": "pt-BR", "voice": "pt_teacher"},
+    "ins_role_play": {"text": "Agora é a sua vez. Você responde na conversa e depois ouve a resposta modelo.", "lang": "pt-BR", "voice": "pt_teacher"},
+    "ins_final_review": {"text": "Revisão final. Diga em inglês.", "lang": "pt-BR", "voice": "pt_teacher"},
+    "ins_end": {"text": "Muito bem! Você terminou esta aula.", "lang": "pt-BR", "voice": "pt_teacher"}
+  }
+}

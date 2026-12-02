@@ -1,8 +1,9 @@
 """Rotas do núcleo (etapa 1).
 
-Implementadas: home, catálogo por módulo, visão geral do pacote, mídia publicada
-(áudio com Range e imagens referenciadas), progresso e /health.
-Rotas de item/check/reveal/rate chegam com os motores dos módulos (etapas 3–6).
+Implementadas: home, catálogo por módulo, página do pacote (player do Guided
+Audio na etapa 3; visão geral para os demais), item do Guided Audio (faixa),
+mídia publicada (áudio com Range e imagens referenciadas), progresso e /health.
+check/reveal/rate chegam com os motores dos outros módulos (etapas 4–6).
 """
 
 from __future__ import annotations
@@ -10,12 +11,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from flask import Blueprint, abort, current_app, jsonify, render_template, request, send_file
+from flask import Blueprint, abort, current_app, jsonify, render_template, request, send_file, url_for
 from werkzeug.exceptions import HTTPException
 
 from app import catalog
 from app.db import get_db, utc_now
 from app.modules import MODULES
+from app.modules import guided_audio
 from app.safety import IMAGE_NAME_RE, is_safe_id, safe_join
 from app.security import MEDIA_CSP
 
@@ -65,7 +67,69 @@ def module_catalog(module: str):
 def package_page(module: str, package_id: str):
     info = _module_or_404(module)
     pkg = _package_or_404(module, package_id)
+    if module == "guided_audio":
+        return _guided_audio_page(info, pkg)
     return render_template("package.html", module=info, pkg=pkg, c=pkg.content)
+
+
+def _saved_progress(module: str, pkg: catalog.Package) -> tuple[dict, bool]:
+    row = get_db().execute(
+        "SELECT position_json, completed FROM progress WHERE module = ? AND package_id = ? AND revision = ?",
+        (module, pkg.id, pkg.revision),
+    ).fetchone()
+    if row is None:
+        return {}, False
+    try:
+        position = json.loads(row["position_json"])
+    except ValueError:
+        position = {}
+    return (position if isinstance(position, dict) else {}), bool(row["completed"])
+
+
+def _guided_audio_page(info, pkg: catalog.Package):
+    tracks = guided_audio.outline(pkg.content)
+    position, completed = _saved_progress("guided_audio", pkg)
+    ids = [t["id"] for t in tracks]
+    start = ids.index(position["track"]) if position.get("track") in ids else 0
+    data = {
+        "module": "guided_audio",
+        "package_id": pkg.id,
+        "revision": pkg.revision,
+        "tracks": tracks,
+        "start_index": start,
+        "resumed": bool(position.get("track") in ids and start > 0),
+        "completed": completed,
+        "item_url": url_for("core.package_item", module="guided_audio", package_id=pkg.id, item_id="__ID__"),
+        "progress_url": url_for("core.save_progress", module="guided_audio", package_id=pkg.id),
+    }
+    return render_template(
+        "guided_audio/lesson.html",
+        module=info,
+        pkg=pkg,
+        c=pkg.content,
+        tracks=tracks,
+        start_index=start,
+        completed=completed,
+        minutes=guided_audio.lesson_minutes(pkg),
+        player_data=data,
+    )
+
+
+@bp.get("/api/m/<module>/<package_id>/items/<item_id>")
+def package_item(module: str, package_id: str, item_id: str):
+    pkg = _package_or_404(module, package_id)
+    if module != "guided_audio":
+        abort(404, description="Itens deste módulo chegam nas próximas etapas")
+    if not is_safe_id(item_id):
+        abort(404)
+    payload = guided_audio.track_payload(
+        pkg,
+        item_id,
+        lambda aid: url_for("core.media_audio", module=module, package_id=package_id, audio_id=aid),
+    )
+    if payload is None:
+        abort(404, description="Faixa não encontrada")
+    return jsonify(payload)
 
 
 # --- mídia publicada -------------------------------------------------------
