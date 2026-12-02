@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "engine": {
+    "name": "kokoro-82m",
+    "package": "kokoro-onnx",
+    "package_version": "0.6.1",
+    "onnxruntime_version": "1.32.0",
+    "release": "model-files-v1.0",
+    "variant": "fp32",
+    "license": "Kokoro-82M: Apache-2.0 (hexgrad/Kokoro-82M); kokoro-onnx: MIT",
+    "model": {
+      "file": "models/kokoro/kokoro-v1.0.onnx",
+      "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
+      "size": 325532387,
+      "sha256": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5"
+    },
+    "voices": {
+      "file": "models/kokoro/voices-v1.0.bin",
+      "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+      "size": 28214398,
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    }
+  },
+  "runtime": {
+    "providers": ["CPUExecutionProvider"],
+    "intra_op_threads": 2,
+    "inter_op_threads": 1
+  },
+  "speed": 1.0,
+  "encoding": {
+    "profile": "mp3-mono-24k-64k-loudnorm-v1",
+    "codec": "libmp3lame",
+    "channels": 1,
+    "sample_rate": 24000,
+    "bitrate": "64k",
+    "loudnorm": "I=-16:TP=-1.5:LRA=11"
+  },
+  "ffmpeg": {
+    "ffmpeg": ".tools/ffmpeg/bin/ffmpeg.exe",
+    "ffprobe": ".tools/ffmpeg/bin/ffprobe.exe"
+  },
+  "languages": {
+    "en-US": {"g2p": "en-us", "voices": ["am_michael", "am_fenrir", "am_puck", "am_echo", "am_liam", "am_eric", "am_onyx", "am_santa"]},
+    "pt-BR": {"g2p": "pt-br", "voices": ["pm_alex"], "reserve": ["pm_santa"]}
+  },
+  "rejected_voices": ["am_adam"],
+  "presets": {
+    "en_teacher": {"lang": "en-US", "voice": "am_michael"},
+    "pt_teacher": {"lang": "pt-BR", "voice": "pm_alex"},
+    "en_any": {"lang": "en-US", "pool": "en-US", "select": "sha256(text) mod 8"}
+  }
+}

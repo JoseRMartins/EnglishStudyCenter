@@ -1,0 +1,17 @@
+# Ambiente e ferramentas locais (recriáveis pela etapa 0)
+.venv/
+.tools/
+models/
+
+# Fontes e dados pessoais: nunca versionar automaticamente
+sources/
+content/
+staging/
+data/
+
+# Caches e temporários
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tmp
+*.wav
