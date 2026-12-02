@@ -41,6 +41,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from tools import audio_index, textlang
+from tools.respell import respell
 from tools.validate import validate
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -649,6 +650,16 @@ STATUS_LABEL = {
 }
 
 
+def figured(phonemes: str | None) -> str | None:
+    """Pronúncia figurada da saída en-us do espeak; None se houver fonema sem grafia definida."""
+    if not phonemes:
+        return None
+    try:
+        return respell(phonemes)
+    except ValueError:
+        return None
+
+
 def _clip_html(c: Clip, base: Path) -> str:
     e = html.escape
     rel = Path(os.path.relpath(c.path, base)).as_posix()
@@ -667,8 +678,12 @@ def _clip_html(c: Clip, base: Path) -> str:
     if pron:
         forced = ", ".join(f"{e(k)} → /{e(v)}/" for k, v in pron.items())
         extra += f"<p class=pron>pron: {forced} ({c.pron_replacements} troca(s))</p>"
-    if c.phonemes:
-        extra += f"<p class=ph>fonemas: <code>{e(c.phonemes)}</code></p>"
+    if c.phonemes and c.entry["lang"].startswith("en"):
+        # Pronúncia figurada para leitor brasileiro (docs/AUDIO.md); IPA do espeak só recolhido, para conferir pron.
+        fig = figured(c.phonemes)
+        if fig:
+            extra += f"<p class=ph lang=pt-BR>pronúncia: <b>{e(fig)}</b></p>"
+        extra += f"<details class=ipa><summary>IPA do espeak</summary><code>{e(c.phonemes)}</code></details>"
     if c.suspect:
         extra += f"<p class=sus>suspeito: {e('; '.join(c.suspect))}</p>"
     return (
@@ -733,6 +748,7 @@ def write_review(result: BatchResult, docs: dict[Path, dict], review_path: Path 
                     "package": c.pkg_id, "id": c.audio_id, "text": c.text, "lang": c.entry["lang"],
                     "voice_ref": c.entry["voice"], "voice": c.voice, "pron": c.entry.get("pron") or {},
                     "status": c.status, "error": c.error, "phonemes": c.phonemes,
+                    "figured": figured(c.phonemes) if c.entry["lang"].startswith("en") else None,
                     "pron_replacements": c.pron_replacements, "synth_s": c.synth_s, "audio_s": c.audio_s,
                     "rtf": round(c.synth_s / c.audio_s, 3) if c.synth_s and c.audio_s else None,
                     "duration_ms": c.duration_ms, "ms_per_char": c.ms_per_char, "peak": c.peak,
@@ -752,7 +768,7 @@ ul{list-style:none;padding:0}li{background:#fff;border:1px solid #dcd8cf;border-
 .text{font-size:1.1rem;margin:0 0 .3rem}.meta{font-size:.85rem;margin:0 0 .4rem}.ph,.pron{font-size:.85rem;margin:.2rem 0}
 .sus{color:#8a3b00;font-weight:600;margin:.2rem 0}.fail{background:#fde8e4;border-radius:10px;padding:.5rem 1rem}
 audio{width:100%;margin-top:.3rem}code{background:#ece8df;padding:0 .3rem;border-radius:4px}.none{color:#5b606b}
-summary{cursor:pointer;font-weight:600;margin-top:2rem}
+summary{cursor:pointer;font-weight:600;margin-top:2rem}.ipa{font-size:.8rem;color:#5b606b}.ipa summary{font-weight:400;margin:0}
 """
 
 

@@ -332,6 +332,10 @@ def test_real_kokoro_read_past_with_pron(env, cache):
     clip = next(c for c in report["clips"] if c["id"] == "read_past")
     assert clip["pron_replacements"] == 1
     assert "ɹˈɛd" in clip["phonemes"] and "ɹˈiːd" not in clip["phonemes"]
+    assert " réd " in f" {clip['figured']} "  # pronúncia figurada segue o pron
     pt = next(c for c in report["clips"] if c["id"] == "read_cue")
     assert pt["voice"] == "pm_alex" and pt["status"] == "synth"
+    assert pt["figured"] is None  # fala em português não ganha pronúncia figurada
+    page = (pkg / "review.html").read_text(encoding="utf-8")
+    assert "pronúncia: <b>" in page and "fonemas:" not in page
     assert validate(pkg, "ready", env.paths).errors == []

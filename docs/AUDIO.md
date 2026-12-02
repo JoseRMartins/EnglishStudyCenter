@@ -47,6 +47,35 @@ Por isso cada item de `audio` aceita `pron`: objeto palavra → fonemas, por exe
 
 `config/heteronyms.json` lista palavras de risco (read, lead, live, record, wind, tear, close, use, present, object, wound, bow, minute, content, desert, permit, project, refuse, row, sow). O validador avisa quando uma delas aparece sem `pron`; o Claude decide pelo contexto se o padrão serve.
 
+## Pronúncia figurada
+
+O IPA do espeak-ng (`ɹᵻmˈɛmbɚ`) não serve para estudo. Onde a pronúncia for exibida, usa-se a **pronúncia figurada**, padrão próprio para quem lê inglês com olhos de brasileiro, gerado por `tools/respell.py` a partir dos mesmos fonemas usados na síntese (inclusive `pron`). Só fala em inglês recebe; fala em português não mostra fonemas. É aproximação de leitura: o áudio é a referência.
+
+- Palavras de 2+ sílabas: sílabas com hífen e tônica em MAIÚSCULAS (`ri-MÉM-bâr`, `BIÚ-ri-fal`). Monossílabos sem marca (`rrí`, `laik`).
+- Encontros com s no meio da palavra se dividem (`MÂS-téch`); `ng` nunca abre sílaba (`SING-âr`).
+
+| Som (IPA) | Escreve | Exemplo |
+|---|---|---|
+| iː / ɪ, i, ᵻ | í / i | sheep `chíp`, ship `chip` |
+| uː / ʊ | ú / u | food `fúd`, look `luk` |
+| ɛ, æ | é | bed `béd`, bad `béd` |
+| ʌ | â | but `bât` |
+| ə, ɐ (fraca) | a | a `a`, the `dha` |
+| ɑ, ɑː / ɔ, ɔː | á / ó | dark `dárk`, tall `tól` |
+| ɜː, ɚ | âr | her `rrâr`, father `FÁ-dhâr` |
+| aɪ, eɪ, oʊ, aʊ, ɔɪ | ai, ei, ou, au, ói | like `laik`, how `rrau` |
+| h | rr (sopro, como o r de "rato") | he `rrí`, hair `rrér` |
+| ɹ, ɾ | r (sempre retroflexo, o r caipira; nunca o de "rato") | red `réd`, beautiful `BIÚ-ri-fal` |
+| θ / ð | th / dh (língua entre os dentes) | think `think`, they `dhei` |
+| ʃ, ʒ, tʃ, dʒ | ch, j, tch, dj | she `chí`, church `tchârtch`, jump `djâmp` |
+| ŋ | ng (n antes de k/g) | long `lóng`, think `think` |
+| j / w | i / u | you `iú`, what `uât` |
+| k / ɡ | k / g (gu antes de e, i) | give `guiv` |
+
+`t` e `d` são sempre duros (`MÍ-di-am`, nunca "mídjiam"); `l` final é o do inglês, sem virar "u". Fonema sem grafia na tabela é erro, não chute: amplie a tabela e o teste (`tests/test_respell.py`).
+
+No `review.html` cada fala em inglês mostra `pronúncia:` e, recolhido, o IPA do espeak, útil só para conferir um `pron`.
+
 ## Lote
 
 1. Ler JSON validado em staging e montar a fila a partir de `audio`. Um idioma por clipe, preset compatível com o idioma. Pausas são eventos do player, nunca silêncio sintetizado.

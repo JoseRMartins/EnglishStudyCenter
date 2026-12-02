@@ -1,12 +1,12 @@
 # STATUS
 
 ## Etapa atual
-Etapa 3 (Guided Audio) **implementada** em 02/12/2026; o usuário escolheu o W4, capítulo 7, para o piloto. Player, comando por capítulo e aula piloto `w4-c07-l97-98` estão prontos: 172 testes passando, doctor sem falhas e piloto em `--ready`. **Aguardando o usuário ouvir** `staging\_chapters\w4-c07\review.html` (instruções PT novas). Só depois da aprovação: publicar o piloto (`tools.chapter publish W4 7 --approved`) e estudar pela aplicação. As aulas 99–100 e 101–102 e a etapa 4 só serão feitas a pedido do usuário.
+Etapa 3 (Guided Audio) **implementada** em 02/12/2026; o usuário escolheu o W4, capítulo 7, para o piloto. Player, comando por capítulo e aula piloto `w4-c07-l97-98` estão prontos: 195 testes passando (após a pronúncia figurada), doctor sem falhas e piloto em `--ready`. Review **aprovado pelo usuário** em 02/12/2026 (vozes, 10 instruções PT fixas, clipes suspeitos), com um ajuste: a transcrição fonética passou a usar a pronúncia figurada para brasileiros (`tools/respell.py`, `docs/AUDIO.md`). Piloto **publicado** (build `20261202-191038`); o usuário já pode estudar pela aplicação. As aulas 99–100 e 101–102 e a etapa 4 só serão feitas a pedido do usuário.
 
 ## Capítulos gerados
 | Livro | Capítulo | Data | Pacotes | Clipes | Tempo de síntese | Situação |
 |---|---|---|---|---|---|---|
-| W4 | 7 (Describing People) | 02/12/2026 | Guided Audio `w4-c07-l97-98` (piloto da etapa 3; 99–100 e 101–102 ainda não) | 117 (115 sintetizados, 2 do cache) | 464,5 s no total (síntese 409,7 s, RTF 1,91; pico 703 MB) | staging, `--ready` ok, aguardando escuta do review |
+| W4 | 7 (Describing People) | 02/12/2026 | Guided Audio `w4-c07-l97-98` (piloto da etapa 3; 99–100 e 101–102 ainda não) | 117 (115 sintetizados, 2 do cache) | 464,5 s no total (síntese 409,7 s, RTF 1,91; pico 703 MB) | review aprovado e publicado em 02/12/2026 (build `20261202-191038`) |
 
 ## Etapa 3 — Guided Audio (02/12/2026)
 
@@ -65,9 +65,21 @@ Etapa 3 (Guided Audio) **implementada** em 02/12/2026; o usuário escolheu o W4,
 | Console | Sem erros; o bloco de dados `application/json` não viola a CSP |
 
 ### Pendências da etapa 3
-1. Usuário: ouvir `staging\_chapters\w4-c07\review.html`. Ele tem 4 vozes (amostra), as 10 instruções PT fixas novas, que serão aprovadas uma vez para todas as aulas, e os 8 clipes suspeitos. Depois, aprovar ou pedir ajustes.
-2. Depois da aprovação: `.\.venv\Scripts\python.exe -m tools.chapter publish W4 7 --approved` e estudar pela aplicação. O teste com ouvido humano (som, ritmo das pausas) é do usuário.
+1. ~~Usuário: ouvir `staging\_chapters\w4-c07\review.html`.~~ Aprovado em 02/12/2026: 4 vozes, as 10 instruções PT fixas (valem para todas as aulas) e os 8 clipes suspeitos. Único ajuste pedido: o IPA do espeak exibido estava ilegível ("bugado"); trocado pela pronúncia figurada (abaixo).
+2. ~~Publicar~~ `tools.chapter publish W4 7 --approved` em 02/12/2026 → `content/guided_audio/w4-c07-l97-98/builds/20261202-191038`; página e MP3 conferidos pelo cliente de teste do Flask. O teste com ouvido humano no player (som, ritmo das pausas) é do usuário.
 3. Aulas 99–100 e 101–102 do capítulo 7 e Interactive Practice/Flashcards do capítulo: só a pedido.
+
+### Pronúncia figurada (02/12/2026)
+Pedido do usuário ao aprovar o review: a transcrição fonética precisa de um padrão próprio para brasileiro lendo inglês.
+
+| Entrega | Onde |
+|---|---|
+| Conversor dos fonemas en-us do espeak-ng (os mesmos da síntese, inclusive `pron`) para pronúncia figurada: sílabas com hífen, tônica em maiúsculas, í/ú longas, é/á/ó abertas, â, rr = h, r = r retroflexo, th/dh, ch/j/tch/dj, ng, gu antes de e/i; fonema desconhecido é erro | `tools/respell.py` |
+| Padrão documentado com tabela | `docs/AUDIO.md` § Pronúncia figurada |
+| `review.html`: inglês mostra `pronúncia:` e o IPA recolhido; português não mostra fonemas; `review.json` ganhou `figured` | `tools/audio_batch.py` |
+| Testes: 11 frases reais do capítulo, regras (th, ŋ, gu, consoante silábica, divisão silábica), saída só em latim, erro em fonema desconhecido; lote real confere `figured` com `pron` | `tests/test_respell.py`, `tests/test_audio_batch.py` |
+
+Exemplos do capítulo: `What does he look like?` → `uât dâz rrí luk laik?`; `She's a beautiful brunette.` → `chíz a BIÚ-ri-fal brú-NÉT.` O review do capítulo foi regenerado (117 clipes já prontos, 0,9 s, modelo não carregado). O player ainda não exibe pronúncia; só se o usuário pedir.
 
 ## Padrão visual — Home e shell (02/12/2026)
 
@@ -140,7 +152,7 @@ Pedido do usuário: aplicar `docs/DESIGN.md` à Home e ao shell; catálogo, paco
 | Retomada: índice parcial guarda só o concluído; ao reiniciar apaga a pasta de trabalho `.audio_work/`, ignora trava órfã (`msvcrt.locking`, solta quando o processo morre) e regenera MP3 truncado/alterado. Dois lotes no mesmo pacote ao mesmo tempo são recusados | `PackageLock`, `run_batch` |
 | Órfãos: IDs que saíram do mapa `audio` são removidos do índice e de `audio/` | `prune_orphans` |
 | Checagens: ffprobe (mp3, mono, 24 kHz, duração), silêncio (pico < 0,01) = falha fora do índice, ms/caractere fora de 35–110 = suspeito, diferença síntese × MP3 > 200 ms = suspeito | `_check_and_measure`, `synthesize_clip` |
-| `review.html` (um por execução: no pacote, ou `--review` para vários pacotes de um capítulo) com uma amostra de cada voz, todos os itens com `pron`, com heterônimo, instruções PT (papel `instruction`), suspeitos e falhas; fonemas, voz resolvida, ms/car. e data de geração por clipe; `review.json` com todos os detalhes e tempos | `write_review` |
+| `review.html` (um por execução: no pacote, ou `--review` para vários pacotes de um capítulo) com uma amostra de cada voz, todos os itens com `pron`, com heterônimo, instruções PT (papel `instruction`), suspeitos e falhas; pronúncia figurada (EN, desde 02/12/2026; antes IPA cru), voz resolvida, ms/car. e data de geração por clipe; `review.json` com todos os detalhes e tempos | `write_review` |
 | Testes | `tests/test_audio_batch.py` (21), `tests/fixtures/etapa2_lote_teste.json` |
 
 Pausas continuam sendo eventos do player; nada de silêncio sintetizado. O app web não importa `audio_batch` (teste).
