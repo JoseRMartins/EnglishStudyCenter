@@ -25,7 +25,7 @@ Estilo Anki simplificado: frase EN de um lado e PT-BR do outro, ambas com áudio
 ## Estudo
 
 - Escolher baralho e direção EN→PT, PT→EN, ou alternada. Mostrar frente e tocar áudio automaticamente após clique inicial. Espaço revela verso, toca o segundo áudio; replay dos lados sem sobreposição. Botões Errei/Difícil/Bom/Fácil (teclas 1–4), próximo, anterior em modo livre.
-- Modo livre (ordenado/embaralhado), erros e revisão agendada simples. Cada direção possui estado separado. Modo escuta contínua opcional depois do núcleo: frente → pausa → verso, sem classificar automaticamente.
+- Modo livre (ordenado/embaralhado), erros e revisão agendada simples. Cada direção possui estado separado. Modo escuta contínua opcional depois do núcleo: frente → pausa → verso, sem classificar automaticamente; e modo imersão do baralho, igual ao do Guided Audio (só inglês, 3 s entre frases, vozes `en_mix` na ordem do baralho).
 - Agendamento: FSRS pela biblioteca `fsrs` (py-fsrs, Python puro), parâmetros padrão, retenção desejada 0,9. Errei/Difícil/Bom/Fácil = Again/Hard/Good/Easy. Estado serializado em `flashcard_state.fsrs_card_json`, log em `flashcard_reviews`. Motivo: o Anki moderno também usa FSRS, então a importação do histórico na etapa 8 pode reprocessar o revlog no mesmo modelo. Fila: vencidos, depois novos (limite diário configurável, padrão 20), sem repetir o par cartão/direção antes do vencimento. Modo livre não altera a agenda a menos que o aluno classifique.
 - Não exigir migração do histórico para usar o módulo. No final, estudar mapeamento de GUID/card template/direção do Anki; não prometer equivalência de agendamento. Importação futura deve ter backup, dry-run, contagem de não mapeados, validação e aprovação explícita.
 

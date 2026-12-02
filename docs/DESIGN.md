@@ -116,11 +116,33 @@ Cartão apertável não clicável, fundo pastel. Primeira linha: emoji + nome, 1
 ### 3.6 Bloco literal
 Frase-modelo, fonemas, texto para copiar. Fundo `--bg-soft`, borda esquerda de 4 px na cor forte do módulo, raio 10 px, Roboto Mono 15 px. Texto sempre selecionável, nunca imagem.
 
-### 3.7 Barra de progresso e selo
-Trilho `--line`, preenchimento na cor forte do módulo, altura 10 px, raio total. Ao terminar uma sessão: adesivo com ✓ (troféu no fim de um pacote) e a legenda "🎉 Sessão concluída".
+### 3.7 Progresso segmentado e celebrações
+Toda sessão de estudo (aula, exercícios, cartões) mostra progresso por **barra segmentada**: um segmento por item (faixa, exercício, cartão), agrupados por bloco com um pequeno espaço entre grupos. Concluído = cor forte do módulo; atual = pulsando suave; restante = `--line`. Texto ao lado: "8 de 21 faixas · faltam 13". Clicar num segmento leva ao item; passar o mouse mostra o título.
+
+Celebrações no estilo de jogo, curtas (menos de 1 s) e sem bloquear o áudio nem a interação:
+- **Item concluído:** o segmento enche com um pequeno salto, um adesivo ✓ aparece e some, e uma explosão curta de estrelas ou confete sai do segmento.
+- **Bloco concluído:** pílula "Bloco concluído" com animação de entrada.
+- **Sessão concluída:** tela de vitória no próprio cartão, com troféu animado, confete, total de itens e tempo estudado, e botão para voltar.
+
+Só CSS e JS puros, sem biblioteca e sem som de efeito. Com `prefers-reduced-motion`: sem movimento, só a troca de cor. O progresso da sessão fica salvo no SQLite: reabrir retoma do último item, com a opção "Recomeçar".
 
 ### 3.8 Botões
 Primário: cartão apertável compacto, fundo cor forte, texto branco, 16 px 600, altura mínima 44 px. Secundário: fundo branco, borda forte, texto escuro.
+
+### 3.9 Estados da atividade (cor com função)
+Cor codifica o que o aluno deve fazer, nunca enfeita. Cada estado tem cor, ícone e texto, e a mesma cor vale em todos os módulos:
+
+| Estado | Cor | Exemplo de rótulo |
+|---|---|---|
+| Ouça / leia (estímulo em andamento) | cor do módulo | 🎧 Ouça |
+| Sua vez (aluno produz) | Manteiga, com contagem regressiva visual | 🗣️ Sua vez: fale agora |
+| Confira (resposta-modelo, acerto) | Menta | ✅ Confira |
+| Erro, aviso | Pêssego | ✗ Tente de novo |
+| Pausado, inativo | neutros | ⏸ Pausado |
+
+Idioma do texto exibido: pílula `EN` na cor do estado para inglês (texto principal, maior); pílula `PT` em tom secundário para português (texto menor, cor `--muted`).
+
+**Orçamento de cor:** no máximo 3 cores da paleta visíveis ao mesmo tempo dentro de um cartão, além dos neutros. Mais que isso polui; menos que isso (tudo preto ou tudo azul) esconde a hierarquia.
 
 ## 4. Estrutura da tela (shell)
 
@@ -129,6 +151,8 @@ Toda página usa `base.html` com três regiões:
 1. **Barra lateral esquerda** (largura 96 px, fundo branco, borda direita `--line`): itens empilhados, cada um com adesivo de 40 px e rótulo de 12 px embaixo. Item ativo: fundo pastel neutro (`--bg-soft`), barra vertical de 4 px à direita na cor forte e rótulo em negrito. **Por decisão do usuário, hoje só existe o item Home.** Novos itens só a pedido dele.
 2. **Cabeçalho** (altura 64 px, fundo branco, borda inferior `--line`): título `English Study Center` em Fredoka 22 px 700, cor `--ink`. Nada mais por enquanto.
 3. **Área principal**: fundo `--bg-soft`, conteúdo centralizado com largura máxima de 1120 px e margem de 32 px.
+
+**Telas de estudo** (aula, exercício, cartão): um único cartão principal, centralizado (largura máxima ~760 px), com o conteúdo centralizado dentro dele: contexto (bloco), título do item, estado (3.9), texto, controles e progresso (3.7). Sem painéis laterais de objetivos ou roteiro: a navegação é pela barra segmentada.
 
 Barra lateral e cabeçalho ficam fixos ao rolar. Uso só no PC: projetar para 1280–1920 px de largura; abaixo de 900 px os cartões viram uma coluna.
 

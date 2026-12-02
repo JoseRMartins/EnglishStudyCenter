@@ -12,7 +12,7 @@ Os quatro schemas em `schemas/` são normativos (Draft 2020-12). Os exemplos em 
 | `revision` | inteiro >=1; incrementar ao mudar conteúdo pedagógico |
 | `title` | título exibido |
 | `source` | `kind`, `file` relativo a sources/, `scope` descrevendo lição/tópico/baralho, `sha256` real da fonte |
-| `audio` | dicionário ID → `{text, lang, voice, pron?}`; `lang` = `en-US` ou `pt-BR`; `voice` = preset (`en_teacher`, `pt_teacher`, `en_any`) ou voz aprovada pelo nome; `pron` opcional, palavra → fonemas (`docs/AUDIO.md`) |
+| `audio` | dicionário ID → `{text, lang, voice, pron?}`; `lang` = `en-US` ou `pt-BR`; `voice` = preset (`en_teacher`, `pt_teacher`, `en_any`, `en_mix`) ou voz aprovada pelo nome; `pron` opcional, palavra → fonemas (`docs/AUDIO.md`) |
 
 Áudio referenciado sempre por ID, nunca URL ou Base64. `audio/<id>.mp3` é derivado. `image` opcional no estímulo: `{file,alt}`, caminho `images/...` dentro do pacote. O mapa `audio` contém somente itens usados. `source.file` deve estar na pasta apropriada ao módulo; exemplos usam hash ilustrativo de zeros, rejeitado para publicação.
 

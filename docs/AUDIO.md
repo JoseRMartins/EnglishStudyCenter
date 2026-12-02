@@ -29,7 +29,10 @@ Teste feito pelo Claude fora do Windows do usuário, com `kokoro-onnx` + `kokoro
 | `en_teacher` | `am_michael` (narrador padrão das aulas) |
 | `pt_teacher` | `pm_alex` |
 | `en_any` | uma das 8 vozes EN, escolhida por SHA-256 do texto módulo 8: mesma frase, mesma voz, em qualquer módulo |
+| `en_mix` | frases em inglês **sequenciais** (modelos, respostas, diálogos, imersão): as 8 vozes em blocos de tamanho irregular, de 1 a 7 frases seguidas com a mesma voz, sem padrão previsível e sem repetir a voz do bloco anterior. Semente fixa = ID do pacote, para o resultado ser determinístico e o cache não mudar a cada build. Origem: prompt de imersão do usuário (o cérebro não deve conseguir prever a troca de voz). |
 | nome direto (`am_fenrir` etc.) | a própria voz; usar em diálogos para separar personagens |
+
+Instruções e cues usam o narrador fixo (`en_teacher`, `pt_teacher`). `en_any` fica para itens soltos sem ordem fixa (cartões embaralhados).
 
 Velocidade de síntese 1.0. Alterar voz, preset ou `pron` invalida o cache daquela fala.
 
