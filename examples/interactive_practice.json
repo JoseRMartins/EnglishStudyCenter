@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "module": "interactive_practice",
+  "id": "demo-past",
+  "revision": 1,
+  "title": "Demo — Simple Past",
+  "source": {
+    "kind": "book_txt",
+    "file": "books/demo-past.txt",
+    "scope": "Exemplo fictício",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "audio": {
+    "a_bank": {
+      "text": "She went to the bank yesterday.",
+      "lang": "en-US",
+      "voice": "en_teacher"
+    },
+    "a_visit": {
+      "text": "We visited our friends.",
+      "lang": "en-US",
+      "voice": "en_teacher"
+    }
+  },
+  "objectives": [
+    "Praticar o Simple Past."
+  ],
+  "sections": [
+    {
+      "id": "s_grammar",
+      "title": "Grammar and writing",
+      "exercises": [
+        {
+          "id": "e_choice",
+          "type": "multiple_choice",
+          "instruction": "Complete the exercise.",
+          "prompt": "Which sentence is in the past?",
+          "explanation": "Walked indica passado.",
+          "targets": [
+            "Praticar o Simple Past."
+          ],
+          "options": [
+            {
+              "id": "o1",
+              "text": "I walk to school."
+            },
+            {
+              "id": "o2",
+              "text": "I walked to school."
+            },
+            {
+              "id": "o3",
+              "text": "I am walking to school."
+            }
+          ],
+          "correct_option_id": "o2"
+        },
+        {
+          "id": "e_blank_choice",
+          "type": "fill_blank_choice",
+          "instruction": "Complete the exercise.",
+          "prompt": "She ___ to the bank yesterday.",
+          "explanation": "Went é o passado de go.",
+          "targets": [
+            "Praticar o Simple Past."
+          ],
+          "options": [
+            {
+              "id": "o1",
+              "text": "go"
+            },
+            {
+              "id": "o2",
+              "text": "went"
+            },
+            {
+              "id": "o3",
+              "text": "goes"
+            }
+          ],
+          "correct_option_id": "o2"
+        },
+        {
+          "id": "e_blank_text",
+          "type": "fill_blank_text",
+          "instruction": "Complete the exercise.",
+          "prompt": "We ___ (visit) our friends yesterday.",
+          "explanation": "Acrescente -ed ao verbo regular.",
+          "targets": [
+            "Praticar o Simple Past."
+          ],
+          "model_answer": "visited",
+          "accepted_answers": [
+            "visited"
+          ]
+        },
+        {
+          "id": "e_transform",
+          "type": "transform",
+          "instruction": "Complete the exercise.",
+          "prompt": "She went to the bank yesterday. → negative",
+          "explanation": "Depois de did not, use go.",
+          "targets": [
+            "Praticar o Simple Past."
+          ],
+          "model_answer": "She didn't go to the bank yesterday.",
+          "accepted_answers": [
+            "She didn't go to the bank yesterday.",
+            "She did not go to the bank yesterday."
+          ]
+        },
+        {
+          "id": "e_translate",
+          "type": "translation",
+          "instruction": "Complete the exercise.",
+          "prompt": "Ela foi ao banco ontem.",
+          "explanation": "Went indica uma ação passada.",
+          "targets": [
+            "Praticar o Simple Past."
+          ],
+          "model_answer": "She went to the bank yesterday.",
+          "accepted_answers": [
+            "She went to the bank yesterday.",
+            "Yesterday she went to the bank."
+          ]
+        },
+        {
+          "id": "e_error",
+          "type": "error_correction",
+          "instruction": "Complete the exercise.",
+          "prompt": "She did not went to the bank.",
+          "explanation": "Após did not, use o verbo base.",
+          "targets": [
+            "Praticar o Simple Past."
+          ],
+          "model_answer": "She did not go to the bank.",
+          "accepted_answers": [
+            "She did not go to the bank.",
+            "She didn't go to the bank."
+          ]
+        },
+        {
+          "id": "e_order",
+          "type": "order_tokens",
+          "instruction": "Complete the exercise.",
+          "prompt": "Build a sentence.",
+          "explanation": "O sujeito vem antes do verbo.",
+          "targets": [
+            "Praticar o Simple Past."
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "She"
+            },
+            {
+              "id": "t2",
+              "text": "went"
+            },
+            {
+              "id": "t3",
+              "text": "home"
+            }
+          ],
+          "accepted_orders": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ]
+        },
+        {
+          "id": "e_match",
+          "type": "match_pairs",
+          "instruction": "Complete the exercise.",
+          "prompt": "Match base forms to past forms.",
+          "explanation": "Go → went; see → saw.",
+          "targets": [
+            "Praticar o Simple Past."
+          ],
+          "left": [
+            {
+              "id": "l1",
+              "text": "go"
+            },
+            {
+              "id": "l2",
+              "text": "see"
+            }
+          ],
+          "right": [
+            {
+              "id": "r1",
+              "text": "saw"
+            },
+            {
+              "id": "r2",
+              "text": "went"
+            }
+          ],
+          "pairs": [
+            {
+              "left_id": "l1",
+              "right_id": "r2"
+            },
+            {
+              "left_id": "l2",
+              "right_id": "r1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s_listening",
+      "title": "Listening",
+      "exercises": [
+        {
+          "id": "e_listen",
+          "type": "listen_choice",
+          "instruction": "Complete the exercise.",
+          "prompt": "Where did she go?",
+          "explanation": "O áudio menciona the bank.",
+          "targets": [
+            "Praticar o Simple Past."
+          ],
+          "options": [
+            {
+              "id": "o1",
+              "text": "To the bank."
+            },
+            {
+              "id": "o2",
+              "text": "To the school."
+            },
+            {
+              "id": "o3",
+              "text": "To the park."
+            }
+          ],
+          "correct_option_id": "o1",
+          "stimulus": {
+            "audio_id": "a_bank"
+          }
+        },
+        {
+          "id": "e_dictate",
+          "type": "dictation",
+          "instruction": "Complete the exercise.",
+          "prompt": "Type what you hear.",
+          "explanation": "Visited é regular.",
+          "targets": [
+            "Praticar o Simple Past."
+          ],
+          "model_answer": "We visited our friends.",
+          "accepted_answers": [
+            "We visited our friends."
+          ],
+          "stimulus": {
+            "audio_id": "a_visit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_apply",
+      "title": "Reading and application",
+      "exercises": [
+        {
+          "id": "e_read",
+          "type": "reading_choice",
+          "instruction": "Complete the exercise.",
+          "prompt": "When did she go?",
+          "explanation": "Yesterday significa ontem.",
+          "targets": [
+            "Praticar o Simple Past."
+          ],
+          "options": [
+            {
+              "id": "o1",
+              "text": "Yesterday."
+            },
+            {
+              "id": "o2",
+              "text": "Tomorrow."
+            },
+            {
+              "id": "o3",
+              "text": "Next week."
+            }
+          ],
+          "correct_option_id": "o1",
+          "stimulus": {
+            "text": "She went to the bank yesterday."
+          }
+        },
+        {
+          "id": "e_open",
+          "type": "open_response",
+          "instruction": "Complete the exercise.",
+          "prompt": "What did you do yesterday?",
+          "explanation": "Use o Simple Past para uma ação concluída.",
+          "targets": [
+            "Praticar o Simple Past."
+          ],
+          "model_answer": "I cooked dinner yesterday.",
+          "criteria": [
+            "Verbo no passado.",
+            "Resposta coerente com a pergunta."
+          ]
+        }
+      ]
+    }
+  ]
+}

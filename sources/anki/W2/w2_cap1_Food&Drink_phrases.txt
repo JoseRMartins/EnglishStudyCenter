@@ -1,0 +1,326 @@
+I eat crackers. And you?
+(Eu como biscoitos salgados. E você?)
+
+I drink coffee with milk.
+(Eu bebo café com leite.)
+
+I eat pancakes.
+(Eu como panquecas.)
+
+You eat cookies.
+(Você come bolachas doces.)
+
+I eat bread and ham.
+(Eu como pão com presunto.)
+
+I drink coffee.
+(Eu bebo café.)
+
+You drink water.
+(Você bebe água.)
+
+I eat bread.
+(Eu como pão.)
+
+I eat cheese.
+(Eu como queijo.)
+
+I drink water.
+(Eu bebo água.)
+
+I drink milk.
+(Eu bebo leite.)
+
+You drink juice.
+(Você bebe suco.)
+
+I eat bread and butter.
+(Eu como pão com manteiga.)
+
+I eat crackers and you drink tea.
+(Eu como bolachas salgadas e você bebe chá.)
+
+I eat bread, ham, and cheese. And you?
+(Eu como pão, presunto e queijo. E você?)
+
+Good morning!
+(Bom dia!)
+
+Good afternoon!
+(Boa tarde!)
+
+Good evening!
+(Boa noite!)
+
+I eat toast and jam for breakfast.
+(Eu como torradas com geleia no café da manhã.)
+
+I want a piece of chocolate, please.
+(Eu quero um pedaço de chocolate, por favor.)
+
+I want a slice of pie.
+(Eu quero uma fatia de torta.)
+
+I want banana and granola.
+(Eu quero banana e granola.)
+
+I don't want chocolate pie.
+(Eu não quero torta de chocolate.)
+
+I like apples.
+(Eu gosto de maçã.)
+
+I don't like jam.
+(Eu não gosto de geleia.)
+
+I like to eat cereal and honey.
+(Eu gosto de comer cereal com mel.)
+
+I want to drink orange juice.
+(Eu quero beber suco de laranja.)
+
+I want yogurt and granola.
+(Eu quero iogurte com granola.)
+
+I don't want eggs.
+(Eu não quero ovos.)
+
+I like to drink juice.
+(Eu gosto de beber suco.)
+
+I want to drink milk.
+(Eu quero beber leite.)
+
+I want to eat honey.
+(Eu quero comer mel.)
+
+I like oranges.
+(Eu gosto de laranja.)
+
+I don't like apple juice.
+(Eu não gosto de suco de maçã.)
+
+I like chocolate pie.
+(Eu gosto de torta de chocolate.)
+
+I want a piece of cheese.
+(Eu quero um pedaço de queijo.)
+
+I want to eat toast for breakfast.
+(Eu quero comer torradas no café da manhã.)
+
+You drink coffee and I drink tea.
+(Você bebe café e eu bebo chá.)
+
+I eat ham and cheese.
+(Eu como presunto e queijo.)
+
+I like to eat.
+(Eu gosto de comer.)
+
+I want a piece of bread.
+(Eu quero um pedaço de pão.)
+
+I want orange juice.
+(Eu quero suco de laranja.)
+
+I like apple pie.
+(Eu gosto de torta de maçã.)
+
+I eat eggs for breakfast.
+(Eu como ovos no café da manhã.)
+
+I want to drink water.
+(Eu quero beber água.)
+
+I want to eat a piece of chocolate.
+(Eu quero comer um pedaço de chocolate.)
+
+I want a slice of apple pie.
+(Eu quero uma fatia de torta de maçã.)
+
+I want to drink apple tea.
+(Eu quero beber chá de maçã.)
+
+I want to drink coffee with milk.
+(Eu quero beber café com leite.)
+
+I eat bread and butter for breakfast.
+(Eu como pão com manteiga no café da manhã.)
+
+I drink orange juice.
+(Eu bebo suco de laranja.)
+
+I eat banana pancakes for breakfast.
+(Eu como panquecas de banana no café da manhã.)
+
+I eat cereal and honey for breakfast.
+(Eu como cereal com mel no café da manhã.)
+
+I eat cereal for breakfast.
+(Eu como cereal no café da manhã.)
+
+I want granola.
+(Eu quero granola.)
+
+I don't want granola.
+(Eu não quero granola.)
+
+I want a glass of water, please.
+(Eu quero um copo d'água, por favor.)
+
+I want a cup of tea.
+(Eu quero uma xícara de chá.)
+
+I eat rice and beans for lunch.
+(Eu como arroz e feijão no almoço.)
+
+I prefer to eat fish for dinner.
+(Eu prefiro comer peixe no jantar.)
+
+Do you eat fish?
+(Você come peixe?)
+
+Do you want to eat French fries?
+(Você quer comer batatas fritas?)
+
+Do you eat bread for breakfast?
+(Você come pão no café da manhã?)
+
+What do you eat for dinner?
+(O que você come no jantar?)
+
+What do you want to drink?
+(O que você quer beber?)
+
+What do you like to eat?
+(O que você gosta de comer?)
+
+I prefer to drink a glass of water.
+(Eu prefiro beber um copo de água.)
+
+I prefer to eat beef and vegetables.
+(Eu prefiro comer carne e legumes.)
+
+I prefer juice to soda.
+(Eu prefiro suco a refrigerante.)
+
+I love French fries.
+(Eu amo batatas fritas.)
+
+I prefer to eat chicken and salad for lunch.
+(Eu prefiro comer frango e salada no almoço.)
+
+Do you like sausages and bacon?
+(Você gosta de linguiça e bacon?)
+
+Do you want to drink juice?
+(Você quer beber suco?)
+
+Do you want to eat fish or beef for dinner?
+(Você quer comer peixe ou carne no jantar?)
+
+What do you like?
+(Do que você gosta?)
+
+What do you want to eat?
+(O que você quer comer?)
+
+Do you drink coffee?
+(Você bebe café?)
+
+Do you eat beef?
+(Você come carne?)
+
+Do you love chocolate?
+(Você ama chocolate?)
+
+Do you want a glass of water?
+(Você quer um copo de água?)
+
+Do you want a slice of apple pie?
+(Você quer uma fatia de torta de maçã?)
+
+What do you love to eat?
+(O que você ama comer?)
+
+What do you eat and drink for breakfast?
+(O que você come e bebe no café da manhã?)
+
+What do you prefer to eat for lunch?
+(O que você prefere comer no almoço?)
+
+What do you want to eat for dinner?
+(O que você quer comer no jantar?)
+
+What do you prefer: French fries or vegetables?
+(O que você prefere: batatas fritas ou legumes?)
+
+I love to eat rice and beans for lunch.
+(Eu adoro comer arroz e feijão no almoço.)
+
+Sorry. I don't like to eat French fries for dinner.
+(Desculpe. Eu não gosto de comer batata frita no jantar.)
+
+Do you prefer bacon or sausage?
+(Você prefere bacon ou salsicha?)
+
+Excuse me. What do you want to drink?
+(Com licença. O que você quer beber?)
+
+I love vegetables. And you?
+(Eu adoro legumes. E você?)
+
+Do you want a cup of tea or a cup of coffee?
+(Você quer uma xícara de chá ou uma xícara de café?)
+
+What do you want to drink: juice or soda?
+(O que você quer beber: suco ou refrigerante?)
+
+Do you want a glass of apple juice?
+(Você quer um copo de suco de maçã?)
+
+I love to drink orange juice and eat French fries for dinner.
+(Eu adoro beber suco de laranja e comer batata frita no jantar.)
+
+I don't want to drink a glass of juice.
+(Eu não quero beber um copo de suco.)
+
+I want to drink a cup of coffee.
+(Eu quero beber uma xícara de café.)
+
+Do you prefer butter or jam?
+(Você prefere manteiga ou geleia?)
+
+What do you want to eat for lunch?
+(O que você quer comer no almoço?)
+
+Do you eat cookies for dinner?
+(Você come bolachas no jantar?)
+
+Do you want to eat a piece of ham?
+(Você quer comer um pedaço de presunto?)
+
+I don't like orange juice, I prefer to drink a cup of coffee for breakfast.
+(Eu não gosto de suco de laranja, prefiro beber uma xícara de café no café da manhã.)
+
+I drink juice and I eat bread and cheese for lunch.
+(Eu bebo suco e como pão com queijo no almoço.)
+
+I like to eat toast and honey.
+(Eu gosto de comer torrada com mel.)
+
+Do you want a glass of soda and a slice of pie?
+(Você quer um copo de refrigerante e uma fatia de torta?)
+
+Do you want a glass of juice or a glass of soda?
+(Você quer um copo de suco ou um copo de refrigerante?)
+
+Do you prefer to eat fish or chicken for dinner?
+(Você prefere comer peixe ou frango no jantar?)
+
+Do you prefer to drink milk or juice for breakfast?
+(Você prefere beber leite ou suco no café da manhã?)
+
+I don't like to eat rice and beans.
+(Eu não gosto de comer arroz e feijão.)

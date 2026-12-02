@@ -1,0 +1,106 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "module": {
+      "const": "flashcards"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "source": {
+      "$ref": "https://english-study-center.invalid/schemas/common.schema.json#/$defs/source"
+    },
+    "audio": {
+      "$ref": "https://english-study-center.invalid/schemas/common.schema.json#/$defs/audio_map"
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12000
+          },
+          "pt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12000
+          },
+          "audio_en": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+          },
+          "audio_pt": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "en",
+          "pt",
+          "audio_en",
+          "audio_pt",
+          "tags"
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "module",
+    "id",
+    "revision",
+    "title",
+    "source",
+    "audio",
+    "cards"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-study-center.invalid/schemas/flashcards.schema.json",
+  "allOf": [
+    {
+      "properties": {
+        "source": {
+          "properties": {
+            "kind": {
+              "const": "anki_text"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

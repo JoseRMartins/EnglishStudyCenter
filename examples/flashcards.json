@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "module": "flashcards",
+  "id": "demo-deck",
+  "revision": 1,
+  "title": "Demo — frases bilíngues",
+  "source": {
+    "kind": "anki_text",
+    "file": "anki/demo.tsv",
+    "scope": "Baralho fictício",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "audio": {
+    "c_001_en": {
+      "text": "I have to leave now.",
+      "lang": "en-US",
+      "voice": "en_any"
+    },
+    "c_002_en": {
+      "text": "Could you help me?",
+      "lang": "en-US",
+      "voice": "en_any"
+    },
+    "c_001_pt": {
+      "text": "Eu tenho que sair agora.",
+      "lang": "pt-BR",
+      "voice": "pt_teacher"
+    },
+    "c_002_pt": {
+      "text": "Você poderia me ajudar?",
+      "lang": "pt-BR",
+      "voice": "pt_teacher"
+    }
+  },
+  "cards": [
+    {
+      "id": "c_001",
+      "en": "I have to leave now.",
+      "pt": "Eu tenho que sair agora.",
+      "audio_en": "c_001_en",
+      "audio_pt": "c_001_pt",
+      "tags": [
+        "daily"
+      ]
+    },
+    {
+      "id": "c_002",
+      "en": "Could you help me?",
+      "pt": "Você poderia me ajudar?",
+      "audio_en": "c_002_en",
+      "audio_pt": "c_002_pt",
+      "tags": []
+    }
+  ]
+}

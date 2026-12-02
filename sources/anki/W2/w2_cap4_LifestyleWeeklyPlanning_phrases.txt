@@ -1,0 +1,443 @@
+What time is it?
+(Que horas são?)
+
+It's two o'clock.
+(São duas horas.)
+
+I have lunch at noon.
+(Eu almoço ao meio-dia.)
+
+I do the dishes every day.
+(Eu lavo a louça todos os dias.)
+
+I need to do the laundry.
+(Eu preciso lavar a roupa.)
+
+What time do you go to bed?
+(A que horas você vai dormir?)
+
+I go to bed at 10:00 P.M.
+(Eu vou dormir às 10:00 da noite.)
+
+What time do you get up?
+(A que horas você se levanta?)
+
+I get up at 8:00 A.M.
+(Eu me levanto às 8:00 da manhã.)
+
+They have class at seven o'clock.
+(Eles têm aula às sete horas.)
+
+We work until six o'clock.
+(Nós trabalhamos até as seis horas.)
+
+I cook lunch for my family.
+(Eu cozinho o almoço para minha família.)
+
+Do you want some tomato sauce?
+(Você quer um pouco de molho de tomate?)
+
+I like to sleep in the living room.
+(Eu gosto de dormir na sala de estar.)
+
+You don't have to do the laundry today.
+(Você não tem que lavar roupa hoje.)
+
+Do they study until noon?
+(Eles estudam até meio-dia?)
+
+I need to clean my bedroom today.
+(Eu preciso limpar meu quarto hoje.)
+
+I don't have time to clean the kitchen now.
+(Eu não tenho tempo para limpar a cozinha agora.)
+
+We have to sleep on the couch.
+(Nós temos que dormir no sofá.)
+
+What time do you go to work?
+(A que horas você vai ao trabalho?)
+
+I usually go to work at 7:00 A.M.
+(Eu geralmente vou trabalhar às 7:00 da manhã.)
+
+I sometimes go to the countryside.
+(Eu às vezes vou para o interior.)
+
+Do you clean your house during the week?
+(Você limpa sua casa durante a semana?)
+
+They go to the beach on weekends.
+(Eles vão para a praia nos fins de semana.)
+
+She works at the bank.
+(Ela trabalha no banco.)
+
+He eats bread and butter every day.
+(Ele come pão com manteiga todos os dias.)
+
+She speaks English and German.
+(Ela fala inglês e alemão.)
+
+He stays home in the evening.
+(Ele fica em casa à noite.)
+
+She sleeps on the couch.
+(Ela dorme no sofá.)
+
+She goes to school in the morning.
+(Ela vai à escola de manhã.)
+
+He has two sisters.
+(Ele tem duas irmãs.)
+
+She studies at home.
+(Ela estuda em casa.)
+
+I stay home on Mondays.
+(Eu fico em casa às segundas-feiras.)
+
+I sometimes read at night.
+(Eu às vezes leio à noite.)
+
+They come here during the week.
+(Eles vêm aqui durante a semana.)
+
+He goes home on weekends.
+(Ele vai para casa nos fins de semana.)
+
+She goes to work at 8:00 A.M.
+(Ela vai ao trabalho às 8:00 da manhã.)
+
+He wants to live abroad.
+(Ele quer morar no exterior.)
+
+He has a house in the countryside.
+(Ele tem uma casa no campo.)
+
+She works at home on Tuesdays and Thursdays.
+(Ela trabalha em casa às terças e quintas.)
+
+She has a restaurant at the beach.
+(Ela tem um restaurante na praia.)
+
+He studies in the morning.
+(Ele estuda de manhã.)
+
+He works at home.
+(Ele trabalha em casa.)
+
+They live alone.
+(Eles moram sozinhos.)
+
+She has a new cell phone.
+(Ela tem um celular novo.)
+
+They like to stay home on weekends.
+(Eles gostam de ficar em casa nos fins de semana.)
+
+He goes to work at 8:00 A.M.
+(Ele vai trabalhar às 8:00 da manhã.)
+
+She understands the story.
+(Ela entende a história.)
+
+He eats pasta on Sundays.
+(Ele come macarrão aos domingos.)
+
+She cleans the house on Saturdays.
+(Ela limpa a casa aos sábados.)
+
+He needs a new house.
+(Ele precisa de uma casa nova.)
+
+She gets up early during the week.
+(Ela se levanta cedo durante a semana.)
+
+She comes to the English school on Wednesdays.
+(Ela vem à escola de inglês às quartas-feiras.)
+
+They stay home all day long.
+(Eles ficam em casa o dia todo.)
+
+I don't work out on weekends.
+(Eu não faço exercícios nos fins de semana.)
+
+He doesn't study biology here.
+(Ele não estuda biologia aqui.)
+
+She doesn't know this word in French.
+(Ela não sabe essa palavra em francês.)
+
+She doesn't have cooking class on Tuesdays.
+(Ela não tem aula de culinária às terças-feiras.)
+
+My boyfriend doesn't come here every day.
+(Meu namorado não vem aqui todos os dias.)
+
+I know how to speak English very well.
+(Eu sei falar inglês muito bem.)
+
+Do you know how to speak Italian?
+(Você sabe falar italiano?)
+
+He wants to know more about this subject.
+(Ele quer saber mais sobre esse assunto.)
+
+He studies biology at the university.
+(Ele estuda biologia na universidade.)
+
+Do you know how to go to the university alone?
+(Você sabe ir à universidade sozinho?)
+
+I really want to learn how to cook well.
+(Eu quero muito aprender a cozinhar bem.)
+
+What do you want to learn this year?
+(O que você quer aprender este ano?)
+
+She learns Italian at Wizard.
+(Ela aprende italiano na Wizard.)
+
+He sometimes studies all day long.
+(Ele às vezes estuda o dia todo.)
+
+We only work out in the evening.
+(Nós somente fazemos exercícios à noite.)
+
+She doesn't get up early on Saturdays.
+(Ela não se levanta cedo aos sábados.)
+
+He doesn't want to go to France this month.
+(Ele não quer ir para a França este mês.)
+
+What time do you go to work or to school?
+(A que horas você vai trabalhar ou à escola?)
+
+Do you know how to cook?
+(Você sabe cozinhar?)
+
+Do you want to learn how to speak Spanish?
+(Você quer aprender a falar espanhol?)
+
+Do you usually go to the beach?
+(Você geralmente vai à praia?)
+
+Do you live in a house or in an apartment?
+(Você mora em uma casa ou em um apartamento?)
+
+Do you usually stay home on weekends?
+(Você geralmente fica em casa nos fins de semana?)
+
+Do you like to sleep on the couch?
+(Você gosta de dormir no sofá?)
+
+Do you want to learn more languages?
+(Você quer aprender mais idiomas?)
+
+Do you work out during the week?
+(Você faz exercícios durante a semana?)
+
+What do you want to study this year?
+(O que você quer estudar este ano?)
+
+I want an apple, please.
+(Eu quero uma maçã, por favor.)
+
+Do you go to the gym every day?
+(Você vai à academia todos os dias?)
+
+Do you want to see my new tablet?
+(Você quer ver meu novo tablet?)
+
+She knows how to cook.
+(Ela sabe cozinhar.)
+
+I don't know how to cook.
+(Eu não sei cozinhar.)
+
+Do you like to go to the beach?
+(Você gosta de ir à praia?)
+
+We eat beef on weekends.
+(Nós comemos carne nos fins de semana.)
+
+I want two pancakes, please.
+(Eu quero duas panquecas, por favor.)
+
+What time is it, please? It's five o'clock.
+(Que horas são, por favor? São cinco horas.)
+
+What time do you get up? I get up at 7:00 A.M.
+(A que horas você se levanta? Eu me levanto às 7:00 da manhã.)
+
+I do the laundry in the morning and you clean the kitchen in the afternoon.
+(Eu lavo a roupa de manhã e você limpa a cozinha à tarde.)
+
+We love to cook eggs, rice and vegetables for lunch.
+(Nós amamos cozinhar ovos, arroz e legumes para o almoço.)
+
+I don't have time to cook now. Do you want to go to a restaurant?
+(Eu não tenho tempo de cozinhar agora. Você quer ir a um restaurante?)
+
+Do you want a little tomato soup?
+(Vocês querem um pouco de sopa de tomate?)
+
+I like to cook for my family.
+(Eu gosto de cozinhar para a minha família.)
+
+Do you clean your bedroom every day?
+(Você limpa seu quarto todos os dias?)
+
+They have class at eight o'clock every day.
+(Eles têm aula às oito horas todos os dias.)
+
+You do the dishes and I cook the dinner.
+(Você lava a louça e eu cozinho o jantar.)
+
+She stays home during the week.
+(Ela fica em casa durante a semana.)
+
+He comes to the beach on weekends.
+(Ele vem para a praia aos finais de semana.)
+
+I clean the kitchen and she cleans the bedroom.
+(Eu limpo a cozinha e ela limpa o quarto.)
+
+She goes to school on Mondays and Wednesdays.
+(Ela vai à escola às segundas e quartas-feiras.)
+
+She likes to stay at the countryside on Saturdays and Sundays.
+(Ela adora ficar no interior aos sábados e domingos.)
+
+She has an apartment at the beach.
+(Ela tem um apartamento na praia.)
+
+Do you usually come here on Sundays?
+(Você geralmente vem aqui aos domingos?)
+
+He works until late during the week.
+(Ele trabalha até tarde durante a semana.)
+
+Do you have to go home now?
+(Você tem que ir para casa agora?)
+
+I sometimes go to the beach with my friends.
+(Eu às vezes vou à praia com meus amigos.)
+
+He goes to the beach on weekends.
+(Ele vai para a praia nos fins de semana.)
+
+We sometimes stay home on Saturdays.
+(Nós às vezes ficamos em casa aos sábados.)
+
+She cooks pasta with tomato sauce on Sundays.
+(Ela cozinha macarrão com molho de tomate aos domingos.)
+
+He has a new e-mail address.
+(Ele tem um novo endereço de e-mail.)
+
+She cleans the house during the week.
+(Ela limpa a casa durante a semana.)
+
+She goes to the English class on Mondays and Fridays.
+(Ela vai à aula de inglês às segundas e sextas-feiras.)
+
+He goes to the countryside on weekends.
+(Ele vai para o interior nos fins de semana.)
+
+She speaks Portuguese and he speaks French.
+(Ela fala português e ele fala francês.)
+
+He studies German on Mondays and Wednesdays.
+(Ele estuda alemão às segundas e quartas-feiras.)
+
+I go to work at seven o'clock.
+(Eu vou trabalhar às sete horas.)
+
+She drinks coffee in the morning.
+(Ela bebe café de manhã.)
+
+He goes to school during the week.
+(Ele vai à escola durante a semana.)
+
+We sleep until late on Saturdays.
+(Nós dormimos até tarde aos sábados.)
+
+I don't like to sleep on the couch.
+(Eu não gosto de dormir no sofá.)
+
+My sister doesn't study geography. She studies biology.
+(Minha irmã não estuda geografia. Ela estuda biologia.)
+
+When do they prefer to study math?
+(Quando eles preferem estudar matemática?)
+
+He studies French on weekends.
+(Ele estuda francês aos finais de semana.)
+
+Do you want to learn how to cook? I like to read about cooking.
+(Você quer aprender a cozinhar? Eu gosto de ler sobre culinária.)
+
+I want to know more about this subject. He wants to learn more about math.
+(Eu quero saber mais sobre esse assunto. Ele quer aprender mais sobre matemática.)
+
+He doesn't want to go to the university this year.
+(Ele não quer ir à universidade este ano.)
+
+I have to stay at the university all day long this week.
+(Eu tenho que ficar na universidade o dia todo esta semana.)
+
+What do you learn there? We learn geography.
+(O que você aprende lá? Nós aprendemos geografia.)
+
+She doesn't need to come here to study biology.
+(Ela não precisa vir aqui para estudar biologia.)
+
+I only go to the gym on Tuesdays and Thursdays.
+(Eu só vou para a academia às terças e quintas.)
+
+You don't know my Spanish friend.
+(Você não conhece meu amigo espanhol.)
+
+She doesn't like to learn about new subjects.
+(Ela não gosta de aprender sobre novos assuntos.)
+
+He doesn't have cooking classes on Tuesdays and Thursdays.
+(Ele não tem aula de culinária às terças e quintas.)
+
+We don't read stories to the children.
+(Nós não lemos histórias para as crianças.)
+
+She doesn't want to come to the gym on Wednesday.
+(Ela não quer vir à academia na quarta-feira.)
+
+She doesn't want to learn how to cook fish.
+(Ela não quer aprender a cozinhar peixe.)
+
+They don't have biology classes at school this year.
+(Eles não têm aulas de biologia na escola este ano.)
+
+She likes to cook pasta on weekends.
+(Ela gosta de cozinhar macarrão nos fins de semana.)
+
+He doesn't do the laundry every day.
+(Ele não lava a roupa todos os dias.)
+
+She wants to go home at seven thirty.
+(Ela quer ir para casa às sete e meia.)
+
+When do they clean the house?
+(Quando eles limpam a casa?)
+
+What time do your mother and sister come home?
+(A que horas sua mãe e sua irmã chegam em casa?)
+
+He wants to learn Spanish at school.
+(Ele quer aprender espanhol na escola.)
+
+She doesn't know how to speak French.
+(Ela não sabe como falar francês.)
+
+She needs to read only 50 e-mails every day.
+(Ela precisa ler apenas 50 e-mails por dia.)

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "module": "grammar_lab",
+  "id": "demo-simple-past",
+  "revision": 1,
+  "title": "Demo — Simple Past",
+  "source": {
+    "kind": "grammar",
+    "file": "grammar/demo-grade.txt",
+    "scope": "Tópico fictício; não é a grade real",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "audio": {},
+  "topic": {
+    "id": "simple_past",
+    "order": 1,
+    "name": "Simple Past",
+    "subtopics": [
+      "Negative",
+      "Interrogative"
+    ],
+    "code": "4.2.1"
+  },
+  "reference": {
+    "rule": "Use did + verbo base em perguntas e did not + verbo base em negativas.",
+    "examples": [
+      "Did she work yesterday?",
+      "She didn't work yesterday."
+    ]
+  },
+  "sections": [
+    {
+      "id": "s_negative",
+      "title": "Negative",
+      "exercises": [
+        {
+          "id": "g_neg",
+          "type": "transform",
+          "instruction": "Complete the exercise.",
+          "prompt": "They worked yesterday. → negative",
+          "explanation": "Did not exige o verbo base.",
+          "targets": [
+            "Negative"
+          ],
+          "model_answer": "They didn't work yesterday.",
+          "accepted_answers": [
+            "They didn't work yesterday.",
+            "They did not work yesterday."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s_interrogative",
+      "title": "Interrogative",
+      "exercises": [
+        {
+          "id": "g_question",
+          "type": "transform",
+          "instruction": "Complete the exercise.",
+          "prompt": "He visited his friend. → question",
+          "explanation": "Did precede o sujeito e o verbo fica na base.",
+          "targets": [
+            "Interrogative"
+          ],
+          "model_answer": "Did he visit his friend?",
+          "accepted_answers": [
+            "Did he visit his friend?"
+          ]
+        }
+      ]
+    }
+  ]
+}

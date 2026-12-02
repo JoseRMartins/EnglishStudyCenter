@@ -1,0 +1,1509 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-study-center.invalid/schemas/common.schema.json",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "book_txt",
+            "anki_text",
+            "grammar"
+          ]
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^(books|anki|grammar)/[^\\\\]+$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "file",
+        "scope",
+        "sha256"
+      ]
+    },
+    "audio_map": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12000
+          },
+          "lang": {
+            "enum": [
+              "en-US",
+              "pt-BR"
+            ]
+          },
+          "voice": {
+            "enum": [
+              "en_teacher",
+              "pt_teacher",
+              "en_any",
+              "am_michael",
+              "am_fenrir",
+              "am_puck",
+              "am_echo",
+              "am_liam",
+              "am_eric",
+              "am_onyx",
+              "am_santa",
+              "pm_alex",
+              "pm_santa"
+            ]
+          },
+          "pron": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[A-Za-z']{1,40}$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          }
+        },
+        "required": [
+          "text",
+          "lang",
+          "voice"
+        ]
+      }
+    },
+    "exercise": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "type": {
+              "const": "multiple_choice"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stimulus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "audio_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "pattern": "^images/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "alt"
+                  ]
+                }
+              },
+              "required": [],
+              "minProperties": 1
+            },
+            "feedback_audio_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 12000
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ]
+              },
+              "minItems": 2,
+              "uniqueItems": true
+            },
+            "correct_option_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "instruction",
+            "prompt",
+            "explanation",
+            "targets",
+            "options",
+            "correct_option_id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "type": {
+              "const": "fill_blank_choice"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stimulus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "audio_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "pattern": "^images/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "alt"
+                  ]
+                }
+              },
+              "required": [],
+              "minProperties": 1
+            },
+            "feedback_audio_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 12000
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ]
+              },
+              "minItems": 2,
+              "uniqueItems": true
+            },
+            "correct_option_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "instruction",
+            "prompt",
+            "explanation",
+            "targets",
+            "options",
+            "correct_option_id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "type": {
+              "const": "listen_choice"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stimulus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "audio_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "pattern": "^images/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "alt"
+                  ]
+                }
+              },
+              "required": [
+                "audio_id"
+              ],
+              "minProperties": 1
+            },
+            "feedback_audio_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 12000
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ]
+              },
+              "minItems": 2,
+              "uniqueItems": true
+            },
+            "correct_option_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "instruction",
+            "prompt",
+            "explanation",
+            "targets",
+            "options",
+            "correct_option_id",
+            "stimulus"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "type": {
+              "const": "reading_choice"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stimulus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "audio_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "pattern": "^images/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "alt"
+                  ]
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "minProperties": 1
+            },
+            "feedback_audio_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 12000
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ]
+              },
+              "minItems": 2,
+              "uniqueItems": true
+            },
+            "correct_option_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "instruction",
+            "prompt",
+            "explanation",
+            "targets",
+            "options",
+            "correct_option_id",
+            "stimulus"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "type": {
+              "const": "fill_blank_text"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stimulus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "audio_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "pattern": "^images/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "alt"
+                  ]
+                }
+              },
+              "required": [],
+              "minProperties": 1
+            },
+            "feedback_audio_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "accepted_answers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12000
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "model_answer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "instruction",
+            "prompt",
+            "explanation",
+            "targets",
+            "accepted_answers",
+            "model_answer"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "type": {
+              "const": "dictation"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stimulus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "audio_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "pattern": "^images/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "alt"
+                  ]
+                }
+              },
+              "required": [
+                "audio_id"
+              ],
+              "minProperties": 1
+            },
+            "feedback_audio_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "accepted_answers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12000
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "model_answer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "instruction",
+            "prompt",
+            "explanation",
+            "targets",
+            "accepted_answers",
+            "model_answer",
+            "stimulus"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "type": {
+              "const": "translation"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stimulus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "audio_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "pattern": "^images/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "alt"
+                  ]
+                }
+              },
+              "required": [],
+              "minProperties": 1
+            },
+            "feedback_audio_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "accepted_answers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12000
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "model_answer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "instruction",
+            "prompt",
+            "explanation",
+            "targets",
+            "accepted_answers",
+            "model_answer"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "type": {
+              "const": "transform"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stimulus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "audio_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "pattern": "^images/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "alt"
+                  ]
+                }
+              },
+              "required": [],
+              "minProperties": 1
+            },
+            "feedback_audio_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "accepted_answers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12000
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "model_answer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "instruction",
+            "prompt",
+            "explanation",
+            "targets",
+            "accepted_answers",
+            "model_answer"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "type": {
+              "const": "error_correction"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stimulus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "audio_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "pattern": "^images/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "alt"
+                  ]
+                }
+              },
+              "required": [],
+              "minProperties": 1
+            },
+            "feedback_audio_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "accepted_answers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12000
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "model_answer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "instruction",
+            "prompt",
+            "explanation",
+            "targets",
+            "accepted_answers",
+            "model_answer"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "type": {
+              "const": "order_tokens"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stimulus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "audio_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "pattern": "^images/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "alt"
+                  ]
+                }
+              },
+              "required": [],
+              "minProperties": 1
+            },
+            "feedback_audio_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "tokens": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 12000
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ]
+              },
+              "minItems": 2,
+              "uniqueItems": true
+            },
+            "accepted_orders": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "minItems": 2,
+                "uniqueItems": true
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "instruction",
+            "prompt",
+            "explanation",
+            "targets",
+            "tokens",
+            "accepted_orders"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "type": {
+              "const": "match_pairs"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stimulus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "audio_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "pattern": "^images/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "alt"
+                  ]
+                }
+              },
+              "required": [],
+              "minProperties": 1
+            },
+            "feedback_audio_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "left": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 12000
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ]
+              },
+              "minItems": 2,
+              "uniqueItems": true
+            },
+            "right": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 12000
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ]
+              },
+              "minItems": 2,
+              "uniqueItems": true
+            },
+            "pairs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "left_id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                  },
+                  "right_id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                  }
+                },
+                "required": [
+                  "left_id",
+                  "right_id"
+                ]
+              },
+              "minItems": 2,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "instruction",
+            "prompt",
+            "explanation",
+            "targets",
+            "left",
+            "right",
+            "pairs"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "type": {
+              "const": "open_response"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stimulus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "audio_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "pattern": "^images/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "alt"
+                  ]
+                }
+              },
+              "required": [],
+              "minProperties": 1
+            },
+            "feedback_audio_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            },
+            "model_answer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "criteria": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "instruction",
+            "prompt",
+            "explanation",
+            "targets",
+            "model_answer",
+            "criteria"
+          ]
+        }
+      ]
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "https://english-study-center.invalid/schemas/common.schema.json#/$defs/exercise"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "exercises"
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "module": {
+      "const": "interactive_practice"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "source": {
+      "$ref": "https://english-study-center.invalid/schemas/common.schema.json#/$defs/source"
+    },
+    "audio": {
+      "$ref": "https://english-study-center.invalid/schemas/common.schema.json#/$defs/audio_map"
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "https://english-study-center.invalid/schemas/common.schema.json#/$defs/section"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "module",
+    "id",
+    "revision",
+    "title",
+    "source",
+    "audio",
+    "objectives",
+    "sections"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-study-center.invalid/schemas/interactive_practice.schema.json",
+  "allOf": [
+    {
+      "properties": {
+        "source": {
+          "properties": {
+            "kind": {
+              "const": "book_txt"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

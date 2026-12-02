@@ -1,0 +1,174 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "module": {
+      "const": "guided_audio"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "source": {
+      "$ref": "https://english-study-center.invalid/schemas/common.schema.json#/$defs/source"
+    },
+    "audio": {
+      "$ref": "https://english-study-center.invalid/schemas/common.schema.json#/$defs/audio_map"
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "type": {
+                            "const": "play"
+                          },
+                          "audio_id": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+                          },
+                          "role": {
+                            "enum": [
+                              "instruction",
+                              "model",
+                              "cue",
+                              "answer"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "audio_id",
+                          "role"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "type": {
+                            "const": "pause"
+                          },
+                          "seconds": {
+                            "oneOf": [
+                              {
+                                "type": "number",
+                                "minimum": 1,
+                                "maximum": 60
+                              },
+                              {
+                                "const": "auto"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "seconds"
+                        ]
+                      }
+                    ]
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "events"
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "tracks"
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "module",
+    "id",
+    "revision",
+    "title",
+    "source",
+    "audio",
+    "objectives",
+    "blocks"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-study-center.invalid/schemas/guided_audio.schema.json",
+  "allOf": [
+    {
+      "properties": {
+        "source": {
+          "properties": {
+            "kind": {
+              "const": "book_txt"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

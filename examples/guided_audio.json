@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "module": "guided_audio",
+  "id": "demo-past",
+  "revision": 1,
+  "title": "Demo — Simple Past",
+  "source": {
+    "kind": "book_txt",
+    "file": "books/demo-past.txt",
+    "scope": "Exemplo fictício",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "audio": {
+    "intro": {
+      "text": "Hoje vamos praticar frases no passado.",
+      "lang": "pt-BR",
+      "voice": "pt_teacher"
+    },
+    "repeat": {
+      "text": "Listen and repeat.",
+      "lang": "en-US",
+      "voice": "en_teacher"
+    },
+    "base": {
+      "text": "She went to the bank yesterday.",
+      "lang": "en-US",
+      "voice": "en_teacher"
+    },
+    "translate": {
+      "text": "Agora, traduza para o inglês.",
+      "lang": "pt-BR",
+      "voice": "pt_teacher"
+    },
+    "pt_cue": {
+      "text": "Ela foi ao banco ontem.",
+      "lang": "pt-BR",
+      "voice": "pt_teacher"
+    },
+    "negative": {
+      "text": "Change the sentence into the negative form.",
+      "lang": "en-US",
+      "voice": "en_teacher"
+    },
+    "negative_answer": {
+      "text": "She didn't go to the bank yesterday.",
+      "lang": "en-US",
+      "voice": "en_teacher"
+    },
+    "read_past": {
+      "text": "I read the news yesterday.",
+      "lang": "en-US",
+      "voice": "en_teacher",
+      "pron": {
+        "read": "ɹˈɛd"
+      }
+    },
+    "read_cue": {
+      "text": "Eu li as notícias ontem.",
+      "lang": "pt-BR",
+      "voice": "pt_teacher"
+    }
+  },
+  "objectives": [
+    "Transformar frases no Simple Past."
+  ],
+  "blocks": [
+    {
+      "id": "b_intro",
+      "title": "Introduction",
+      "tracks": [
+        {
+          "id": "t_intro",
+          "title": "Introdução",
+          "events": [
+            {
+              "type": "play",
+              "audio_id": "intro",
+              "role": "instruction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b_drills",
+      "title": "Oral drills",
+      "tracks": [
+        {
+          "id": "t_repeat",
+          "title": "Listen and repeat",
+          "events": [
+            {
+              "type": "play",
+              "audio_id": "repeat",
+              "role": "instruction"
+            },
+            {
+              "type": "play",
+              "audio_id": "base",
+              "role": "model"
+            },
+            {
+              "type": "pause",
+              "seconds": 5
+            },
+            {
+              "type": "play",
+              "audio_id": "base",
+              "role": "model"
+            }
+          ]
+        },
+        {
+          "id": "t_translate",
+          "title": "Translate",
+          "events": [
+            {
+              "type": "play",
+              "audio_id": "translate",
+              "role": "instruction"
+            },
+            {
+              "type": "play",
+              "audio_id": "pt_cue",
+              "role": "cue"
+            },
+            {
+              "type": "pause",
+              "seconds": "auto"
+            },
+            {
+              "type": "play",
+              "audio_id": "base",
+              "role": "answer"
+            },
+            {
+              "type": "play",
+              "audio_id": "read_cue",
+              "role": "cue"
+            },
+            {
+              "type": "pause",
+              "seconds": "auto"
+            },
+            {
+              "type": "play",
+              "audio_id": "read_past",
+              "role": "answer"
+            }
+          ]
+        },
+        {
+          "id": "t_transform",
+          "title": "Change into negative",
+          "events": [
+            {
+              "type": "play",
+              "audio_id": "negative",
+              "role": "instruction"
+            },
+            {
+              "type": "play",
+              "audio_id": "base",
+              "role": "cue"
+            },
+            {
+              "type": "pause",
+              "seconds": 7
+            },
+            {
+              "type": "play",
+              "audio_id": "negative_answer",
+              "role": "answer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

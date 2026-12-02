@@ -1,0 +1,509 @@
+This is the best restaurant in the city.
+(Este é o melhor restaurante da cidade.)
+
+I want a slice of pie for dessert.
+(Eu quero uma fatia de torta de sobremesa.)
+
+I have some friends in Germany.
+(Eu tenho alguns amigos na Alemanha.)
+
+Some people don't like to eat fast food.
+(Algumas pessoas não gostam de comer comida rápida.)
+
+I don't have any money here.
+(Eu não tenho nenhum dinheiro aqui.)
+
+He still doesn't have any children.
+(Ele ainda não tem nenhum filho.)
+
+Do you have any tips?
+(Você tem alguma dica?)
+
+Do you know any good TV series?
+(Você conhece alguma série de TV boa?)
+
+Do you want some popcorn?
+(Você quer um pouco de pipoca?)
+
+Do you know how to make chocolate popcorn?
+(Você sabe fazer pipoca de chocolate?)
+
+I want to make your favorite dish tonight.
+(Eu quero fazer seu prato favorito hoje à noite.)
+
+We want to give you this book.
+(Nós queremos te dar este livro.)
+
+I want to give a gift to my mother.
+(Eu quero dar um presente para minha mãe.)
+
+Do you usually give tips to the waiters?
+(Você geralmente dá gorjetas aos garçons?)
+
+I love that place! Their food is very good.
+(Eu amo aquele lugar! A comida deles é muito boa.)
+
+We clean our house every Friday.
+(Nós limpamos nossa casa toda sexta-feira.)
+
+I want some tomato sauce, please.
+(Eu quero um pouco de molho de tomate, por favor.)
+
+Do you want some coffee?
+(Você quer um pouco de café?)
+
+We don't have any food. Let's go to the grocery store.
+(Nós não temos nenhuma comida. Vamos ao mercado.)
+
+Do you have any salad?
+(Você tem alguma salada?)
+
+What is your favorite dish?
+(Qual é o seu prato favorito?)
+
+Do you usually eat fast food on weekends?
+(Você geralmente come comida rápida nos fins de semana?)
+
+Is fast food good for your health?
+(Comida rápida é boa para sua saúde?)
+
+What is your favorite dessert?
+(Qual é a sua sobremesa favorita?)
+
+What is the best restaurant in your city?
+(Qual é o melhor restaurante da sua cidade?)
+
+Do you prefer to cook or to go to restaurants on weekends?
+(Você prefere cozinhar ou ir a restaurantes nos fins de semana?)
+
+What is the best pizza place in your city?
+(Qual é a melhor pizzaria da sua cidade?)
+
+Do you give tips in restaurants?
+(Você dá gorjetas em restaurantes?)
+
+What do you want to give to your wife / husband on her / his birthday?
+(O que você quer dar para sua esposa / seu marido no aniversário dela / dele?)
+
+I want to go out tonight.
+(Eu quero sair hoje à noite.)
+
+We work out every other day.
+(Nós fazemos exercícios dia sim, dia não.)
+
+What do you want to order?
+(O que você quer pedir?)
+
+I need to eat something.
+(Eu preciso comer alguma coisa.)
+
+We want to give you something for your birthday.
+(Nós queremos te dar algo pelo seu aniversário.)
+
+I don't want anything to drink, thanks.
+(Eu não quero nada para beber, obrigado.)
+
+She doesn't want to buy anything.
+(Ela não quer comprar nada.)
+
+Do you have anything to study today?
+(Você tem alguma coisa para estudar hoje?)
+
+Do they want anything for dessert?
+(Eles querem alguma coisa de sobremesa?)
+
+The snack bar opens at noon.
+(A lanchonete abre ao meio-dia.)
+
+Does it open on weekends, too?
+(Abre nos fins de semana também?)
+
+The school opens at 9:00 a.m.
+(A escola abre às 9:00 da manhã.)
+
+The gym doesn't close on Sundays.
+(A academia não fecha aos domingos.)
+
+Do they close the museum early on Tuesdays?
+(Eles fecham o museu cedo às terças-feiras?)
+
+What time does it open?
+(A que horas abre?)
+
+Do you need anything?
+(Você precisa de alguma coisa?)
+
+I don't need anything, thanks.
+(Eu não preciso de nada, obrigado.)
+
+I'm hungry. I want something to eat.
+(Estou com fome. Eu quero algo para comer.)
+
+Are you thirsty? Do you want something to drink?
+(Você está com sede? Você quer algo para beber?)
+
+Open this bottle for me, please.
+(Abra esta garrafa para mim, por favor.)
+
+I need a fork to eat my cake.
+(Eu preciso de um garfo para comer meu bolo.)
+
+Sue is a pretty girl.
+(Sue é uma menina bonita.)
+
+We live in a big city.
+(Nós moramos em uma cidade grande.)
+
+My brother is a waiter.
+(Meu irmão é garçom.)
+
+I need to buy a new computer.
+(Eu preciso comprar um computador novo.)
+
+I'm tired, but I need to work.
+(Estou cansado, mas eu preciso trabalhar.)
+
+That is my house.
+(Aquela é minha casa.)
+
+I'm in a hurry.
+(Estou com pressa.)
+
+Hurry up! We're late.
+(Apresse-se! Nós estamos atrasados.)
+
+He's always on time.
+(Ele está sempre no horário.)
+
+Somebody is upset about this problem.
+(Alguém está chateado com esse problema.)
+
+We need somebody to make their dinner.
+(Nós precisamos de alguém para fazer o jantar deles.)
+
+I don't know anybody here.
+(Eu não conheço ninguém aqui.)
+
+He doesn't want to talk to anybody.
+(Ele não quer falar com ninguém.)
+
+Does anybody speak English here?
+(Alguém fala inglês aqui?)
+
+I need to call my mother now.
+(Eu preciso ligar para minha mãe agora.)
+
+She always calls me on my birthday.
+(Ela sempre me liga no meu aniversário.)
+
+Call your father. He is worried.
+(Ligue para seu pai. Ele está preocupado.)
+
+I have to wait for my brother here.
+(Eu tenho que esperar pelo meu irmão aqui.)
+
+I'm late, so don't wait for me.
+(Eu estou atrasado, então não espere por mim.)
+
+Dinner is almost ready.
+(O jantar está quase pronto.)
+
+I often read books in English.
+(Eu frequentemente leio livros em inglês.)
+
+He is never in a hurry.
+(Ele nunca está com pressa.)
+
+How often do you see your cousins?
+(Com que frequência você vê seus primos?)
+
+Somebody wants to speak with you.
+(Alguém quer falar com você.)
+
+She doesn't want to see anybody.
+(Ela não quer ver ninguém.)
+
+Do you know anybody in Germany?
+(Você conhece alguém na Alemanha?)
+
+How often do you go out with your friends?
+(Com que frequência você sai com seus amigos?)
+
+Where do you usually go to?
+(Onde você geralmente vai?)
+
+What do you usually order?
+(O que você geralmente pede?)
+
+How often do you cook at home? If so, what do you cook?
+(Com que frequência você cozinha em casa? Se sim, o que você cozinha?)
+
+Do you usually eat anything before you go to work / school?
+(Você geralmente come alguma coisa antes de ir ao trabalho / escola?)
+
+How often do you have a barbecue at home?
+(Com que frequência você faz churrasco em casa?)
+
+Do you know anybody who is a vegan or vegetarian?
+(Você conhece alguém que é vegano ou vegetariano?)
+
+Are you usually in a hurry? If so, why?
+(Você geralmente está com pressa? Se sim, por quê?)
+
+Does anybody in your family study languages, too?
+(Alguém na sua família estuda idiomas também?)
+
+Are you usually on time for your appointments?
+(Você geralmente está no horário para seus compromissos?)
+
+I usually give tips to the waiters. And you?
+(Eu geralmente dou gorjetas aos garçons. E você?)
+
+My mother wants to make my favorite dessert tonight.
+(Minha mãe quer fazer minha sobremesa favorita esta noite.)
+
+He doesn't drink soda. He doesn't think it's healthy.
+(Ele não bebe refrigerante. Ele não acha que é saudável.)
+
+I don't have time to cook during the week.
+(Eu não tenho tempo para cozinhar durante a semana.)
+
+I usually eat fast food.
+(Eu geralmente como comida rápida.)
+
+We want to eat pizza with our friends today.
+(Nós queremos comer pizza com nossos amigos hoje.)
+
+We want to go to the pizzeria.
+(Nós queremos ir a uma pizzaria.)
+
+They don't want that dish, they prefer to eat hamburgers.
+(⚠️ Sem tradução — entrada com problema de formatação no Anki.)
+
+I want to make some coffee. Do you drink coffee?
+(Eu quero fazer um pouco de café. Você bebe café?)
+
+What do you like to eat at the movies?
+(O que você gosta de comer no cinema?)
+
+I love to eat popcorn!
+(Eu adoro comer pipoca!)
+
+What do you want for dessert?
+(O que você quer de sobremesa?)
+
+I want ice cream for dessert.
+(Eu quero sorvete de sobremesa.)
+
+She doesn't want to eat any of these desserts.
+(Ela não quer comer nenhuma dessas sobremesas.)
+
+She wants to eat some of these desserts.
+(Ela quer comer algumas dessas sobremesas.)
+
+I'm not hungry. I don't want any pasta.
+(Eu não estou com fome. Eu não quero macarrão.)
+
+I'm hungry. I want some pasta.
+(Eu estou com fome. Eu quero macarrão.)
+
+They are not thirsty. They don't want any water.
+(Eles não estão com sede. Eles não querem água.)
+
+They are thirsty. They want some water.
+(Eles estão com sede. Eles querem água.)
+
+He doesn't have any friends in the U.S.A.
+(Ele não tem amigos nos EUA.)
+
+He has some friends in the U.S.A.
+(Ele tem amigos nos EUA.)
+
+I don't need any milk to make the cake.
+(Eu não preciso de leite para fazer o bolo.)
+
+I need some milk to make the cake.
+(Eu preciso de leite para fazer o bolo.)
+
+They don't have any money to go to the mall.
+(Eles não têm dinheiro para ir ao shopping.)
+
+They have some money to go to the mall.
+(Eles têm dinheiro para ir ao shopping.)
+
+We don't make any food for our birthday.
+(Nós não fazemos nenhuma comida para o nosso aniversário.)
+
+We make some food for our birthday.
+(Nós fazemos comida para o nosso aniversário.)
+
+I want to visit my parents.
+(Eu quero visitar meus pais.)
+
+They want to visit their parents.
+(Eles querem visitar os pais deles.)
+
+They eat at their restaurant every day.
+(Eles comem no restaurante deles todo dia.)
+
+I usually make my favorite cake on weekends.
+(Eu geralmente faço meu bolo favorito nos fins de semana.)
+
+They usually make their favorite cake on weekends.
+(Eles geralmente fazem o bolo favorito deles nos fins de semana.)
+
+I think my tea is very hot.
+(Eu acho que meu chá está muito quente.)
+
+He thinks his tea is very hot.
+(Ele acha que o chá dele está muito quente.)
+
+I want to study with my friend tonight.
+(Eu quero estudar com meu amigo esta noite.)
+
+We want to study with our friend tonight.
+(Nós queremos estudar com nosso amigo esta noite.)
+
+I don't eat popcorn when I watch movies at my house.
+(Eu não como pipoca quando assisto filmes em casa.)
+
+She doesn't eat popcorn when she watches movies at her house.
+(Ela não come pipoca quando assiste filmes em casa.)
+
+I am at the mall with my parents.
+(Eu estou no shopping com meus pais.)
+
+They are at the mall with their parents.
+(Eles estão no shopping com os pais deles.)
+
+I need to open this bottle. I want to drink some juice.
+(Eu preciso abrir esta garrafa. Eu quero beber um pouco de suco.)
+
+The ice cream parlor closes at 10 o'clock on Saturdays.
+(A sorveteria fecha às dez horas aos sábados.)
+
+I need a fork and a knife, please.
+(Eu preciso de um garfo e uma faca, por favor.)
+
+Do you want something to drink? A can of soda, please.
+(Você quer alguma coisa para beber? Uma lata de refrigerante, por favor.)
+
+They want to have a snack now.
+(Eles querem fazer um lanche agora.)
+
+I want to have a milkshake at the snack bar. It opens at eight o'clock.
+(Eu quero tomar um milk-shake na lanchonete. Ela abre às oito.)
+
+Where is the ice cream parlor? It's near here.
+(Onde é a sorveteria? É perto daqui.)
+
+What time does the Italian restaurant open? It opens at seven PM.
+(A que horas o restaurante italiano abre? Abre às 7:00 da noite.)
+
+Do you need something? Yes, we need napkins, please.
+(Vocês precisam de alguma coisa? Sim, nós precisamos de guardanapos, por favor.)
+
+I don't have anything to study today.
+(Eu não tenho nada para estudar hoje.)
+
+We want something to drink.
+(Nós queremos algo para beber.)
+
+We don't want something to drink.
+(Nós não queremos nada para beber.)
+
+Do you want to give anything to your mother on her birthday?
+(Você quer dar algo para sua mãe no aniversário dela?)
+
+You want to give something to your mother on her birthday.
+(Você quer dar algo para sua mãe no aniversário dela.)
+
+Do they need something to open that bottle?
+(Eles precisam de algo para abrir aquela garrafa?)
+
+I don't want to eat something different this weekend.
+(Eu não quero comer nada diferente este fim de semana.)
+
+I don't think she needs something.
+(Eu não acho que ela precisa de nada.)
+
+Do you want to make something delicious for the children?
+(Você quer fazer algo delicioso para as crianças?)
+
+You don't have to read anything before the exam.
+(Você não tem que ler nada antes da prova.)
+
+I need to call my husband. I'm in a hurry.
+(Eu preciso ligar para o meu marido. Eu estou com pressa.)
+
+Does he want to wait for his doctor?
+(Ele quer esperar pelo médico dele?)
+
+Why are you always in a hurry?
+(Por que você está sempre com pressa?)
+
+Because I'm usually late.
+(Porque eu estou geralmente atrasado.)
+
+Is she a vegetarian? No, I think she is a vegan.
+(Ela é vegetariana? Não, eu acho que ela é vegana.)
+
+How often do you eat fast food?
+(Com que frequência você come comida rápida?)
+
+Wait a little. I need to call my father.
+(Espere um pouco. Eu preciso telefonar para meu pai.)
+
+Hurry up! Our boss doesn't like to wait.
+(Apressem-se! O nosso chefe não gosta de esperar.)
+
+I go often to that bar. My classmates meet me there sometimes.
+(Eu vou frequentemente àquele bar. Meus colegas de classe me encontram lá às vezes.)
+
+Does anybody study with you at home? No, I study alone.
+(Alguém estuda com você em casa? Não, eu estudo sozinho.)
+
+I don't like this sofa because it's not comfortable.
+(Eu não gosto deste sofá porque ele não é confortável.)
+
+I'm a vegan, so I don't eat beef.
+(Eu sou vegano, então eu não como carne.)
+
+I don't know anybody in this coffee shop.
+(Eu não conheço ninguém nesta cafeteria.)
+
+How often do you come to this snack bar?
+(Com que frequência você vem a esta lanchonete?)
+
+Why are you in a hurry?
+(Por que você está com pressa?)
+
+Somebody wants to speak with you at the office.
+(Alguém quer falar com você no escritório.)
+
+I need to wait for my co-worker.
+(Eu preciso esperar pelo meu colega de trabalho.)
+
+They are my uncles. Their names are Robin and Daniel.
+(Eles são meus tios. Os nomes deles são Robin e Daniel.)
+
+She is my sister. We live together. Our house is small, but pretty.
+(Ela é minha irmã. Nós moramos juntos. Nossa casa é pequena, mas bonita.)
+
+He doesn't like to give tips to waiters and waitresses.
+(Ele não gosta de dar gorjetas a garçons e garçonetes.)
+
+Let's make some pizzas tonight. Does everybody eat cheese?
+(Vamos fazer algumas pizzas esta noite. Todo mundo come queijo?)
+
+She is a vegetarian, so she doesn't eat beef, ham, or chicken.
+(Ela é vegetariana, então ela não come carne, presunto ou frango.)
+
+I don't have any money today.
+(Eu não tenho nenhum dinheiro hoje.)
+
+I never eat cheese or eggs, because I am a vegan.
+(Eu nunca como queijo ou ovos, porque eu sou vegano.)
+
+I still don't know anybody at the new gym. I go there every other day.
+(Eu ainda não conheço ninguém na nova academia. Eu vou lá dia sim, dia não.)

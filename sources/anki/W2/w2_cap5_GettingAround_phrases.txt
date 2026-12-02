@@ -1,0 +1,419 @@
+How much is it?
+(Quanto custa?)
+
+It's US$5.
+(São cinco dólares.)
+
+It's expensive.
+(É caro.)
+
+Does she eat cheese?
+(Ela come queijo?)
+
+Does he understand Spanish?
+(Ele entende espanhol?)
+
+Does she speak French?
+(Ela fala francês?)
+
+Does he want to buy the ticket?
+(Ele quer comprar o ingresso?)
+
+Where does he live?
+(Onde ele mora?)
+
+What does she study?
+(O que ela estuda?)
+
+When does he go to the gym?
+(Quando ele vai para a academia?)
+
+He buys food every week.
+(Ele compra comida toda semana.)
+
+Does he have to buy a lot of things?
+(Ele tem que comprar muitas coisas?)
+
+I need to buy souvenirs for my children.
+(Eu preciso comprar lembrancinhas para meus filhos.)
+
+Does he need a new passport?
+(Ele precisa de um passaporte novo?)
+
+What do you take to work?
+(O que você leva para o trabalho?)
+
+I need to take my medicine with me.
+(Eu preciso levar meu remédio comigo.)
+
+Do you know the price of the ticket?
+(Você sabe o preço do ingresso?)
+
+Does she need money to go to the movies?
+(Ela precisa de dinheiro para ir ao cinema?)
+
+When does she go to school?
+(Quando ela vai para a escola?)
+
+What time does he go to work?
+(A que horas ele vai para o trabalho?)
+
+He wants to buy a lot of things.
+(Ele quer comprar muitas coisas.)
+
+He doesn't want to buy a lot of things.
+(Ele não quer comprar muitas coisas.)
+
+She lives alone in France.
+(Ela mora sozinha na França.)
+
+He wants to take my tablet.
+(Ele quer pegar meu tablet.)
+
+My brother goes to the beach on Saturdays.
+(Meu irmão vai para a praia aos sábados.)
+
+He has five sisters.
+(Ele tem cinco irmãs.)
+
+She has to go to the bank at 3:00 P.M.
+(Ela tem que ir ao banco às 3:00 da tarde.)
+
+My father wants to buy a cheap car.
+(Meu pai quer comprar um carro barato.)
+
+James needs a new backpack.
+(James precisa de uma mochila nova.)
+
+Susan wants to live in Spain.
+(Susan quer morar na Espanha.)
+
+She has to learn German.
+(Ela tem que aprender alemão.)
+
+He works at the mall.
+(Ele trabalha no shopping.)
+
+Do you like to buy souvenirs for your friends?
+(Você gosta de comprar lembrancinhas para seus amigos?)
+
+Where do you usually buy clothes?
+(Onde você geralmente compra roupas?)
+
+What do you usually take to work / school with you?
+(O que você geralmente leva para o trabalho ou escola?)
+
+What does she like to buy at the mall?
+(O que ela gosta de comprar no shopping?)
+
+Do you need to clean your house today?
+(Você precisa limpar sua casa hoje?)
+
+What do you need to buy at the grocery store?
+(O que você precisa comprar no mercado?)
+
+Does your co-worker buy gifts for you?
+(Seu colega de trabalho compra presentes para você?)
+
+How much is the ticket for the movies?
+(Quanto custa o ingresso para o cinema?)
+
+What time do you usually take your children to school?
+(A que horas você geralmente leva seus filhos à escola?)
+
+I want to meet my friends tomorrow.
+(Eu quero encontrar meus amigos amanhã.)
+
+We like to go to the beach on vacation.
+(Nós gostamos de ir à praia nas férias.)
+
+How much money do you need?
+(De quanto dinheiro você precisa?)
+
+How much food do you want to take?
+(Quanta comida você quer levar?)
+
+How much time do you have to study?
+(Quanto tempo você tem para estudar?)
+
+How many cousins do you have?
+(Quantos primos você tem?)
+
+How many languages do you want to learn?
+(Quantos idiomas você quer aprender?)
+
+How many places does he want to visit?
+(Quantos lugares ele quer visitar?)
+
+I usually visit my relatives on weekends.
+(Eu geralmente visito meus parentes nos fins de semana.)
+
+I meet my classmates every day.
+(Eu encontro meus colegas de classe todos os dias.)
+
+Does he visit you every month?
+(Ele visita você todo mês?)
+
+We want to go to the museum tomorrow.
+(Nós queremos ir ao museu amanhã.)
+
+Do you live far from the park?
+(Você mora longe do parque?)
+
+Do they live near the square?
+(Eles moram perto da praça?)
+
+How much money do we need?
+(De quanto dinheiro nós precisamos?)
+
+How much time does he have to clean the house?
+(Quanto tempo ele tem para limpar a casa?)
+
+How many books does she need?
+(De quantos livros ela precisa?)
+
+How many countries do they want to visit?
+(Quantos países eles querem visitar?)
+
+Do you want to go downtown?
+(Você quer ir ao centro da cidade?)
+
+Do you go to school by car?
+(Você vai para a escola de carro?)
+
+She drives me to work.
+(Ela me leva de carro para o trabalho.)
+
+Go home now.
+(Vá para casa agora.)
+
+Take me to the airport, please.
+(Leve-me ao aeroporto, por favor.)
+
+Walk two blocks.
+(Ande dois quarteirões.)
+
+Meet me at the mall.
+(Encontre-me no shopping.)
+
+Don't take the subway to go home.
+(Não pegue o metrô para ir para casa.)
+
+Don't drink coffee at night.
+(Não beba café à noite.)
+
+Don't stay here until late, OK?
+(Não fique aqui até tarde, OK?)
+
+Don't buy this ticket. It's expensive.
+(Não compre essa passagem. Está cara.)
+
+She takes the subway at 7:00 A.M.
+(Ela pega o metrô às 7:00 da manhã.)
+
+We go to work by bicycle.
+(Nós vamos para o trabalho de bicicleta.)
+
+Do we need to go downtown now?
+(Nós precisamos ir ao centro da cidade agora?)
+
+Does she live on this street?
+(Ela mora nesta rua?)
+
+I don't drive, I usually walk to work.
+(Eu não dirijo, eu geralmente caminho para o trabalho.)
+
+Take a cab to the airport.
+(Pegue um táxi para o aeroporto.)
+
+Take the bus on this avenue.
+(Pegue o ônibus nesta avenida.)
+
+My father doesn't drive me to school.
+(Meu pai não me leva de carro para a escola.)
+
+Don't go there alone.
+(Não vá lá sozinho.)
+
+Don't go to bed late.
+(Não vá dormir tarde.)
+
+Do you live far from here?
+(Você mora longe daqui?)
+
+Do you take the bus to go to work / school?
+(Você pega o ônibus para ir trabalhar ou à escola?)
+
+Do you prefer to drive or to walk?
+(Você prefere dirigir ou caminhar?)
+
+Do you take a cab when you have to go to the airport?
+(Você pega um táxi quando tem que ir ao aeroporto?)
+
+Do you need to take a bus to go downtown from here?
+(Você precisa pegar um ônibus para ir ao centro daqui?)
+
+What's your address?
+(Qual é o seu endereço?)
+
+Does your cousin live on this street?
+(Seu primo mora nesta rua?)
+
+Where do you usually go on vacation?
+(Onde você geralmente vai nas férias?)
+
+How much money do you have to go to the museum?
+(Quanto dinheiro você precisa para ir ao museu?)
+
+Where do you have to go after class?
+(Onde você tem que ir depois da aula?)
+
+Hi! I need to buy a present for my brother.
+(Olá! Eu preciso comprar um presente para meu irmão.)
+
+I usually have to buy a lot of things on weekends. And you?
+(Eu geralmente tenho que comprar muitas coisas nos fins de semana. E você?)
+
+Does he need to send the e-mails in the morning?
+(Ele precisa enviar os e-mails de manhã?)
+
+She needs to buy a ticket to go to France.
+(Ela precisa comprar uma passagem para ir à França.)
+
+He likes to buy souvenirs at the mall. Does he like this store?
+(Ele gosta de comprar presentes no shopping. Ele gosta desta loja?)
+
+I take my cell phone and my computer to work every day.
+(Eu levo meu celular e meu computador para o trabalho todos os dias.)
+
+I like to buy souvenirs for my friends.
+(Eu gosto de comprar lembrancinhas para os meus amigos.)
+
+What does she take to school? She takes a backpack and a lot of books.
+(O que ela leva para a escola? Ela leva uma mochila e muitos livros.)
+
+Do you know the price of this medicine? It's thirty-five dollars.
+(Você sabe o preço deste remédio? São 35 dólares.)
+
+I prefer to eat at the restaurant. It's good and cheap.
+(Eu prefiro comer no restaurante. É bom e barato.)
+
+Does she eat Italian food in Germany?
+(Ela come comida italiana na Alemanha?)
+
+I need to send an e-mail to my boss now.
+(Eu preciso enviar um e-mail para meu chefe agora.)
+
+I want to buy a gift for my brother.
+(Eu quero comprar um presente para meu irmão.)
+
+Does he know how to speak English?
+(Ele sabe falar inglês?)
+
+Does she come to the countryside on Saturdays?
+(Ela vem para o interior aos sábados?)
+
+She wants to buy a ticket to go to Italy this year.
+(Ela quer comprar uma passagem para ir à Itália este ano.)
+
+How many places do you want to visit in Spain?
+(Quantos lugares você quer visitar na Espanha?)
+
+I visit my cousins and my grandparents on Sundays.
+(Eu visito meus primos e meus avós aos domingos.)
+
+My aunt prefers to go to the museum. She doesn't like to go to the park.
+(Minha tia prefere ir ao museu. Ela não gosta de ir ao parque.)
+
+I love to visit my relatives on my vacation.
+(Eu amo visitar meus parentes nas minhas férias.)
+
+I like to go to the park near my house on weekends.
+(Eu gosto de ir ao parque perto da minha casa nos fins de semana.)
+
+How many books do you have on your tablet?
+(Quantos livros você tem no seu tablet?)
+
+I need a ticket to go to the museum. How much is it?
+(Eu preciso de um ingresso para ir ao museu. Quanto custa?)
+
+They don't live far from the university.
+(Eles não moram longe da universidade.)
+
+Does she like to go to the movies during the week?
+(Ela gosta de ir ao cinema durante a semana?)
+
+How many places do you want to visit in France?
+(Quantos lugares você quer visitar na França?)
+
+We want to go home by bus and we need to buy two tickets.
+(Nós queremos ir para casa de ônibus e precisamos comprar dois bilhetes.)
+
+Walk two blocks and take the subway on Melvin Street.
+(Ande dois quarteirões e pegue o metrô na rua Melvin.)
+
+You need to take the train to go downtown.
+(Você precisa pegar o trem para ir ao centro.)
+
+I go to school with my cousins by bicycle.
+(Eu vou para a escola com meus primos de bicicleta.)
+
+How do I get to the mall, please? Go ahead and turn right.
+(Como eu faço para chegar ao shopping, por favor? Vá em frente e vire à direita.)
+
+We need to take the subway at 5:30. Meet me at the station.
+(Nós precisamos pegar o metrô às 5:30. Me encontre na estação.)
+
+He doesn't go to the park by bicycle, he goes there by bus.
+(Ele não vai ao parque de bicicleta, ele vai lá de ônibus.)
+
+My uncle drives me to the office.
+(Meu tio me leva de carro para o escritório.)
+
+Does she know how to drive? Yes, she knows how to drive very well.
+(Ela sabe dirigir? Sim, ela sabe dirigir muito bem.)
+
+She doesn't live downtown. She lives on that avenue.
+(Ela não mora no centro da cidade. Ela mora naquela avenida.)
+
+Don't take the subway on that avenue.
+(Não pegue o metrô naquela avenida.)
+
+Don't go downtown by car.
+(Não vá ao centro de carro.)
+
+Don't take that bus to go to the museum.
+(Não pegue aquele ônibus para ir ao museu.)
+
+Don't buy the tickets before Saturday.
+(Não compre os ingressos antes de sábado.)
+
+Don't send that e-mail now.
+(Não envie aquele e-mail agora.)
+
+Don't drive the children to school tomorrow.
+(Não leve as crianças à escola amanhã.)
+
+How many tickets do you need to buy?
+(Quantos bilhetes você precisa comprar?)
+
+How much money do you want?
+(Quanto dinheiro você quer?)
+
+We go to school by bus.
+(Nós vamos para a escola de ônibus.)
+
+How many cousins does she have?
+(Quantos primos ela tem?)
+
+How much coffee do you drink every day?
+(Quanto café você bebe todos os dias?)
+
+My grandparents live near here.
+(Meus avós moram perto daqui.)
+
+I take the bus far from my house.
+(Eu pego o ônibus longe da minha casa.)
+
+How many cups of tea does she drink?
+(Quantas xícaras de chá ela bebe?)

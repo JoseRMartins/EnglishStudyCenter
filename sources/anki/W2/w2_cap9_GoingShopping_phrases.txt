@@ -1,0 +1,437 @@
+I want to buy a pair of shoes.
+(Eu quero comprar um par de sapatos.)
+
+I want to try that dress on.
+(Eu quero provar aquele vestido.)
+
+What size are you?
+(Que tamanho você usa?)
+
+I am waiting for the doctor.
+(Eu estou esperando pelo médico.)
+
+You are wearing a beautiful coat.
+(Você está usando um casaco bonito.)
+
+She is changing her outfit.
+(Ela está mudando a roupa dela.)
+
+He is making a delicious cake.
+(Ele está fazendo um bolo delicioso.)
+
+The class is starting now.
+(A aula está começando agora.)
+
+They are watching a movie now.
+(Eles estão assistindo um filme agora.)
+
+We are reading a funny story.
+(Nós estamos lendo uma história engraçada.)
+
+The children are studying in the living room.
+(As crianças estão estudando na sala.)
+
+I want to try this shirt on.
+(Eu quero provar essa camisa.)
+
+Do you want to try the blue pants on?
+(Você quer provar a calça azul?)
+
+I need to change my clothes before we go.
+(Eu preciso trocar de roupa antes de nós irmos.)
+
+I prefer to wear comfortable clothes to work.
+(Eu prefiro usar roupas confortáveis no trabalho.)
+
+He is always wearing sunglasses.
+(Ele está sempre usando óculos de sol.)
+
+I really like the suit you're wearing today.
+(Eu gosto muito do terno que você está usando hoje.)
+
+You're wearing funny socks!
+(Você está usando meias engraçadas!)
+
+I'm buying a new pair of pants for my husband.
+(Eu estou comprando um novo par de calças para meu marido.)
+
+They're waiting for you at the mall.
+(Eles estão esperando por você no shopping.)
+
+We're changing our outfit to go to the bar.
+(Nós estamos trocando de roupa para ir ao bar.)
+
+She is talking to the sales clerk now.
+(Ela está conversando com o vendedor agora.)
+
+They're closing the store now.
+(Eles estão fechando a loja agora.)
+
+Do you usually try on clothes at the mall?
+(Você geralmente prova roupas no shopping?)
+
+What do you like to wear to go out?
+(O que você gosta de usar para sair?)
+
+What do you usually wear to work?
+(O que você geralmente usa para trabalhar?)
+
+How often do you wear sunglasses?
+(Com que frequência você usa óculos de sol?)
+
+Do you prefer to wear shirts or T-shirts?
+(Você prefere usar camisas ou camisetas?)
+
+Do you have a favorite pair of shoes?
+(Você tem um par de sapatos favorito?)
+
+Do you like fashion?
+(Você gosta de moda?)
+
+What size is your father / mother?
+(Qual é o tamanho do seu pai / da sua mãe?)
+
+What's your favorite color?
+(Qual é a sua cor favorita?)
+
+How often do you buy clothes or shoes?
+(Com que frequência você compra roupas ou sapatos?)
+
+Do you want to go shopping with me?
+(Você quer fazer compras comigo?)
+
+I'm looking for a brown jacket.
+(Estou procurando por uma jaqueta marrom.)
+
+I always get a discount at that store.
+(Eu sempre consigo um desconto naquela loja.)
+
+Are the shoes on sale, too?
+(Os sapatos estão em liquidação também?)
+
+I'm not doing my homework now.
+(Eu não estou fazendo minha lição de casa agora.)
+
+You aren't studying alone.
+(Você não está estudando sozinho.)
+
+She isn't calling the attendant.
+(Ela não está chamando o atendente.)
+
+He isn't paying with his credit card.
+(Ele não está pagando com o cartão de crédito dele.)
+
+We aren't working at the mall today.
+(Nós não estamos trabalhando no shopping hoje.)
+
+They aren't talking to the customers now.
+(Eles não estão falando com os clientes agora.)
+
+Do you need a receipt?
+(Você precisa de recibo?)
+
+I'm still looking for a blue dress.
+(Eu ainda estou procurando um vestido azul.)
+
+My neighbors are having a garage sale today.
+(Meus vizinhos estão fazendo uma venda de garagem hoje.)
+
+I get a discount when I buy three items.
+(Eu consigo um desconto quando compro três itens.)
+
+I usually pay US$5 for the ice cream here.
+(Eu geralmente pago US$5 pelo sorvete aqui.)
+
+My mother works at a department store.
+(Minha mãe trabalha em uma loja de departamento.)
+
+I'm selling my stuff to my neighbors.
+(Eu estou vendendo minhas coisas para meus vizinhos.)
+
+Thanks. I'm not looking for anything special.
+(Obrigado. Não estou procurando por nada em especial.)
+
+He's not trying on the black suit.
+(Ele não está provando o terno preto.)
+
+They aren't watching that movie you like.
+(Eles não estão assistindo aquele filme que você gosta.)
+
+She isn't wearing a green skirt.
+(Ela não está usando uma saia verde.)
+
+We're not having lunch.
+(Nós não estamos almoçando.)
+
+Put on your shoes now.
+(Coloque seus sapatos agora.)
+
+You have five minutes to get dressed.
+(Você tem cinco minutos para se arrumar.)
+
+Are you trying on the dress again?
+(Você está provando o vestido novamente?)
+
+Is she working today?
+(Ela está trabalhando hoje?)
+
+Is he going to that new outlet mall now?
+(Ele está indo àquele novo outlet agora?)
+
+Are the children doing their homework?
+(As crianças estão fazendo a lição de casa delas?)
+
+What are you doing?
+(O que você está fazendo?)
+
+What is he looking for?
+(O que ele está procurando?)
+
+Why is he wearing formal clothes?
+(Por que ele está usando roupas formais?)
+
+I think your purse is under your bed.
+(Eu acho que sua bolsa está debaixo da sua cama.)
+
+I always put my socks in the drawer.
+(Eu sempre coloco minhas meias na gaveta.)
+
+Your watch is on the coffee table.
+(Seu relógio está em cima da mesa de centro.)
+
+Where do you usually put your stuff?
+(Onde você geralmente coloca suas coisas?)
+
+She puts her dresses in the closet.
+(Ela coloca os vestidos dela no armário.)
+
+Put on a coat. It's cold today.
+(Coloque um casaco. Está frio hoje.)
+
+My office is between the subway station and the park.
+(Meu escritório é entre a estação de metrô e o parque.)
+
+Are you doing your homework?
+(Você está fazendo sua lição de casa?)
+
+Is she having dinner now?
+(Ela está jantando agora?)
+
+What are you eating?
+(O que você está comendo?)
+
+Who are you calling?
+(Para quem você está ligando?)
+
+Why are you changing your outfit?
+(Por que você está mudando de roupa?)
+
+What are the students doing?
+(O que os alunos estão fazendo?)
+
+What are you wearing today?
+(O que você está usando hoje?)
+
+What is your teacher wearing today?
+(O que seu professor está usando hoje?)
+
+Do you wear casual or formal clothes to work?
+(Você usa roupas casuais ou formais para trabalhar?)
+
+What do you wear to go out with friends?
+(O que você usa para sair com amigos?)
+
+Do you prefer to wear tight or loose clothes?
+(Você prefere usar roupas justas ou largas?)
+
+What do you have to do after class?
+(O que você tem que fazer depois da aula?)
+
+How much time do you usually need to get dressed?
+(Quanto tempo você geralmente precisa para se arrumar?)
+
+Where do you usually put your clothes?
+(Onde você geralmente coloca suas roupas?)
+
+Where is your English book now?
+(Onde está seu livro de inglês agora?)
+
+What are your classmates doing now?
+(O que seus colegas de classe estão fazendo agora?)
+
+Do you have to wear a suit to work every day?
+(Você tem que usar um terno para o trabalho todos os dias?)
+
+I want to try the green T-shirt on, please.
+(Eu quero provar a camiseta verde, por favor.)
+
+She has to change her clothes. She doesn't want to wear that jacket.
+(Ela quer trocar de roupa. Ela não quer usar aquela jaqueta.)
+
+What size are you? I'm medium.
+(Que tamanho você usa? Eu uso médio.)
+
+I'm wearing a red skirt and a white shirt.
+(Eu estou usando uma saia vermelha e uma camisa branca.)
+
+She is trying the yellow dress on.
+(Ela está provando o vestido amarelo.)
+
+We want to buy new clothes. I need a new pair of jeans and some T-shirts.
+(Nós queremos comprar roupas novas. Eu preciso de uma calça jeans nova e de algumas camisetas.)
+
+I need to buy a gift for my father. I want to buy a watch.
+(Eu preciso comprar um presente para meu pai. Eu quero comprar um relógio.)
+
+I have to go to the mall this afternoon. Do you need anything?
+(Eu tenho que ir ao shopping hoje à tarde. Você precisa de alguma coisa?)
+
+We are here waiting for you. Hurry up!
+(Nós estamos aqui esperando por você. Apresse-se!)
+
+She is wearing her favorite pair of sneakers.
+(Ela geralmente usa seu par favorito de tênis.)
+
+They are at the mall now. They are watching a funny movie.
+(Eles estão no shopping agora. Eles estão assistindo um filme engraçado.)
+
+Taylor is changing his clothes to go out with his friends now.
+(Taylor está trocando de roupa para sair com os amigos dele agora.)
+
+Look! He is wearing a beautiful new watch.
+(Olha! Ele está usando um lindo relógio novo.)
+
+They are waiting for me at the restaurant. I'm late.
+(Eles estão esperando por mim no restaurante. Estou atrasado.)
+
+She is making delicious cakes for her children every week.
+(Ela está fazendo bolos deliciosos para as crianças dela toda semana.)
+
+I am trying the blue shorts on now.
+(Eu estou provando os shorts azuis agora.)
+
+She wants to sell her purses and shoes to her friends.
+(Ela quer vender as bolsas e sapatos dela para as amigas dela.)
+
+The customers aren't shopping anything today.
+(Os clientes não estão comprando nada hoje.)
+
+He usually pays ten dollars for that item at the grocery store.
+(Ele geralmente paga US$10 por aquele item no mercado.)
+
+What do you want to buy at the department store?
+(O que você quer comprar na loja de departamento?)
+
+I always get a discount at that store. They give me a 10% discount.
+(Eu sempre consigo um desconto naquela loja. Eles me dão 10% de desconto.)
+
+I want to have a garage sale on the weekend. I need to sell a lot of things.
+(Eu quero fazer uma venda de garagem no fim de semana. Eu preciso vender muitas coisas.)
+
+He is our new attendant at the department store.
+(Ele é nosso novo atendente na loja de departamento.)
+
+Do you want the receipt in your bag?
+(Você quer o recibo na sua sacola?)
+
+Where is she? She's in the fitting room. She is trying the shirt on.
+(Onde ela está? Ela está no provador. Ela está provando a camiseta.)
+
+Can I help you? Yes, I'm looking for a brown wallet.
+(Posso te ajudar? Sim, eu estou procurando por uma carteira marrom.)
+
+Where are my blue socks? They're in the drawer, in your room.
+(Onde estão minhas meias azuis? Elas estão na gaveta, no seu quarto.)
+
+Do me a favor. Open the closet and put this suit there.
+(Faça-me um favor. Abra o guarda-roupa e coloque este terno lá.)
+
+I wear casual clothes at work on Fridays. I wear sneakers and jeans.
+(Eu uso roupas casuais no trabalho às sextas-feiras. Eu uso tênis e calça jeans.)
+
+What do you need to do today? I need to clean my closet.
+(O que você precisa fazer hoje? Eu preciso limpar meu armário.)
+
+Your shoes are under the bed and your purse is on the coffee table.
+(Seus sapatos estão embaixo da cama e sua bolsa está em cima da mesa de centro.)
+
+Are you ready? No, I still need to put on my shoes.
+(Você está pronto? Não, eu ainda preciso colocar meus sapatos.)
+
+Are you doing your homework now? Yes, I am.
+(Você está fazendo sua lição de casa agora? Sim, eu estou.)
+
+I need to get ready to go to the university. I'm late.
+(Eu preciso me arrumar para ir à universidade. Estou atrasada.)
+
+Where is your wallet? It's in my purse.
+(Onde está a sua carteira? Ela está na minha bolsa.)
+
+Are you working? No, I'm not. I'm on vacation.
+(Você está trabalhando? Não, eu não estou. Eu estou de férias.)
+
+You are reading an interesting story.
+(Você está lendo uma história interessante.)
+
+Are you reading an interesting story?
+(Você não está lendo uma história interessante?)
+
+Marla is having dinner with her friends.
+(Marla está jantando com as amigas dela.)
+
+Is Marla having dinner with her friends?
+(Marla não está jantando com as amigas dela?)
+
+You are driving your children to school.
+(Você está levando seus filhos para a escola.)
+
+Are you driving your children to school?
+(Você não está levando seus filhos para a escola?)
+
+She is talking to her mother about her outfit.
+(Ela está falando com a mãe dela sobre a roupa dela.)
+
+Is she talking to her mother about her outfit?
+(Ela não está falando com a mãe dela sobre a roupa dela?)
+
+She is talking to the attendant near the fitting room.
+(Ela está falando com o atendente perto do provador.)
+
+Is she talking to the attendant near the fitting room?
+(Ela não está falando com o atendente perto do provador?)
+
+They are still looking for that purple dress.
+(Eles ainda estão procurando aquele vestido roxo.)
+
+Are they still looking for that purple dress?
+(Eles não estão ainda procurando aquele vestido roxo?)
+
+He is writing an e-mail about the problem.
+(Ele está escrevendo um e-mail sobre o problema.)
+
+I am trying to do my best.
+(Eu estou tentando fazer o meu melhor.)
+
+I want to try the pants on in medium, please.
+(Eu quero provar as calças em médio, por favor.)
+
+She is not working. She is studying for an exam.
+(Ela não está trabalhando. Ela está estudando para uma prova.)
+
+That purse is on sale. It's 50% off.
+(Aquela bolsa está em liquidação. Está com 50% de desconto.)
+
+My boss is wearing a suit. He has an important meeting today.
+(Meu chefe está usando um terno. Ele tem uma reunião importante hoje.)
+
+How much do you usually pay for a pair of jeans?
+(Quanto você geralmente paga por um par de jeans?)
+
+How much is these glasses?
+(Quanto custam esses óculos?)
+
+She is selling her shoes to her friends at work.
+(Ela está vendendo os sapatos dela para as amigas dela no trabalho.)
+
+Wait a minute. I am looking for my wallet.
+(Espera um minuto. Eu estou procurando minha carteira.)

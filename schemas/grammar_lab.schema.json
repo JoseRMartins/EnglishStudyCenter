@@ -1,0 +1,139 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "module": {
+      "const": "grammar_lab"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "source": {
+      "$ref": "https://english-study-center.invalid/schemas/common.schema.json#/$defs/source"
+    },
+    "audio": {
+      "$ref": "https://english-study-center.invalid/schemas/common.schema.json#/$defs/audio_map"
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "subtopics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)*$",
+          "maxLength": 20
+        }
+      },
+      "required": [
+        "id",
+        "order",
+        "name",
+        "subtopics"
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12000
+          },
+          "minItems": 1
+        },
+        "doc_url": {
+          "type": "string",
+          "pattern": "^https://docs\\.google\\.com/",
+          "maxLength": 500
+        }
+      },
+      "required": [],
+      "minProperties": 1,
+      "dependentRequired": {
+        "rule": [
+          "examples"
+        ],
+        "examples": [
+          "rule"
+        ]
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "https://english-study-center.invalid/schemas/common.schema.json#/$defs/section"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "module",
+    "id",
+    "revision",
+    "title",
+    "source",
+    "audio",
+    "topic",
+    "sections"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-study-center.invalid/schemas/grammar_lab.schema.json",
+  "allOf": [
+    {
+      "properties": {
+        "source": {
+          "properties": {
+            "kind": {
+              "const": "grammar"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

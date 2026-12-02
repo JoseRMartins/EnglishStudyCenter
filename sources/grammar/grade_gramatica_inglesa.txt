@@ -1,0 +1,491 @@
+================================================================
+GRADE INTEGRADA — GRAMÁTICA + USO REAL (VERSÃO 3)
+================================================================
+Objetivo: gramática inglesa abrangente e funcional, com foco
+adicional nas dificuldades recorrentes, sem excesso acadêmico.
+Critério de corte: só entra o que melhora leitura, escrita, fala
+ou escuta de modo significativo.
+Base: grade anterior (v2), dificuldades recorrentes e materiais
+Wizard W2 (capítulos 1–10) e W4 (capítulos 11–20).
+
+Sequência preservada:
+Morfologia → Sintaxe → Pronúncia → Semântica →
+Figuras de Linguagem → Tipologia Textual
+
+Convenção para organização no Google Drive:
+- X: pasta da área principal.
+- X.Y: subpasta do grupo de conteúdos.
+- X.Y.Z: um Google Docs individual por tópico específico.
+- Numeração v2 preservada: as novas aulas recebem códigos livres.
+- Não criar um Docs para itens ANEXO: são índices de consulta.
+- Priorizar [FOCO] no estudo e nos exemplos quando indicado.
+- [FOCO] é marcador de prioridade, NÃO parte do nome do Docs.
+- Exemplos entre parênteses orientam, sem limitar, a aula.
+- Uma mesma construção pode ser citada em várias aulas, mas
+  sua explicação principal pertence a um único tópico.
+================================================================
+
+
+================================================================
+1 - MORFOLOGIA — PALAVRAS NA PRÁTICA
+Como palavras se formam, se classificam e variam; inclui o uso
+prático do sistema verbal.
+================================================================
+
+1.1 FORMAÇÃO DE PALAVRAS (o essencial)
+1.1.1 Prefixes & Suffixes (un-, re-, -ness, -able)
+1.1.2 Derivation — mudança de classe (happy → happiness)
+1.1.3 Compounding (toothbrush, well-known)
+1.1.4 Conversion — zero derivation (google → to google)
+1.1.5 Encurtamentos úteis: Clipping, Blending, Acronyms
+      (info, brunch, ASAP)
+
+1.2 WORD CLASSES
+1.2.1 Nouns (contáveis/incontáveis, singulares e plurais)
+1.2.2 Verbs (regulares/irregulares, ação/estado, transitividade)
+1.2.3 Adjectives (posição e ordem; -ed vs -ing)
+1.2.4 Adverbs (tipos, formação, frequência e posição geral)
+1.2.5 Pronouns — visão geral: sujeito, objeto, possessivos,
+      reflexivos, demonstrativos e indefinidos
+1.2.6 Prepositions — visão geral (tempo, lugar, movimento,
+      uso idiomático e diferenças de sentido)
+1.2.7 Conjunctions (função básica e relações de sentido)
+1.2.8 Articles & Determiners (a/an, the, zero article,
+      this/that, these/those, my/your etc.)
+1.2.9 Quantifiers — visão geral (some/any, much/many,
+      few/little, a lot of, each/every, all/both/neither)
+1.2.10 Subject vs Object Pronouns (I/me, she/her, they/them;
+       posição do objeto e objeto após preposição) [FOCO]
+1.2.11 Possessive Determiners vs Possessive Pronouns
+       (my/mine, your/yours, her/hers, their/theirs) [FOCO]
+1.2.12 Prepositions of Time (at/on/in, since/for, by/until,
+       during/while e expressões frequentes) [FOCO]
+1.2.13 Prepositions of Place & Position
+       (in/on/at, under, between, behind, near, in front of;
+       at home, at work, on the street) [FOCO]
+1.2.14 Prepositions of Movement & Direction
+       (to/into/onto, from, across, through, along, toward,
+       up/down; by + transporte como contraste de meio) [FOCO]
+1.2.15 Quantifiers por função e contraste
+       (perguntas: how much/many; intensidade: a lot of;
+       pouco: few/a few, little/a little; indefinição:
+       some/any/no; distribuição: each/every, either/neither;
+       proporção: most, all, both, half) [FOCO]
+
+1.3 SISTEMA VERBAL
+1.3.1 Auxiliary Verbs (do, be, have: funções e formação)
+1.3.2 Modal Verbs — usos, estrutura e contrastes gerais
+      (can, could, may, might, will, would, should, must;
+      modais vs have to/need to) [FOCO]
+1.3.3 Linking Verbs (be, seem, look, feel, become, get;
+      estado vs mudança de estado)
+1.3.4 Phrasal Verbs — gramática (partículas, separáveis/
+      inseparáveis, pronome no meio: turn it off; diferença
+      entre phrasal, prepositional verb e collocation) [FOCO]
+1.3.5 Gerunds vs To-Infinitives (enjoy doing, want to do;
+      verb + -ing / verb + to; stop, remember, try; padrões
+      com adjetivos e preposições) [FOCO]
+1.3.6 Participles (present -ing / past -ed; funções principais)
+1.3.7 Bare Infinitive (verbo sem to após modal, let, make,
+      e às vezes help; verbos de percepção; contrastes) [FOCO]
+1.3.8 Should vs Shouldn't (conselho, expectativa, crítica;
+      should + base; shouldn't = should not; should have +
+      particípio em uso frequente) [FOCO]
+1.3.9 Modalidades de obrigação e permissão
+      (must/have to, mustn't/don't have to, need to,
+      can/may/could; diferenças de força e contexto)
+
+1.4 FLEXÃO (Inflection)
+1.4.1 Marcas verbais: -s, -ed, -ing (incluindo ortografia)
+1.4.2 Plural e genitivo ('s; plurais regulares/irregulares)
+1.4.3 Comparativo e superlativo (-er, -est, more, most;
+      formas irregulares)
+1.4.4 Saxon Genitive ('s) vs Of-Genitive (of)
+      (pessoas, objetos, tempo, múltiplos possuidores, whose;
+      's vs s' vs of; padrões naturais) [FOCO]
+
+1.5 TEMPOS, ASPECTOS E REFERÊNCIA TEMPORAL
+1.5.1 Present Simple (hábitos, fatos, rotinas; be e do/does;
+      afirmação, negação, pergunta e 3ª pessoa)
+1.5.2 Present Continuous (ações em andamento e temporárias)
+1.5.3 Present Perfect (experiências, resultados, conexão
+      com o presente; since, for, already, yet, just)
+1.5.4 Present Perfect Continuous (duração e continuidade)
+1.5.5 Past Simple (passado concluído; verbos irregulares)
+1.5.6 Past Continuous (was/were + -ing; quando/while;
+      contraste com Past Simple)
+1.5.7 Past Perfect (passado anterior a outro passado)
+1.5.8 Past Perfect Continuous (duração antes de outro evento)
+1.5.9 Future Forms (will, be going to, Present Continuous
+      e Present Simple com sentido futuro)
+1.5.10 Future Continuous (ação em andamento no futuro)
+1.5.11 Future Perfect e Future Perfect Continuous
+       (uso do primeiro; reconhecimento do segundo)
+1.5.12 Used to, Would, Be Used to & Get Used to
+       (hábitos passados e adaptação)
+1.5.13 Escolha dos tempos na prática (contrastes de uso;
+       Past Simple vs Present Perfect; marcadores temporais)
+1.5.14 To Be em tempos e funções (am/is/are, was/were,
+       been, being; be como principal vs auxiliar; perguntas,
+       negativas e contrações em tempos usuais) [FOCO]
+
+
+================================================================
+2 - SINTAXE — A ARQUITETURA DA FRASE
+================================================================
+
+2.1 ESTRUTURA BÁSICA
+2.1.1 Ordem SVO (Word Order)
+2.1.2 Tipos de frase: declarativa, interrogativa,
+      imperativa, exclamativa
+2.1.3 Cláusulas independentes vs dependentes
+2.1.4 Subject–Verb Agreement (concordância sujeito–verbo)
+2.1.5 Negation (not, no, never; negativas com auxiliares)
+2.1.6 There To Be (there is/are, was/were, will be,
+      has/have been, going to be; perguntas, negativas,
+      quantificadores; there vs it) [FOCO]
+2.1.7 Objects & Complements (objeto direto/indireto,
+      complemento e padrões básicos do verbo)
+2.1.8 Verb Patterns with Two Objects (give me a book /
+      give a book to me; send to, buy for; uso natural)
+
+2.2 PHRASES (as 3 que importam)
+2.2.1 Noun Phrases
+2.2.2 Verb Phrases
+2.2.3 Prepositional Phrases
+
+2.3 CLAUSES DE ALTO USO
+2.3.1 Relative Clauses (who, which, that, whose, where;
+      defining/non-defining)
+2.3.2 Conditional Clauses (zero, first, second, third;
+      mixed conditionals para reconhecimento)
+2.3.3 Noun Clauses & Embedded Questions
+      (that, whether, if; I wonder where she is)
+2.3.4 Time Clauses (when, before, after, until,
+      as soon as; presente com referência futura)
+2.3.5 Wish & If Only (desejos, situações irreais e arrependimentos)
+
+2.4 FRASES COMPOSTAS & COMPLEXAS
+2.4.1 Coordinating Conjunctions (FANBOYS)
+2.4.2 Subordinating Conjunctions (because, if, although)
+2.4.3 Correlative Conjunctions (not only... but also)
+
+2.5 TRANSFORMAÇÕES
+2.5.1 Active vs Passive Voice
+2.5.2 Direct vs Indirect Speech (reported speech)
+2.5.3 Inversion in Questions (yes/no questions,
+      wh-questions, do-support, subject questions)
+2.5.4 Short Answers & Question Tags (Yes, I do; isn't it?)
+2.5.5 Causative Structures (have/get something done;
+      make/let/help + objeto + verbo)
+
+2.6 ACABAMENTO DA FRASE
+2.6.1 Modifiers (+ dangling e misplaced modifiers)
+2.6.2 Parallel Structure (paralelismo)
+2.6.3 Ellipsis (omissão natural: "I can, she can't")
+2.6.4 Comparison Patterns (as...as, not as...as, than,
+      more/less/fewer, too/enough, so/such; igualdade,
+      superioridade, inferioridade e proporção) [FOCO]
+2.6.5 Mid-Position Adverbs (always, usually, never, often,
+      already, just, still; antes do verbo principal, depois
+      de be e entre auxiliar e verbo) [FOCO]
+2.6.6 Infinitive of Purpose vs For + Noun
+      (I went to buy food vs I went for groceries;
+      finalidade, destinatário e explicações) [FOCO]
+
+2.7 REGISTRO
+2.7.1 Formal vs Informal Syntax
+
+
+================================================================
+3 - PRONÚNCIA — SOM QUE FUNCIONA
+Nada de anatomia da fala. Só o que treina ouvido e boca.
+================================================================
+
+3.1 IPA FUNCIONAL
+3.1.1 Ler transcrição fonêmica de dicionário (/ˈwɔːtər/)
+
+3.2 VOGAIS
+3.2.1 Contrastes vocálicos de alto impacto (ship/sheep;
+      qualidade e duração, não apenas "longa vs curta")
+3.2.2 Schwa /ə/ — vogal reduzida muito frequente no inglês
+3.2.3 Diphthongs (my, now, say)
+
+3.3 CONSOANTES
+3.3.1 Voiced vs Voiceless (b/p, v/f, z/s)
+3.3.2 TH (/θ/ e /ð/)
+3.3.3 Terminações -ed e -s (3 pronúncias principais de cada)
+
+3.4 SONS DIFÍCEIS PARA FALANTES DE PORTUGUÊS
+3.4.1 Minimal pairs de alto impacto (beach/bitch, ship/sheep)
+3.4.2 H aspirado, R americano, L final (feel ≠ fiu)
+
+3.5 STRESS
+3.5.1 Word Stress (PREsent vs preSENT)
+3.5.2 Sentence Stress (palavras de conteúdo vs função)
+
+3.6 RITMO & ENTONAÇÃO
+3.6.1 Tendência de ritmo acentual (stress-timed)
+3.6.2 Entonação: perguntas, listas, ênfase
+
+3.7 CONNECTED SPEECH (para entender nativos)
+3.7.1 Linking (turn_it_off)
+3.7.2 Flap T americano (water, better)
+3.7.3 Elisão e assimilação na fala conectada (sons que
+      desaparecem ou se influenciam; exemplos úteis)
+3.7.4 Reduced Forms & Informal Contractions (gonna,
+      wanna, gotta, lemme, gimme, dunno, kinda; diferença
+      entre fala reduzida e contração escrita) [FOCO]
+
+3.8 REFERÊNCIA DE SOTAQUE
+3.8.1 General American vs Received Pronunciation
+      (referências; adotar General American como foco)
+
+3.9 TÉCNICAS DE TREINO
+3.9.1 Shadowing
+3.9.2 Minimal Pair Drills
+3.9.3 Prática de transcrição fonêmica
+
+
+================================================================
+4 - SEMÂNTICA ÚTIL — SIGNIFICADO NO USO
+================================================================
+
+4.1 DENOTAÇÃO vs CONOTAÇÃO
+4.1.1 Carga da palavra (slim vs skinny, cheap vs affordable)
+
+4.2 RELAÇÕES ENTRE PALAVRAS
+4.2.1 Synonyms & Antonyms (nuances, não equivalências)
+4.2.2 Polysemy (run: correr, funcionar, administrar)
+4.2.3 Homonyms & Homophones (bare/bear, there/their)
+
+4.3 COLLOCATIONS & CHUNKS
+4.3.1 Combinações fixas (make a decision, heavy rain)
+4.3.2 Chunks prontos (as far as I know, it turns out)
+4.3.3 Light-Verb Collocations (take a shower/picture,
+      have fun, do homework/laundry, make a decision,
+      get a haircut/discount, get the check; não são phrasals)
+4.3.4 Colocações de rotina, tempo, estudo e trabalho
+      (go to bed, get ready, on weekends, every other day,
+      at work, apply for a job; combinações naturais)
+
+4.4 AMBIGUIDADE & CONTEXTO
+4.4.1 Frases ambíguas e como o contexto resolve
+
+4.5 PRAGMÁTICA DO DIA A DIA
+4.5.1 Implicature (o que se diz vs o que se comunica)
+4.5.2 Speech Acts (pedir, recusar, sugerir)
+4.5.3 Polidez indireta (Could you...? / Would you mind...?)
+
+
+4.6 VERBOS E PARTÍCULAS MUITO FREQUENTES — USOS ESPECÍFICOS
+4.6.1 GET — sentidos centrais: obter, receber, chegar,
+      entender, tornar-se (get a job, get home, get it) [FOCO]
+4.6.2 GET + Adjective / Past Participle: mudança de estado
+      (get tired, scared, frustrated, married, lost;
+      diferenças entre be, become e get) [FOCO]
+4.6.3 GET em phrasal verbs frequentes (get up, get along,
+      get back, get away, get over, get by) [FOCO]
+4.6.4 TAKE — sentidos e construções centrais (pegar, levar,
+      demorar, tomar, usar transporte; take a picture,
+      take medicine, take a shower) [FOCO]
+4.6.5 TAKE em phrasal verbs frequentes (take off, take away,
+      take out, take back, take over, take up) [FOCO]
+4.6.6 OUT — partícula, advérbio e out of (direção, saída,
+      resultado, conclusão; go out, find out, work out,
+      run out of, get out; sentido literal vs figurado) [FOCO]
+4.6.7 WAY — substantivo e modificador (way to, the way,
+      on the way, by the way, in a way, all the way,
+      way too, find a way, make one's way) [FOCO]
+4.6.8 Phrasal verbs separáveis em tarefas reais
+      (turn on/off, put on/away, try on, clean up,
+      fill out, give back; it/them entre verbo e partícula)
+4.6.9 Outros phrasal verbs frequentes de rotina e interação
+      (go out, hurry up, look up, break up, drop out,
+      go through, hang up, call in sick, work out)
+
+4.7 REGÊNCIA VERBAL E CONTRASTES DE USO
+4.7.1 FIND vs THINK (encontrar/descobrir/achar; find that,
+      think that, think about/of, find out) [FOCO]
+4.7.2 SAY vs TELL vs SPEAK vs TALK (tell someone,
+      speak a language, talk to/about; complemento correto)
+4.7.3 DO vs MAKE (do homework/laundry, make a decision,
+      make a toast; combinações comuns)
+4.7.4 LEND vs BORROW; BRING vs TAKE (direção, objeto,
+      preposições from/to; diferenças práticas)
+4.7.5 SEE vs LOOK vs WATCH; HEAR vs LISTEN
+      (percepção, intenção, atenção e preposições)
+4.7.6 Verb + Preposition — prepositional verbs
+      (wait for, pay for, rely on, apply for, enroll in,
+      subscribe to, worry about, remind someone of;
+      contraste com phrasal verbs) [FOCO]
+4.7.7 Falsos cognatos e transferências do português
+      (actually vs currently; need sem of; arrive at/in;
+      discuss sem about; erros frequentes)
+
+4.8 CHUNKS FUNCIONAIS DE ALTO USO
+4.8.1 Opiniões e reações (I think so, I don't think so,
+      I didn't get it, That makes sense, It depends)
+4.8.2 Pedidos, ofertas e instruções (Can/Could you...?,
+      Would you like...?, Let's..., How do I get to...?)
+4.8.3 Referências de tempo e frequência (on time vs in time,
+      at noon, until/by, during the week, every other day,
+      in the long run; foco na combinação natural)
+4.8.4 Locuções de lugar e deslocamento (at home/work,
+      go home vs go to work, by car vs on foot,
+      go to / arrive at / arrive in; uso contextual)
+
+
+================================================================
+5 - FIGURAS DE LINGUAGEM — AS QUE APARECEM DE VERDADE
+================================================================
+
+5.1 NÚCLEO
+5.1.1 Metaphor
+5.1.2 Simile
+5.1.3 Personification
+5.1.4 Hyperbole
+5.1.5 Irony
+5.1.6 Euphemism (passed away, let go)
+
+5.2 SECUNDÁRIAS FREQUENTES
+5.2.1 Metonymy (the White House said...)
+5.2.2 Oxymoron (bittersweet)
+5.2.3 Litotes (not bad)
+
+5.3 SONORAS
+5.3.1 Alliteration
+5.3.2 Onomatopoeia
+
+5.4 USO REAL
+5.4.1 Idioms (break the ice, hit the sack)
+5.4.2 Slang figurativo & linguagem de internet/memes
+
+
+================================================================
+6 - TIPOLOGIA TEXTUAL — TEXTOS INTEIROS
+================================================================
+
+6.1 OS SEIS TIPOS
+6.1.1 Narrative
+6.1.2 Descriptive
+6.1.3 Expository
+6.1.4 Argumentative
+6.1.5 Instructional/Procedural
+6.1.6 Conversational
+
+6.2 COESÃO & COERÊNCIA
+6.2.1 Connectors e transições (however, therefore, meanwhile)
+6.2.2 Desenvolvimento consistente de ideias
+
+6.3 LINGUAGEM & TOM
+6.3.1 Formal vs Informal
+6.3.2 Objetivo vs Subjetivo
+
+6.4 PROPÓSITO & PÚBLICO
+6.4.1 Informar, persuadir, entreter, instruir
+6.4.2 Adequação ao leitor/ouvinte
+
+6.5 PONTUAÇÃO E CONVENÇÕES DE ESCRITA
+6.5.1 Pontuação essencial em inglês (period, comma,
+      colon, semicolon, quotation marks, hyphen)
+6.5.2 Capitalization, Apostrophes & Contractions
+      (I, nomes próprios, it's/its, don't, John's)
+
+
+================================================================
+FORA DO ESCOPO (LINGUÍSTICA ACADÊMICA PURA)
+================================================================
+- Articulatory / Acoustic / Auditory Phonetics detalhadas
+- Morphophonemics, Morphological Typology
+- Computational & Historical Morphology
+- Formal Semantics, Prototype Theory, Frame Semantics,
+  Cognitive Semantics, Semantic Networks
+- Historical Semantics, variação sociolinguística teórica
+- Semantic Parsing / Ontology / NLP
+- Speech Disorders & Therapy
+- Schemes vs Tropes (retórica clássica)
+- Teoria da tradução
+
+NOTAS PEDAGÓGICAS
+- Os tópicos não precisam ter a mesma extensão: profundidade
+  proporcional à frequência de uso e à complexidade real.
+- Explicar regras, exemplos, erros frequentes de brasileiros,
+  exceções úteis, contrastes e exercícios, sem encher linguiça.
+- Tempos verbais raros: explicar para reconhecimento e compreensão;
+  não impor a mesma carga de treino de tempos de uso diário.
+- Evitar redundância entre tópicos: usar referências cruzadas.
+- Não confundir conclusão do documento com domínio do conteúdo.
+
+
+================================================================
+ANEXO A — ÍNDICE DE DIFICULDADES RECORRENTES (NÃO SÃO AULAS)
+Permite localizar exatamente qual Google Docs estudar. O tópico
+indicado é o documento PRINCIPAL; os demais são conexões úteis.
+================================================================
+01. get + adjective                -> 4.6.2 (apoio: 1.3.3)
+02. uso de out                    -> 4.6.6 (apoio: 1.3.4)
+03. uso de take                   -> 4.6.4 e 4.6.5
+04. uso de get                    -> 4.6.1 a 4.6.3
+05. uso de way                    -> 4.6.7
+06. there is/are/was/were        -> 2.1.6 (apoio: 1.5)
+07. was/were e outros tempos     -> 1.5.14 (apoio: 1.5.1–1.5.13)
+08. gerúndio vs infinitivo       -> 1.3.5
+09. bare infinitive              -> 1.3.7
+10. modal verbs                  -> 1.3.2 e 1.3.9
+11. mid-position adverb          -> 2.6.5 (apoio: 1.2.4)
+12. reduced forms                -> 3.7.4 (apoio: 6.5.2)
+13. pronomes do objeto          -> 1.2.10
+14. pronomes possessivos        -> 1.2.11
+15. find vs think               -> 4.7.1
+16. preposições de lugar        -> 1.2.13
+17. preposições de movimento    -> 1.2.14
+18. preposições de tempo        -> 1.2.12
+19. infinitive purpose/for noun -> 2.6.6
+20. quantificadores por função  -> 1.2.15 (apoio: 1.2.9)
+21. genitivo saxão vs of        -> 1.4.4 (apoio: 1.4.2)
+22. should/shouldn't            -> 1.3.8 (apoio: 1.3.2)
+23. estruturas de comparação    -> 2.6.4 (apoio: 1.4.3)
+
+================================================================
+ANEXO B — REFERÊNCIAS W2 / W4 PARA PRODUÇÃO DAS AULAS
+Os DOCX da Wizard são exemplos e repertórios de aplicação,
+não a sequência mandatória desta grade. Usar seletivamente.
+================================================================
+W2 caps. 1–5: simple present, a/an/the, do/does, quantifiers,
+  frequência, posições, direções, take a shower, get up.
+W2 caps. 6–10: opinião, to be, some/any, present continuous,
+  can, there is/are, try on, put on, look for, get ready.
+W4 caps. 11–15: pronomes objeto, was/were, genitivo,
+  past continuous, simple past, reported speech,
+  get + adjective, get along, put away, clean up.
+W4 caps. 16–20: can/could/would, preposições de movimento,
+  as...as/than, superlativos, will/going to, take away,
+  fill out, hang up, get stressed out, take a look.
+
+NOTAS DE CLASSIFICAÇÃO E QUALIDADE
+- Phrasal verb = verbo + partícula(s), frequentemente com
+  comportamento sintático próprio. Prepositional verb = verbo
+  que seleciona preposição; collocation = combinação de uso
+  convencional. Nem todo "verb + preposition" é phrasal verb.
+- "get tired" é get + adjetivo (mudança de estado); "get married"
+  costuma ser get + particípio adjetival: ambos diferem de
+  "get up", que é um phrasal verb.
+- "take a shower" e "get a haircut" são combinações lexicais;
+  "take off" e "turn off" são phrasal verbs.
+- "out" pode ser partícula, advérbio ou fazer parte de "out of".
+  A categoria depende da construção e do contexto.
+- Em aulas, tratar regras gerais como tendências quando houver
+  exceções: adjetivos podem seguir linking verbs, "too" não é
+  obrigatório no fim, "while" não exige sempre past continuous.
+- Prioridades [FOCO] = dúvidas relatadas pelo estudante, NÃO
+  capítulos extras obrigatórios; estudar junto da progressão.
+- Corrigir o erro de grafia "shoud": forma correta "should".
+- Todos os tempos verbais da v2 permanecem: W2 e W4 não cobrem
+  sozinhos a extensão completa do sistema verbal do inglês.
+- Anexos A e B NÃO geram documentos individuais: servem para
+  navegação e rastreabilidade no índice geral do Google Drive.
+
+================================================================
+FIM DA GRADE — VERSÃO 3
+================================================================

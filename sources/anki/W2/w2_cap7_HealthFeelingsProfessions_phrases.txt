@@ -1,0 +1,590 @@
+Take this medicine for your toothache.
+(Tome este remédio para sua dor de dente.)
+
+I feel better now.
+(Eu me sinto melhor agora.)
+
+I still have to go to the dentist.
+(Eu ainda tenho que ir ao dentista.)
+
+I'm in pain.
+(Eu estou com dor.)
+
+I'm a teacher. You're a nurse.
+(Eu sou professor. Você é enfermeira.)
+
+She's late for her appointment.
+(Ela está atrasada para o compromisso dela.)
+
+He's still in pain.
+(Ele ainda está com dor.)
+
+It's early, let's watch a movie.
+(Está cedo, vamos assistir um filme.)
+
+We're friends.
+(Nós somos amigos.)
+
+You're great doctors.
+(Vocês são ótimos médicos.)
+
+They're at the hospital now.
+(Eles estão no hospital agora.)
+
+I have a headache.
+(Eu estou com dor de cabeça.)
+
+She has an appointment at the dentist today.
+(Ela tem uma consulta no dentista hoje.)
+
+Does he have a fever?
+(Ele está com febre?)
+
+Take a painkiller for your toothache.
+(Tome um analgésico para sua dor de dente.)
+
+I think she has a stomachache.
+(Eu acho que ela está com dor de estômago.)
+
+I still take that medicine every day.
+(Eu ainda tomo aquele remédio todos os dias.)
+
+I'm in pain. I need to go to the hospital.
+(Eu estou com dor. Eu preciso ir ao hospital.)
+
+He is at the train station.
+(Ele está na estação de trem.)
+
+Drink a lot of water. It's good for your health.
+(Beba muita água. É bom para sua saúde.)
+
+The children are at home because they're sick.
+(As crianças estão em casa porque elas estão doentes.)
+
+Please take those reports to the doctor.
+(Por favor, leve aqueles relatórios para o médico.)
+
+Do you have to take these pills?
+(Você tem que tomar esses comprimidos?)
+
+I need to talk to that nurse.
+(Eu preciso falar com aquela enfermeira.)
+
+I need to talk to those nurses.
+(Eu preciso falar com aquelas enfermeiras.)
+
+I want to visit that city.
+(Eu quero visitar aquela cidade.)
+
+They need to take this pill.
+(Eles precisam tomar este comprimido.)
+
+I want to read that book.
+(Eu quero ler aquele livro.)
+
+She wants to buy this backpack.
+(Ela quer comprar esta mochila.)
+
+We don't like to talk about that subject.
+(Nós não gostamos de falar sobre aquele assunto.)
+
+Do they have a meeting to talk about this project?
+(Eles têm uma reunião para falar sobre este projeto?)
+
+This is my brother.
+(Este é meu irmão.)
+
+These are my brothers.
+(Estes são meus irmãos.)
+
+This is my teacher.
+(Este é meu professor.)
+
+That is my classmate.
+(Aquele é meu colega de classe.)
+
+That is her friend.
+(Aquele é o amigo dela.)
+
+That is his cell phone.
+(Aquele é o celular dele.)
+
+This is my gift.
+(Este é meu presente.)
+
+That is her backpack.
+(Aquela é a mochila dela.)
+
+What do you do?
+(O que você faz?)
+
+I'm sure!
+(Eu tenho certeza!)
+
+I'm worried about the exam.
+(Eu estou preocupado com a prova.)
+
+I'm not hungry now.
+(Eu não estou com fome agora.)
+
+You are not very far from here.
+(Você não está muito longe daqui.)
+
+He is not busy this week.
+(Ele não está ocupado esta semana.)
+
+She is not tired today.
+(Ela não está cansada hoje.)
+
+It is not late to go there.
+(Não está tarde para ir lá.)
+
+We are not lawyers, we're managers.
+(Nós não somos advogados, nós somos gerentes.)
+
+They are not upset.
+(Eles não estão chateados.)
+
+I am not a designer.
+(Eu não sou projetista.)
+
+They are not at school now.
+(Eles não estão na escola agora.)
+
+You are not late for class.
+(Você não está atrasado para a aula.)
+
+She is not at home.
+(Ela não está em casa.)
+
+We are not at church now, we're at the park.
+(Nós não estamos na igreja agora, nós estamos no parque.)
+
+We are not very tired.
+(Nós não estamos muito cansados.)
+
+They are not engineers.
+(Eles não são engenheiros.)
+
+The exam is not very hard.
+(A prova não é muito difícil.)
+
+I think French fries are not healthy.
+(Eu acho que batatas fritas não são saudáveis.)
+
+They are not sad, they're happy.
+(Eles não estão tristes, eles estão felizes.)
+
+These are not her shoes.
+(Esses não são os sapatos dela.)
+
+It is not an interesting story.
+(Não é uma história interessante.)
+
+What does your brother / sister do?
+(O que seu irmão / sua irmã faz?)
+
+Do you usually have very busy weeks?
+(Você geralmente tem semanas muito ocupadas?)
+
+What do you think about your teacher?
+(O que você acha do seu professor?)
+
+What do you think about your English classes?
+(O que você acha das suas aulas de inglês?)
+
+How are you today?
+(Como você está hoje?)
+
+What's the matter with your friend?
+(O que há de errado com seu amigo?)
+
+Why do you need to see a doctor this week?
+(Por que você precisa ir ao médico esta semana?)
+
+Do you eat healthy food every day?
+(Você come comida saudável todos os dias?)
+
+Do you usually take a painkiller when you have a headache?
+(Você geralmente toma um analgésico quando tem dor de cabeça?)
+
+How old are you?
+(Quantos anos você tem?)
+
+I'm 20 years old.
+(Eu tenho 20 anos.)
+
+When is your birthday?
+(Quando é o seu aniversário?)
+
+It's on May 2nd.
+(É em 2 de maio.)
+
+Are you ready?
+(Você está pronto?)
+
+Is she Brazilian?
+(Ela é brasileira?)
+
+Are they at the office?
+(Eles estão no escritório?)
+
+Is your father a manager?
+(Seu pai é gerente?)
+
+Is the movie bad?
+(O filme é ruim?)
+
+Are the students there?
+(Os alunos estão lá?)
+
+Who is he?
+(Quem é ele?)
+
+Am I late?
+(Eu estou atrasado?)
+
+Are you Brazilian?
+(Você é brasileiro?)
+
+Is he a student?
+(Ele é estudante?)
+
+Is she a sales clerk?
+(Ela é vendedora?)
+
+Is it a good book?
+(É um livro bom?)
+
+Are we ready to start?
+(Estamos prontos para começar?)
+
+Are they with you?
+(Eles estão com você?)
+
+Who are you?
+(Quem é você?)
+
+Who are those people?
+(Quem são aquelas pessoas?)
+
+How old is she?
+(Quantos anos ela tem?)
+
+She's ten years old.
+(Ela tem dez anos.)
+
+It's in April.
+(É em abril.)
+
+How old is your mother / father?
+(Quantos anos tem sua mãe / seu pai?)
+
+Is your father / mother an engineer?
+(Seu pai / sua mãe é engenheiro(a)?)
+
+Is your English teacher Brazilian?
+(Seu professor de inglês é brasileiro?)
+
+Are you happy today?
+(Você está feliz hoje?)
+
+Is your boss kind to you?
+(Seu chefe é gentil com você?)
+
+Are your classmates hungry?
+(Seus colegas de classe estão com fome?)
+
+Are you ready to go home now?
+(Você está pronto para ir para casa agora?)
+
+I have a toothache. Do you have a painkiller?
+(Eu estou com dor de dente. Você tem um analgésico?)
+
+How many pills do you have to take?
+(Quantos comprimidos você tem que tomar?)
+
+Do you have an appointment at the doctor today?
+(Você tem uma consulta no médico hoje?)
+
+I'm a doctor and she's a nurse.
+(Eu sou médico e ela é enfermeira.)
+
+We're at the hospital now.
+(Nós estamos no hospital agora.)
+
+What time do you have to take these pills?
+(A que horas você tem que tomar esses comprimidos?)
+
+Do you want to go to the doctor?
+(Você quer ir ao médico?)
+
+I don't think so, I feel better now.
+(Eu acho que não, eu me sinto melhor agora.)
+
+He stays home because he's sick.
+(Ele está em casa porque ele está doente.)
+
+I still have a lot of appointments today. And you?
+(Eu ainda tenho muitos compromissos hoje. E você?)
+
+She has a cold and a fever.
+(Ela está resfriada e está com febre.)
+
+Let's go to the hospital.
+(Vamos ao hospital.)
+
+I need to take some medicine for my sore throat.
+(Eu preciso tomar algum remédio para minha dor de garganta.)
+
+She takes her medicine in the morning.
+(Ela toma o remédio dela de manhã.)
+
+Does she take her medicine in the morning?
+(Ela toma o remédio dela de manhã?)
+
+She needs to talk to the nurse.
+(Ela precisa falar com a enfermeira.)
+
+Does she need to talk to the nurse?
+(Ela precisa falar com a enfermeira?)
+
+They still have painkillers at home.
+(Eles ainda têm analgésicos em casa.)
+
+Do they still have painkillers at home?
+(Eles ainda têm analgésicos em casa?)
+
+She has a stomachache.
+(Ela está com dor de estômago.)
+
+Does she have a stomachache?
+(Ela está com dor de estômago?)
+
+We have to go to the doctor tomorrow.
+(Nós temos que ir ao médico amanhã.)
+
+Do we have to go to the doctor tomorrow?
+(Nós temos que ir ao médico amanhã?)
+
+You have an appointment at the dentist.
+(Você tem uma consulta no dentista.)
+
+Do you have an appointment at the dentist?
+(Você tem uma consulta no dentista?)
+
+He needs to talk to his parents about the problem.
+(Ele precisa falar com os pais dele sobre o problema.)
+
+Does he need to talk to his parents about the problem?
+(Ele precisa falar com os pais dele sobre o problema?)
+
+I want to take a painkiller for my headache.
+(Eu quero tomar um analgésico para minha dor de cabeça.)
+
+Do you want to take a painkiller for your headache?
+(Você quer tomar um analgésico para sua dor de cabeça?)
+
+He is a nurse. He works at the hospital every day.
+(Ele é enfermeiro. Ele trabalha no hospital todo dia.)
+
+I am a teacher at the university.
+(Eu sou professor na universidade.)
+
+It's seven fifteen. We are late for class.
+(São sete e quinze. Nós estamos atrasados para a aula.)
+
+She is in pain. She needs to take a painkiller.
+(Ela está com dor. Ela precisa tomar um analgésico.)
+
+I want to buy those pills. They are for my stomachache.
+(Eu quero comprar aqueles comprimidos. Eles são para minha dor de estômago.)
+
+You have to read these books. They're interesting.
+(Você tem que ler estes livros. Eles são interessantes.)
+
+I'm not hungry, I am thirsty.
+(Eu não estou com fome, eu estou com sede.)
+
+They are not co-workers, they are classmates.
+(Eles não são colegas de trabalho, eles são colegas de classe.)
+
+I'm a sales clerk, she is an engineer and he is a manager.
+(Eu sou vendedor, ela é engenheira e ele é gerente.)
+
+He is usually very kind, but he is very busy now.
+(Ele é geralmente muito gentil, mas ele está muito ocupado agora.)
+
+We don't like to eat bacon and sausage. It's not healthy.
+(Nós não gostamos de comer bacon e salsicha. Não é saudável.)
+
+What do you do? I'm a student. And you?
+(O que você faz? Eu sou estudante. E você?)
+
+I'm not busy now. Do you want to talk to me?
+(Eu não estou ocupada agora. Você quer falar comigo?)
+
+They are not upset, they are tired. I'm sure.
+(Eles não estão aborrecidos, eles estão cansados. Eu tenho certeza.)
+
+My sister is very smart and pretty.
+(Minha irmã é muito esperta e bonita.)
+
+They are worried about that problem.
+(Eles estão preocupados com aquele problema.)
+
+We are tired. We have to get up at six o'clock tomorrow.
+(Nós estamos cansados. Temos que acordar às seis amanhã.)
+
+We are not tired. We don't have to get up at six o'clock tomorrow.
+(Nós não estamos cansados. Não temos que acordar às seis amanhã.)
+
+They are upset.
+(Eles estão aborrecidos.)
+
+They are not upset.
+(Eles não estão aborrecidos.)
+
+He is worried about that exam.
+(Ele está preocupado com aquela prova.)
+
+He is not worried about that exam.
+(Ele não está preocupado com aquela prova.)
+
+She is sad and she wants to stay home alone.
+(Ela está triste e ela quer ficar em casa sozinha.)
+
+She is not sad and she doesn't want to stay home alone.
+(Ela não está triste e ela não quer ficar em casa sozinha.)
+
+I am busy this month.
+(Eu estou ocupado este mês.)
+
+I'm not busy this month.
+(Eu não estou ocupado este mês.)
+
+They're thirsty. They want a glass of water.
+(Eles estão com sede. Eles querem um copo d'água.)
+
+They're not thirsty. They don't want a glass of water.
+(Eles não estão com sede. Eles não querem um copo d'água.)
+
+She's a lawyer. She works downtown.
+(Ela é advogada. Ela trabalha no centro.)
+
+She's not a lawyer. She doesn't work downtown.
+(Ela não é advogada. Ela não trabalha no centro.)
+
+My parents are hungry. They want to have lunch now.
+(Meus pais estão com fome. Eles querem almoçar agora.)
+
+My parents are not hungry. They don't want to have lunch now.
+(Meus pais não estão com fome. Eles não querem almoçar agora.)
+
+Are you British or American?
+(Vocês são britânicos ou americanos?)
+
+We are American.
+(Nós somos americanos.)
+
+Is the sales clerk busy now?
+(A vendedora está ocupada agora?)
+
+How old are you? I'm twenty-three years old.
+(Quantos anos você tem? Eu tenho 23 anos.)
+
+Who is she? She is my mother. Her name is Kim.
+(Quem é ela? Ela é minha mãe. O nome dela é Kim.)
+
+Who are those children?
+(Quem são aquelas crianças?)
+
+They are my brothers. They live with my father.
+(Eles são meus irmãos. Eles moram com meu pai.)
+
+Are you ready to start the class?
+(Vocês estão prontos para começar a aula?)
+
+Yes, we are!
+(Sim, nós estamos!)
+
+My birthday is in February.
+(Meu aniversário é em fevereiro.)
+
+Is your uncle an engineer?
+(Seu tio é engenheiro?)
+
+No, he is a doctor.
+(Não, ele é médico.)
+
+Is the restaurant good? Yes, it's very good.
+(O restaurante é bom? Sim, é muito bom.)
+
+He is Brazilian, but he lives in Germany.
+(Ele é brasileiro, mas vive na Alemanha.)
+
+Who are those children to you?
+(Quem são aquelas crianças para você?)
+
+These children are my students.
+(Essas crianças são meus alunos.)
+
+How old are they?
+(Quantos anos eles têm?)
+
+They are seven years old.
+(Eles têm sete anos.)
+
+Why are they worried today?
+(Por que eles estão preocupados hoje?)
+
+They are worried because they have an exam tomorrow.
+(Eles estão preocupados porque têm uma prova amanhã.)
+
+Who is that student to you?
+(Quem é aquele aluno para você?)
+
+That student is my friend.
+(Aquele aluno é meu amigo.)
+
+What do those people work at the store?
+(O que aquelas pessoas fazem na loja?)
+
+Those people at the store are sales clerks.
+(Aquelas pessoas na loja são vendedores.)
+
+Are you sick?
+(Você está doente?)
+
+No, I'm not sick. I'm sad.
+(Não, eu não estou doente. Eu estou triste.)
+
+When is your birthday? My birthday is tomorrow.
+(Quando é seu aniversário? Meu aniversário é amanhã.)
+
+How old are you? I am 61 years old.
+(Quantos anos você tem? Eu tenho 61 anos.)
+
+Is the doctor a kind person?
+(O médico é uma pessoa gentil?)
+
+This children are my cousins.
+(Estas crianças são meus primos.)
+
+Are you 12 years old?
+(Você tem 12 anos?)
+
+Who are those students?
+(Quem são aqueles alunos?)
+
+They are not doctors. They are dentists.
+(Eles não são médicos. Eles são dentistas.)
+
+My birthday is in October.
+(Meu aniversário é em outubro.)
+
+Is your mother a manager at the mall?
+(Sua mãe é gerente no shopping?)
+
+Do you have an appointment at the dentist this week?
+(Você tem uma consulta no dentista esta semana?)

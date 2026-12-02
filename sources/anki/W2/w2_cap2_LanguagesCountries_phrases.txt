@@ -1,0 +1,362 @@
+I drink coffee in the morning.
+(Eu bebo café de manhã.)
+
+You study English in the afternoon.
+(Você estuda inglês à tarde.)
+
+I study English at school.
+(Eu estudo inglês na escola.)
+
+Do you want to study with me?
+(Você quer estudar comigo?)
+
+We speak Italian at school.
+(Nós falamos italiano na escola.)
+
+We study Spanish here, too.
+(Nós estudamos espanhol aqui também.)
+
+They study French there.
+(Eles estudam francês lá.)
+
+They want to study here.
+(Elas querem estudar aqui.)
+
+We want to speak English.
+(Nós queremos falar inglês.)
+
+They want to study German.
+(Eles querem estudar alemão.)
+
+I like to speak English with my friends.
+(Eu gosto de falar inglês com meus amigos.)
+
+They speak Spanish at school.
+(Eles falam espanhol na escola.)
+
+They like to study Portuguese.
+(Eles gostam de estudar português.)
+
+We want to study Italian, too.
+(Nós queremos estudar italiano também.)
+
+Do you study here or there?
+(Você estuda aqui ou lá?)
+
+Do you speak German with your teacher?
+(Você fala alemão com seu professor?)
+
+I speak Italian with my friend.
+(Eu falo italiano com meu amigo.)
+
+We want to study in the morning.
+(Nós queremos estudar de manhã.)
+
+Do you want to study in the afternoon?
+(Você quer estudar à tarde?)
+
+Do you speak English with your friends?
+(Você fala inglês com seus amigos?)
+
+How do you spell your name?
+(Como se soletra seu nome?)
+
+Do you speak Portuguese or English with your teacher?
+(Você fala português ou inglês com seu professor?)
+
+What do you drink for breakfast?
+(O que você bebe no café da manhã?)
+
+What do you like to eat for lunch?
+(O que você gosta de comer no almoço?)
+
+Do you study German at school?
+(Você estuda alemão na escola?)
+
+What do you like to study in the afternoon?
+(O que você gosta de estudar à tarde?)
+
+Do you want to speak French with your friends?
+(Você quer falar francês com seus amigos?)
+
+How do you spell 'coffee'?
+(Como se soletra 'coffee'?)
+
+How do you spell 'chicken'?
+(Como se soletra 'chicken'?)
+
+I see my neighbor at work.
+(Eu vejo meu vizinho no trabalho.)
+
+Do you study at home?
+(Você estuda em casa?)
+
+I see my parents in the evening.
+(Eu vejo meus pais à noite.)
+
+I don't study at night.
+(Eu não estudo à noite.)
+
+Do they live in Germany?
+(Eles moram na Alemanha?)
+
+Do they go to school in the morning?
+(Elas vão para a escola de manhã?)
+
+Do they speak Italian?
+(Eles falam italiano?)
+
+Where do they want to go?
+(Aonde elas querem ir?)
+
+They want to go to Germany.
+(Elas querem ir para a Alemanha.)
+
+We want to go to school.
+(Nós queremos ir para a escola.)
+
+They go to class in the evening.
+(Eles vão para a aula à noite.)
+
+Do they want to go to the U.K.?
+(Eles querem ir para o Reino Unido?)
+
+I go to work in the morning.
+(Eu vou para o trabalho de manhã.)
+
+They go to school in the afternoon.
+(Eles vão para a escola à tarde.)
+
+They want to go to France.
+(Eles querem ir para a França.)
+
+We don't like to go to class in the evening.
+(Nós não gostamos de ir para a aula à noite.)
+
+I want to go to the U.S.A.
+(Eu quero ir para os E.U.A.)
+
+I see my husband at home.
+(Eu vejo meu esposo em casa.)
+
+Do they speak English at work?
+(Eles falam inglês no trabalho?)
+
+Do they speak Italian or French?
+(Eles falam italiano ou francês?)
+
+Do you live with your family?
+(Você mora com a sua família?)
+
+What languages do you want to speak?
+(Que línguas você quer falar?)
+
+Do you speak English at home, too?
+(Você fala inglês em casa também?)
+
+Do you want to go to the U.S.A.?
+(Você quer ir para os E.U.A.?)
+
+What's your first and last name?
+(Qual é o seu nome e sobrenome?)
+
+Do you live alone, with friends, or with your family?
+(Você mora sozinho, com amigos ou com sua família?)
+
+Do your co-workers speak English?
+(Seus colegas de trabalho falam inglês?)
+
+Where do you see your friends and family?
+(Onde você vê seus amigos e família?)
+
+Do you want to study in the U.K.?
+(Você quer estudar no Reino Unido?)
+
+I study English. And you?
+(Eu estudo inglês. E você?)
+
+We study French here.
+(Nós estudamos francês aqui.)
+
+Look! They speak Portuguese too.
+(Olhe! Eles falam português também.)
+
+What do you study in the afternoon?
+(O que você estuda à tarde?)
+
+They study German with me.
+(Eles estudam alemão comigo.)
+
+I don't want to speak Spanish. I want to speak English.
+(Eu não quero falar espanhol. Eu quero falar inglês.)
+
+We love to study English here.
+(Nós amamos estudar inglês aqui.)
+
+Do you speak Italian with your teacher?
+(Você fala italiano com a sua professora?)
+
+Excuse me, do you speak French?
+(Com licença, você fala francês?)
+
+They study German and Spanish at school.
+(Eles estudam alemão e espanhol na escola.)
+
+They study German in the afternoon.
+(Eles estudam alemão à tarde.)
+
+You love to eat honey and toast in the morning.
+(Você ama comer mel e torrada de manhã.)
+
+We prefer to study Italian at school in the afternoon.
+(Nós preferimos estudar italiano na escola à tarde.)
+
+My friends speak English and Portuguese.
+(Meus amigos falam inglês e português.)
+
+They want to study Spanish here.
+(Eles querem estudar espanhol aqui.)
+
+My friends and I like to study English in the morning.
+(Meus amigos e eu gostamos de estudar inglês de manhã.)
+
+We prefer to eat pancakes for breakfast.
+(Nós preferimos comer panquecas no café da manhã.)
+
+My teachers and I study French in the afternoon.
+(Meus professores e eu estudamos francês à tarde.)
+
+We live in Brazil. And you?
+(Nós moramos no Brasil. E você?)
+
+They don't understand this language.
+(Eles não entendem esta língua.)
+
+Do you want to study French with me?
+(Você quer estudar francês comigo?)
+
+Excuse me. I don't understand this word in English.
+(Com licença. Eu não entendo esta palavra em inglês.)
+
+They live in the United States and we live in Spain.
+(Eles moram nos Estados Unidos e nós moramos na Espanha.)
+
+My friends live abroad and I live here in Brazil.
+(Meus amigos moram no exterior e eu moro aqui no Brasil.)
+
+Where do you study German?
+(Onde você estuda alemão?)
+
+I prefer to study alone.
+(Eu prefiro estudar sozinho.)
+
+Excuse me. What's your first name?
+(Com licença. Qual é o seu primeiro nome?)
+
+We live in Italy and we love this country.
+(Nós moramos na Itália e amamos este país.)
+
+I don't understand this language.
+(Eu não entendo esta língua.)
+
+My classmate and I don't live in this city.
+(Meu colega e eu não moramos nesta cidade.)
+
+They don't speak French.
+(Eles não falam francês.)
+
+We don't speak German and they don't speak Spanish.
+(Nós não falamos alemão e eles não falam espanhol.)
+
+I don't eat cheese for breakfast.
+(Eu não como queijo no café da manhã.)
+
+They don't live in that country.
+(Eles não moram naquele país.)
+
+I don't want to study there.
+(Eu não quero estudar lá.)
+
+My friends don't understand Portuguese.
+(Meus amigos não entendem português.)
+
+My neighbors don't like to go to class at night.
+(Meus vizinhos não gostam de ir para a aula à noite.)
+
+I see my children at home in the morning.
+(Eu vejo meus filhos em casa de manhã.)
+
+I prefer to go to school at night. And you?
+(Eu prefiro ir à escola à noite. E você?)
+
+I want to go to the U.K. with my wife.
+(Eu quero ir ao Reino Unido com minha esposa.)
+
+My children don't want to live abroad.
+(Meus filhos não querem morar no exterior.)
+
+Do you want to see your sister in the afternoon?
+(Você quer ver sua irmã à tarde?)
+
+Do you want to go to Germany to see your family?
+(Você quer ir à Alemanha para ver sua família?)
+
+What do you want to see in this city?
+(O que você quer ver nesta cidade?)
+
+Do they speak English at work?
+(Elas falam inglês no trabalho?)
+
+Where do they want to go? They want to go to Spain.
+(Aonde eles querem ir? Eles querem ir à Espanha.)
+
+Do you want to go to France with your neighbor?
+(Você quer ir à França com seu vizinho?)
+
+Do we want to live in Brazil?
+(Nós queremos morar no Brasil?)
+
+Do you see your sister at home?
+(Você vê sua irmã em casa?)
+
+Do they live in this city with my parents?
+(Eles moram nesta cidade com meus pais?)
+
+Do you understand your English teacher?
+(Você entende seu professor de inglês?)
+
+Do they like to study alone?
+(Eles gostam de estudar sozinhos?)
+
+Do you want to see your friends in the afternoon?
+(Você quer ver seus amigos à tarde?)
+
+My mother and father want to go to Brazil.
+(Minha mãe e meu pai querem ir ao Brasil.)
+
+We live in France.
+(Nós moramos na França.)
+
+I don't want to study at home in the morning.
+(Eu não quero estudar em casa de manhã.)
+
+What do you want to see in that city?
+(O que você quer ver naquela cidade?)
+
+I see my co-workers at work.
+(Eu vejo meus colegas de trabalho no trabalho.)
+
+They live in Brazil and I live abroad.
+(Eles moram no Brasil e eu moro no exterior.)
+
+They study with my sister in the morning.
+(Eles estudam com minha irmã de manhã.)
+
+We live in the U.S.A.
+(Nós moramos nos E.U.A.)
+
+Do you want to study Spanish in the afternoon?
+(Você quer estudar espanhol à tarde?)
+
+Do you like to speak German with your co-workers at work?
+(Você gosta de falar alemão com seus colegas de trabalho?)
