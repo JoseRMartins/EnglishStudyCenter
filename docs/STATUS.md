@@ -1,7 +1,79 @@
 # STATUS
 
 ## Etapa atual
-Etapa 0 (ambiente) **concluída** em 02/12/2026: testes automáticos passaram e o usuário aprovou por escuta os MP3 do smoke test (am_michael com `pron` e pm_alex). Próximo passo: etapa 1 (núcleo), somente a pedido do usuário.
+Etapa 1 (núcleo) **concluída** em 02/12/2026: critérios de aceite do ROADMAP cobertos por testes automáticos (106 passed) e doctor sem falhas. Próximo passo: etapa 2 (áudio em lote), somente a pedido do usuário.
+
+## Etapa 1 — Núcleo (02/12/2026)
+
+### O que foi implementado
+| Item | Arquivos |
+|---|---|
+| Factory Flask, config, sem debug/reloader | `app/__init__.py`, `run.py` |
+| Home com 4 módulos, catálogo por módulo, visão geral do pacote, página de erro | `app/views.py`, `app/templates/{base,home,catalog,package,error}.html`, `app/static/css/app.css` |
+| Registro dos módulos (título, pasta de fonte, etapa do player) | `app/modules/__init__.py` |
+| Catálogo por diretório: lê `current.json` a cada request, valida `content.json` no schema (cache por mtime/tamanho, morre no reinício), pacote quebrado aparece como "com problema" e não derruba a home | `app/catalog.py` |
+| Schemas num registry local do `jsonschema` (sem rede), JSON sem chaves duplicadas | `app/contract.py` |
+| SQLite: conexão por request, `foreign_keys=ON`, `busy_timeout`, migrações por `user_version` (v1: `progress`, `attempts`, `flashcard_state`, `flashcard_reviews`, `settings`), backup via `Connection.backup` antes de migrar banco existente, recusa banco mais novo que o código | `app/db.py` |
+| IDs seguros, nomes reservados do Windows, `safe_join` que resolve symlinks/junctions | `app/safety.py` |
+| Segurança HTTP: Host só loopback, Origin/Sec-Fetch-Site em mutações, POST só JSON, limite de 64 KB, CSP `self`, `nosniff`, sem CORS, mídia com CSP sandbox | `app/security.py` |
+| Normalização de respostas digitadas (NFC, casefold, apóstrofo, espaços, `.?!` final) | `app/grading.py` (a correção por tipo é da etapa 4) |
+| Validador `--structural` / `--draft` / `--ready` | `tools/validate.py` |
+| Hash canônico de áudio e resolução de presets (`en_any` = sha256(texto) mod 8) para o `--ready` e a etapa 2 | `tools/audio_index.py` |
+| Publicação por build novo + ponteiro atômico, rollback, listagem | `tools/publish.py` |
+| Léxico das lições | `tools/textlang.py`, `tools/build_lexicon.py` → `derived/lexicon.json` |
+| Lista de heterônimos de `docs/AUDIO.md` | `config/heteronyms.json` |
+| Inicialização por duplo clique (CRLF; `*.bat text eol=crlf` no `.gitattributes`) | `start.bat` |
+| Doctor: checa também `app/`, `run.py`, `start.bat`, heterônimos, léxico em dia com as fontes e versão do banco | `tools/doctor.py` |
+| Testes | `tests/conftest.py`, `tests/test_core_app.py`, `tests/test_validate.py`, `tests/test_publish.py`, `tests/test_lexicon.py` |
+
+### Rotas
+Implementadas: `GET /`, `GET /m/<module>`, `GET /m/<module>/<package_id>` (estrutura do pacote; a tela de estudo de cada módulo chega nas etapas 3–6 e a página diz isso), `GET /media/<module>/<package_id>/audio/<audio_id>.mp3` (só IDs do mapa `audio`, com Range/206), `GET /media/<module>/<package_id>/images/<filename>` (só imagens referenciadas), `POST /api/m/<module>/<package_id>/progress` (400 malformado, 404 pacote, 409 revisão antiga), `GET /health` (usado pelo `run.py` para saber se o app já está aberto; acréscimo ao contrato interno).
+Ainda não existem (chegam com os motores): `items`, `check`, `reveal` (etapas 3–6) e `rate` (etapa 5). Não há botão nem rota falsa para elas.
+
+### Léxico (`build_lexicon` sobre as fontes reais)
+`.\.venv\Scripts\python.exe -m tools.build_lexicon` → **60 lições (W2 1–60 e W4 61–120), 1993 palavras distintas**. Trechos: 5456; 4125 classificados EN, 816 PT descartados, 438 indefinidos mantidos (palavras soltas sem diacrítico, quase sempre vocabulário EN), 77 indefinidos descartados; 689 pares `EN | PT`.
+- Lê só `Lessons_*.txt`. `Grammar_w4.txt` (organograma em PT com exemplos que já estão nas lições) e os `.docx` ficam de fora.
+- Separação EN/PT heurística: palavras funcionais de cada idioma, diacríticos do PT e vocabulário aprendido dos pares `palavra | tradução`. Ignora o cabeçalho de extração, subtítulos `===`/`---`, `[lacuna]`, linhas-rótulo terminadas em `:` e a seção "NOTAS DA PÁGINA" (o nome do aluno escrito na folha não entra). Palavras PT citadas em frase EN ("How do you say 'faculdade'?") são descartadas.
+- Limitação conhecida: sobram poucas grafias que existem nos dois idiomas (ex.: `area`, `final`) e empréstimos com acento (`café`, `résumé`, `fiancé`), que são palavras legítimas das lições.
+- Saída determinística (sem data). O validador avisa quando o léxico fica desatualizado em relação às fontes; o doctor também.
+- `derived/` foi acrescentado ao `.gitignore` (regenerável a partir de `sources/`, que também fica fora do Git e o repositório tem remoto no GitHub). Desvio deliberado da lista de `ARCHITECTURE.md` §5.
+
+### Validador — regras implementadas
+- `--structural` (acréscimo aos níveis do CONTENT_FORMAT, para validar os exemplos fictícios sem fonte real): schema Draft 2020-12; `module`/`id` iguais à pasta; IDs navegáveis únicos no pacote (blocos, faixas, seções, exercícios, cartões); IDs locais únicos (opções, tokens, left/right); nomes reservados do Windows; `audio_id` existentes e sem órfãos; preset/voz compatível com `lang`; voz reprovada; `pron` de palavra ausente (aviso); heterônimo sem `pron` (aviso); `targets` em objetivos/subtemas (texto exato) e objetivo/subtema sem exercício (aviso); `correct_option_id` válido; opções com textos distintos; exatamente uma `___` em `fill_blank_*`; `model_answer` em `accepted_answers` após normalização; `order_tokens` usa cada token uma vez; `match_pairs` bijetor; Guided Audio: faixa não começa/termina com pausa, `cue` seguido de pausa e com `answer` antes do próximo `cue`, sem pausas seguidas, pausa `auto` seguida de `answer`/`model`; Flashcards: texto e idioma do áudio iguais a cada lado, cartões duplicados.
+- `--draft`: fonte dentro de `sources/<pasta do módulo>/`, sem traversal (o pattern do schema aceita `..`; o validador recusa), SHA-256 real (zeros recusados), UTF-8 não vazio; imagens referenciadas existem; MP3/imagens órfãos; vocabulário: palavras EN fora do léxico + vocabulário da fonte (flexões simples aceitas) → aviso até 5, erro acima de 5; léxico ausente é erro.
+- `--ready`: `audio_build.json` (`schema_version` 1, `assets` = exatamente o mapa `audio`), arquivo `audio/<id>.mp3` presente, `file_sha256`, `input_sha256` recalculado (texto, pron, idioma, voz resolvida, velocidade, hashes do modelo e das vozes, kokoro-onnx 0.6.1, perfil de encoding), ffprobe: mp3 mono 24 kHz, duração ±150 ms do índice. Pacote sem fala pode não ter `audio_build.json`.
+
+### Publicação
+`validate --ready` no staging → revisão menor recusada; mesma revisão só se o conteúdo sem `voice`/`pron` for idêntico → cópia só de `content.json`, `audio_build.json`, MP3 do índice e imagens referenciadas (`review.html` não vai) para `content/<module>/<id>/builds/<AAAAMMDD-HHMMSS>/` (UTC; sufixo `-N` se colidir) → `validate --ready` no destino (falhou: apaga só a pasta nova) → `current.json` via temporário + `fsync` + `os.replace`. Rollback (`--rollback <module>/<id>`) aponta para o build anterior ao atual depois de conferir a integridade dele (o hash da fonte não bloqueia rollback). Nenhum build é apagado.
+
+### Comandos e resultados (02/12/2026)
+| Comando | Resultado |
+|---|---|
+| `.\.venv\Scripts\python.exe -m tools.build_lexicon` | 60 lições, 1993 palavras |
+| `.\.venv\Scripts\python.exe -m tools.validate examples\flashcards.json examples\grammar_lab.json examples\guided_audio.json examples\interactive_practice.json --structural` | 4 × 0 erros, 0 avisos |
+| `.\.venv\Scripts\python.exe -m tools.doctor --hash` | 0 falhas, 0 avisos (inclui léxico em dia e banco na versão 1) |
+| `.\.venv\Scripts\python.exe -m pytest -q` | **106 passed** em 152 s (9 da etapa 0 + 97 da etapa 1) |
+| `.\.venv\Scripts\python.exe run.py --port 8765` | servidor real: `/`, os 4 catálogos, `/health` e o CSS responderam 200; segunda instância detectou o app já rodando; navegador sem erros de console |
+
+### Critérios de aceite da etapa 1
+| Critério | Evidência |
+|---|---|
+| Home funciona offline | `test_real_server_works_with_network_blocked`: servidor real em 127.0.0.1 com toda conexão não-loopback bloqueada; `test_html_has_no_external_resources` (sem CDN/URL externa) |
+| Quatro áreas vazias | `test_home_lists_four_empty_modules`, `test_empty_module_catalog` (×4) |
+| Exemplos validam estruturalmente | `test_examples_are_structurally_valid` (×4), `test_cli_examples_structural`; e `test_examples_are_not_publishable` (×4) mostra que o hash de zeros é recusado no `--draft` |
+| Fixtures rejeitam conteúdo inválido | `test_invalid_fixture_rejected` (32 casos nos 4 módulos), chaves duplicadas, hash/traversal/pasta errada da fonte, vocabulário >5, mídia órfã, MP3 ausente/adulterado/desatualizado/fora do encoding, índice órfão |
+| Rollback testado | `test_new_revision_then_rollback`, `test_rollback_refuses_broken_previous_build`, `test_failed_destination_keeps_pointer_and_removes_partial_build`, `test_publish_while_old_build_file_is_open`, `test_pointer_switch_is_seen_without_restart` |
+| Não carregar TTS no web | `test_web_does_not_load_tts` (processo novo: depois de servir páginas, nenhum de `kokoro_onnx`, `onnxruntime`, `soundfile`, `phonemizer`, `espeakng_loader` em `sys.modules`), `test_app_sources_do_not_import_tts` |
+
+Fixtures: lição fictícia no formato das extrações (marcada como fictícia em `tests/conftest.py`) e os exemplos do contrato; MP3 de teste são tons gerados pelo FFmpeg, não fala. Nenhuma lição real foi transformada em pacote nesta etapa.
+
+### Decisões de implementação (revisáveis)
+- Direções de flashcard no banco: `en_pt` e `pt_en`.
+- `flashcard_reviews` sem FK para `flashcard_state` (reset de estado não deve exigir apagar histórico); decidir de novo na etapa 5 se necessário.
+- `--structural` e `GET /health` são acréscimos; nenhum schema ou exemplo foi alterado.
+
+### Pendências da etapa 1
+- Nenhuma bloqueante. Abrir pelo `start.bat` (duplo clique) e conferir a home é verificação do usuário.
 
 ## Etapa 0 — Ambiente (02/12/2026)
 

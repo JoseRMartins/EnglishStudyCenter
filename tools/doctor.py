@@ -210,11 +210,53 @@ def check_espeak(r: Report) -> None:
 
 
 def check_layout(r: Report) -> None:
-    for rel in ("docs", "schemas", "examples", "sources", "config"):
+    for rel in ("docs", "schemas", "examples", "sources", "config", "app"):
         if (ROOT / rel).is_dir():
             r.ok(f"pasta {rel}/ presente")
         else:
             r.fail(f"pasta {rel}/ ausente")
+    for rel in ("run.py", "start.bat", "config/heteronyms.json"):
+        if (ROOT / rel).is_file():
+            r.ok(f"{rel} presente")
+        else:
+            r.fail(f"{rel} ausente")
+
+
+def check_lexicon(r: Report) -> None:
+    """derived/lexicon.json existe e corresponde às fontes atuais (senão, aviso)."""
+    lex_path = ROOT / "derived" / "lexicon.json"
+    if not lex_path.is_file():
+        r.warn("derived/lexicon.json ausente: rode .\\.venv\\Scripts\\python.exe -m tools.build_lexicon")
+        return
+    lex = json.loads(lex_path.read_text(encoding="utf-8"))
+    current = {p.relative_to(ROOT / "sources").as_posix() for p in (ROOT / "sources" / "books").rglob("Lessons_*.txt")}
+    recorded = {s["file"]: s["sha256"] for s in lex.get("sources", [])}
+    stale = [f for f in recorded if f not in current or sha256_file(ROOT / "sources" / f) != recorded[f]]
+    new = sorted(current - set(recorded))
+    if stale or new:
+        r.warn(f"léxico desatualizado ({len(stale)} alterada(s), {len(new)} nova(s)): rode tools.build_lexicon")
+    else:
+        r.ok(f"léxico: {lex.get('word_count')} palavras de {len(recorded)} lições, em dia com sources/books")
+
+
+def check_database(r: Report) -> None:
+    path = ROOT / "data" / "study.sqlite3"
+    if not path.is_file():
+        r.ok("data/study.sqlite3 ainda não criado (o app cria na primeira execução)")
+        return
+    conn = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+    try:
+        version = conn.execute("PRAGMA user_version").fetchone()[0]
+    finally:
+        conn.close()
+    from app.db import LATEST_VERSION
+
+    if version == LATEST_VERSION:
+        r.ok(f"data/study.sqlite3 na versão {version}")
+    elif version < LATEST_VERSION:
+        r.ok(f"data/study.sqlite3 na versão {version}; o app migra para {LATEST_VERSION} (com backup) ao iniciar")
+    else:
+        r.fail(f"data/study.sqlite3 na versão {version}, mais nova que o código ({LATEST_VERSION})")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -234,6 +276,8 @@ def main(argv: list[str] | None = None) -> int:
     check_models(r, cfg, args.hash)
     check_espeak(r)
     check_layout(r)
+    check_lexicon(r)
+    check_database(r)
     print(f"\nResultado: {r.failures} falha(s), {r.warnings} aviso(s)")
     return 1 if r.failures else 0
 

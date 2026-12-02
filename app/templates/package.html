@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ c.title }} — {{ module.title }}{% endblock %}
+{% block crumbs %}<nav class="crumbs" aria-label="Navegação"><a href="{{ url_for('core.home') }}">Início</a> <span aria-hidden="true">/</span> <a href="{{ url_for('core.module_catalog', module=module.key) }}">{{ module.title }}</a> <span aria-hidden="true">/</span> <span>{{ c.title }}</span></nav>{% endblock %}
+{% block main %}
+<h1 class="page-title">{{ c.title }}</h1>
+<p class="package-meta">{{ c.source.scope }} · revisão {{ pkg.revision }}</p>
+
+<p class="notice">A tela de estudo de {{ module.title }} chega na etapa {{ module.player_stage }} do roadmap.
+   Por enquanto esta página mostra só a estrutura do pacote publicado.</p>
+
+{% if c.objectives %}
+<h2>Objetivos</h2>
+<ul>{% for o in c.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
+{% endif %}
+
+{% if c.topic %}
+<h2>Tópico {{ c.topic.code or c.topic.order }} — {{ c.topic.name }}</h2>
+<ul>{% for s in c.topic.subtopics %}<li>{{ s }}</li>{% endfor %}</ul>
+{% endif %}
+
+{% if c.blocks %}
+<h2>Blocos</h2>
+<ol>{% for b in c.blocks %}<li>{{ b.title }} <span class="muted">({{ b.tracks | length }} faixa{{ 's' if b.tracks | length != 1 }})</span></li>{% endfor %}</ol>
+{% endif %}
+
+{% if c.sections %}
+<h2>Seções</h2>
+<ol>{% for s in c.sections %}<li>{{ s.title }} <span class="muted">({{ s.exercises | length }} exercício{{ 's' if s.exercises | length != 1 }})</span></li>{% endfor %}</ol>
+{% endif %}
+
+{% if c.cards %}
+<h2>Cartões</h2>
+<p>{{ c.cards | length }} cartão{{ 'ões' if c.cards | length != 1 }}, cada um com áudio EN e PT.</p>
+{% endif %}
+{% endblock %}

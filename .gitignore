@@ -9,6 +9,9 @@ content/
 staging/
 data/
 
+# Derivado das fontes (regenerável com tools.build_lexicon); fica fora do Git como sources/
+derived/
+
 # Caches e temporários
 __pycache__/
 *.py[cod]

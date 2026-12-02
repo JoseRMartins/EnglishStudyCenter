@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main %}
+<h1 class="page-title">O que vamos estudar hoje?</h1>
+<p class="lead">Quatro áreas independentes. Escolha qualquer uma, em qualquer ordem.</p>
+<ul class="modules" role="list">
+  {% for m in modules %}
+  {% set n = counts[m.key] %}
+  <li>
+    <a class="module-card module-{{ m.key }}" href="{{ url_for('core.module_catalog', module=m.key) }}">
+      <span class="module-kicker">{{ m.subtitle }}</span>
+      <span class="module-name">{{ m.title }}</span>
+      <span class="module-desc">{{ m.description }}</span>
+      <span class="module-count">
+        {% if n.ok == 0 %}Nenhum pacote publicado{% elif n.ok == 1 %}1 pacote{% else %}{{ n.ok }} pacotes{% endif %}
+        {% if n.broken %}<span class="badge badge-warn">{{ n.broken }} com problema</span>{% endif %}
+      </span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

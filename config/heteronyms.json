@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "description": "Palavras de pronúncia ambígua para o espeak-ng (docs/AUDIO.md). O validador avisa quando aparecem em áudio en-US sem `pron`; o Claude decide pelo contexto se o padrão serve.",
+  "words": [
+    "read", "lead", "live", "record", "wind", "tear", "close", "use", "present", "object",
+    "wound", "bow", "minute", "content", "desert", "permit", "project", "refuse", "row", "sow"
+  ]
+}

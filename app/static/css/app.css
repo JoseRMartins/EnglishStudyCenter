@@ -1,0 +1,97 @@
+/* English Study Center — CSS local, fontes do sistema, sem dependências. */
+
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --ink: #1d1f24;
+  --muted: #5b606b;
+  --line: #dcd8cf;
+  --focus: #1a5fd0;
+  --warn-bg: #fff3d6;
+  --warn-ink: #6b4a00;
+  --ga: #b4462f;   /* Guided Audio */
+  --ip: #1f6f78;   /* Interactive Practice */
+  --fc: #6a4c93;   /* Flashcards */
+  --gl: #3d6b2f;   /* Grammar Lab */
+  --radius: 14px;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; width: min(1080px, 100% - 2.5rem); margin: 0 auto; padding: 2rem 0 3rem; }
+main:focus { outline: none; }
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--surface); padding: .5rem 1rem; }
+.skip:focus { left: 1rem; z-index: 10; }
+
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem;
+  padding: 1rem max(1.25rem, (100% - 1080px) / 2);
+  border-bottom: 1px solid var(--line); background: var(--surface);
+}
+.brand { font-weight: 700; font-size: 1.1rem; text-decoration: none; letter-spacing: .01em; }
+.crumbs { color: var(--muted); font-size: .95rem; }
+.crumbs a { color: var(--muted); }
+
+.page-title { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 .25rem; line-height: 1.2; }
+.lead { color: var(--muted); margin: 0 0 2rem; font-size: 1.05rem; }
+.muted { color: var(--muted); }
+
+/* Home: quatro cards grandes */
+.modules { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .modules { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .modules { grid-template-columns: repeat(4, 1fr); } }
+.module-card {
+  display: flex; flex-direction: column; gap: .5rem; height: 100%; min-height: 220px;
+  padding: 1.5rem; background: var(--surface); border: 1px solid var(--line);
+  border-top: 6px solid var(--accent); border-radius: var(--radius);
+  text-decoration: none; transition: transform .12s ease, box-shadow .12s ease;
+}
+.module-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgb(0 0 0 / .08); }
+.module-guided_audio { --accent: var(--ga); }
+.module-interactive_practice { --accent: var(--ip); }
+.module-flashcards { --accent: var(--fc); }
+.module-grammar_lab { --accent: var(--gl); }
+.module-kicker { color: var(--accent); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.module-name { font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+.module-desc { color: var(--muted); flex: 1; }
+.module-count { font-size: .95rem; font-weight: 600; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+.badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+
+/* Catálogo */
+.empty, .broken, .notice {
+  background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); padding: 1.25rem 1.5rem;
+}
+.empty h2, .broken h2 { margin-top: 0; font-size: 1.2rem; }
+.broken { margin-top: 2rem; border-style: solid; background: var(--warn-bg); color: var(--warn-ink); }
+.notice { border-style: solid; }
+.packages { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.package-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem;
+  padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; text-decoration: none;
+}
+.package-row:hover { border-color: var(--ink); }
+.package-title { font-weight: 600; }
+.package-meta { color: var(--muted); font-size: .9rem; }
+
+code { background: #ece8df; padding: .05rem .35rem; border-radius: 4px; font-size: .92em; }
+
+.button {
+  display: inline-block; padding: .6rem 1.1rem; border-radius: 10px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600;
+}
+
+.foot { text-align: center; color: var(--muted); font-size: .85rem; padding: 1.25rem; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .module-card { transition: none; }
+  .module-card:hover { transform: none; }
+}

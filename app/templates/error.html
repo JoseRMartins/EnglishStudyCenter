@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — English Study Center{% endblock %}
+{% block main %}
+<h1 class="page-title">{% if code == 404 %}Página não encontrada{% else %}Erro {{ code }}{% endif %}</h1>
+<p class="lead">{{ message }}</p>
+<p><a class="button" href="{{ url_for('core.home') }}">Voltar ao início</a></p>
+{% endblock %}
