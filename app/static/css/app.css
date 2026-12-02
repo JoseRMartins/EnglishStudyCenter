@@ -281,11 +281,6 @@ a.press:active { transform: translateY(3px); border-bottom-width: 2px; }
 .button:hover { transform: translateY(-2px); }
 .button:active { transform: translateY(3px); border-bottom-width: 2px; }
 
-/* ---------- 3.7 Barra de progresso ---------- */
-
-.progress { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
-.progress-fill { height: 100%; width: 0; border-radius: 999px; background: var(--c-strong); }
-
 /* ---------- 3.8 Botões na cor do módulo ---------- */
 
 .button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
@@ -301,6 +296,7 @@ a.press:active { transform: translateY(3px); border-bottom-width: 2px; }
   border-color: var(--c-strong);
 }
 .button-big { min-height: 56px; padding: 10px 28px; font-size: 20px; }
+.button-small { min-height: 40px; padding: 6px 14px; font-size: 15px; border-bottom-width: 4px; }
 
 /* ---------- 3.6 Bloco literal ---------- */
 
@@ -333,57 +329,161 @@ a.press:active { transform: translateY(3px); border-bottom-width: 2px; }
 .switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; cursor: pointer; }
 .switch input { width: 20px; height: 20px; accent-color: var(--c-strong); }
 
-/* ---------- Guided Audio ---------- */
+/* ---------- 4. Tela de estudo: cartão único centralizado ---------- */
 
-.ga-head { display: flex; align-items: center; gap: 16px; }
-.ga-player {
+.study-card {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto 24px;
+  padding: 28px 32px 22px;
   background: var(--surface);
   border: 2px solid var(--c-strong); border-bottom-width: 5px;
   border-radius: var(--radius-card);
-  padding: 24px;
-  margin-bottom: 24px;
-  display: grid; gap: 16px;
+  text-align: center;
 }
-.ga-now { display: grid; gap: 2px; }
-.ga-block { margin: 0; font-size: 14px; font-weight: 600; color: var(--c-dark); }
-.ga-track { margin: 0; font-size: 26px; font-weight: 700; }
-.ga-count { margin: 0; font-size: 14px; color: var(--ink-soft); }
-.ga-status {
-  margin: 0; padding: 12px 16px;
-  background: var(--c-pastel); color: var(--c-dark);
-  border-radius: 12px; font-size: 18px; font-weight: 600;
-}
-.ga-wait { display: flex; align-items: center; gap: 12px; }
-.ga-wait .progress { flex: 1; height: 14px; }
-.ga-wait-seconds { min-width: 3.5em; text-align: right; font-weight: 700; font-size: 18px; color: var(--c-dark); }
-.ga-start, .ga-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.ga-settings { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; padding-top: 4px; border-top: 1px solid var(--line); padding-top: 16px; }
-.ga-error p { margin: 0 0 12px; }
-.ga-transcript-label { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
-.ga-lesson-progress { display: grid; gap: 6px; font-size: 14px; }
-.ga-keys { margin: 0; font-size: 13px; }
+.study-body { display: grid; gap: 16px; justify-items: center; }
+.study-body > * { margin: 0; }
+.study-top { display: flex; align-items: center; gap: 12px; text-align: left; }
+.study-lesson-title { margin: 0; font-weight: 600; font-size: 16px; line-height: 1.3; }
+.study-lesson-meta { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.study-title { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2; max-width: 34ch; }
 
-.ga-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; align-items: start; }
-.ga-columns .box { margin-bottom: 0; }
-.ga-outline h3 { margin: 16px 0 6px; font-size: 16px; }
-.ga-tracklist { margin: 0; padding-left: 2em; display: grid; gap: 2px; }
-.ga-track-btn {
-  width: 100%; text-align: left;
-  font: inherit; font-size: 15px; color: var(--ink);
-  background: transparent; border: 0; border-radius: 8px;
-  padding: 4px 8px; cursor: pointer;
+.mode-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line); }
+.mode-btn {
+  font: inherit; font-size: 15px; font-weight: 600; color: var(--ink-soft);
+  background: transparent; border: 0; border-radius: 999px; padding: 6px 16px; cursor: pointer;
 }
-.ga-track-btn:hover { background: var(--bg-soft); }
-.ga-track-btn[aria-current="step"] { background: var(--c-pastel); color: var(--c-dark); font-weight: 700; }
-.ga-done-mark { color: var(--c-dark); font-weight: 700; }
+.mode-btn[aria-pressed="true"] { background: var(--surface); color: var(--c-dark); box-shadow: inset 0 0 0 2px var(--c-strong); }
+.mode-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- 3.9 Estados da atividade (cor com função) ---------- */
+
+.state-badge, .transcript {
+  --s-pastel: var(--bg-soft); --s-strong: var(--line); --s-dark: var(--ink);
+}
+[data-tone="listen"] { --s-pastel: var(--c-pastel); --s-strong: var(--c-strong); --s-dark: var(--c-dark); }
+[data-tone="turn"] { --s-pastel: var(--manteiga-pastel); --s-strong: var(--manteiga); --s-dark: var(--manteiga-dark); }
+[data-tone="check"] { --s-pastel: var(--menta-pastel); --s-strong: var(--menta); --s-dark: var(--menta-dark); }
+[data-tone="error"] { --s-pastel: var(--pessego-pastel); --s-strong: var(--pessego); --s-dark: var(--pessego-dark); }
+
+.state-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 8px 22px;
+  background: var(--s-pastel); color: var(--s-dark);
+  border: 2px solid var(--s-strong); border-bottom-width: 4px; border-radius: 999px;
+  font-size: 20px; font-weight: 700;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.state-icon { font-size: 22px; line-height: 1; }
+.state-seconds { min-width: 2.6em; padding-left: 10px; border-left: 2px solid var(--s-strong); font-variant-numeric: tabular-nums; }
+
+/* Contagem regressiva visual da pausa de resposta (Sua vez = Manteiga). */
+.countdown { width: min(420px, 100%); height: 12px; border-radius: 999px; background: var(--manteiga-pastel); overflow: hidden; }
+.countdown-fill { height: 100%; width: 100%; border-radius: 999px; background: var(--manteiga); }
+
+/* ---------- Transcrição sincronizada ---------- */
+
+.transcript { display: grid; justify-items: center; gap: 8px; min-height: 92px; width: 100%; }
+.lang-pill {
+  display: inline-flex; padding: 2px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--s-pastel); color: var(--s-dark); box-shadow: inset 0 0 0 2px var(--s-strong);
+}
+.lang-pill[data-lang="pt"] { background: var(--bg-soft); color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--line); }
+.transcript-text { margin: 0; max-width: 36ch; font-size: 28px; font-weight: 600; line-height: 1.35; color: var(--ink); user-select: text; }
+.transcript-text[data-lang="pt"] { font-size: 19px; font-weight: 400; color: var(--muted); }
+.transcript-text .w { opacity: 0; transition: opacity 120ms ease; border-radius: 6px; }
+.transcript-text .w.is-on { opacity: 1; }
+.transcript-text .w.is-now { background: var(--s-pastel); color: var(--s-dark); box-shadow: 0 0 0 3px var(--s-pastel); }
+.transcript-off { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+/* ---------- Controles ---------- */
+
+.ga-start, .ga-controls { display: grid; gap: 10px; justify-items: center; }
+.ga-start { grid-auto-flow: column; align-items: center; }
+.ga-transport { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.ga-toggle { min-width: 190px; }
+.ga-error { width: 100%; margin: 0; }
+.ga-error p { margin: 0 0 12px; }
+.ga-settings {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; align-items: center;
+  width: 100%; padding-top: 14px; border-top: 1px solid var(--line);
+}
+.ga-keys { font-size: 13px; color: var(--ink-soft); }
+
+/* ---------- 3.7 Progresso segmentado ---------- */
+
+.seg-progress { position: relative; width: 100%; display: grid; gap: 8px; }
+.segbar { display: flex; gap: 3px; align-items: center; }
+.seg-group { display: contents; }
+.seg-group + .seg-group > .seg:first-child { margin-left: 9px; }
+.seg {
+  flex: 1 1 0; min-width: 5px; height: 14px; padding: 0;
+  border: 0; border-radius: 999px; background: var(--line); cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.seg:hover { background: var(--c-pastel); box-shadow: inset 0 0 0 2px var(--c-strong); }
+.seg.is-done { background: var(--c-strong); }
+.seg.is-current { background: var(--c-pastel); box-shadow: inset 0 0 0 2px var(--c-strong); animation: seg-pulse 1.4s ease-in-out infinite; }
+.seg.is-current.is-done { background: var(--c-strong); }
+.seg:focus-visible { outline-offset: 2px; }
+.seg.pop { animation: seg-pop 460ms cubic-bezier(.3, 1.6, .5, 1); }
+.seg-foot { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; min-height: 26px; }
+.seg-label { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.block-done { background: var(--c-pastel); color: var(--c-dark); box-shadow: inset 0 0 0 2px var(--c-strong); }
+.block-done.pop-in { animation: pop-in 420ms cubic-bezier(.3, 1.6, .5, 1); }
+
+@keyframes seg-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes seg-pop { 0% { transform: scaleY(1); } 45% { transform: scaleY(1.9); } 100% { transform: scaleY(1); } }
+@keyframes pop-in { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); } }
+
+/* Item concluído: adesivo ✓ e estrelas saindo do segmento (menos de 1 s, sem bloquear nada). */
+.burst { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.burst-check {
+  position: absolute; left: -14px; top: -40px;
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--c-strong); color: #FFFFFF; border: 3px solid #FFFFFF; box-shadow: var(--sticker-shadow);
+  font-size: 14px; font-weight: 700;
+  animation: burst-check 900ms ease forwards;
+}
+.burst-star {
+  position: absolute; left: -8px; top: -10px; font-size: 17px; line-height: 1; color: var(--manteiga);
+  text-shadow: 0 1px 0 var(--manteiga-dark);
+  animation: burst-star 700ms ease-out forwards;
+}
+@keyframes burst-check { 0% { transform: scale(.2); opacity: 0; } 25% { transform: scale(1.15); opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+@keyframes burst-star { 0% { transform: translate(0, 0) scale(.5); opacity: 1; } 65% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1); opacity: 0; } }
+
+/* Sessão concluída: tela de vitória no próprio cartão. */
+.victory { position: relative; display: grid; justify-items: center; gap: 12px; padding: 24px 8px 12px; overflow: hidden; }
+.victory-trophy { display: block; width: 132px; height: 132px; animation: trophy 800ms cubic-bezier(.3, 1.6, .5, 1); }
+.victory-title { margin: 0; font-size: 30px; font-weight: 700; }
+.victory-title:focus { outline: none; }
+.victory-stats { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink-soft); }
+.victory-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.confetto {
+  position: absolute; top: -14px; left: var(--x); width: 8px; height: 13px; border-radius: 2px;
+  animation: confetto 760ms ease-in var(--d) forwards; opacity: 0;
+}
+.confetto.c0 { background: var(--c-strong); }
+.confetto.c1 { background: var(--manteiga); }
+.confetto.c2 { background: var(--menta); }
+@keyframes confetto { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(360px) rotate(var(--r)); opacity: 0; } }
+@keyframes trophy { 0% { transform: scale(.3) rotate(-12deg); } 60% { transform: scale(1.12) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
 
 /* ---------- Responsivo e movimento ---------- */
 
 @media (max-width: 899px) {
-  .modules, .ga-columns { grid-template-columns: 1fr; }
+  .modules { grid-template-columns: 1fr; }
+  .study-card { padding: 22px 18px 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .press, .button { transition: none; }
   a.press:hover, a.press:active, .button:hover, .button:active { transform: none; }
+  /* Sem movimento: só a troca de cor (DESIGN 3.7). */
+  .seg.is-current, .seg.pop, .block-done.pop-in, .victory-trophy, .burst-check, .burst-star, .confetto { animation: none; }
+  .burst, .confetti { display: none; }
+  .transcript-text .w, .state-badge, .seg { transition: none; }
 }

@@ -191,6 +191,9 @@ def check_models(r: Report, cfg: dict, do_hash: bool) -> None:
         voice = preset.get("voice")
         if voice and voice not in cfg["languages"][preset["lang"]]["voices"]:
             r.fail(f"preset {name} aponta para voz não aprovada {voice}")
+        pool = preset.get("pool")
+        if pool and len(cfg["languages"].get(pool, {}).get("voices", [])) < 2:
+            r.fail(f"preset {name} usa o grupo {pool}, que precisa de pelo menos duas vozes aprovadas")
 
 
 def check_espeak(r: Report) -> None:

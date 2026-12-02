@@ -3,10 +3,96 @@
 ## Etapa atual
 Etapa 3 (Guided Audio) **implementada** em 02/12/2026; o usuário escolheu o W4, capítulo 7, para o piloto. Player, comando por capítulo e aula piloto `w4-c07-l97-98` estão prontos: 195 testes passando (após a pronúncia figurada), doctor sem falhas e piloto em `--ready`. Review **aprovado pelo usuário** em 02/12/2026 (vozes, 10 instruções PT fixas, clipes suspeitos), com um ajuste: a transcrição fonética passou a usar a pronúncia figurada para brasileiros (`tools/respell.py`, `docs/AUDIO.md`). Piloto **publicado** (build `20261202-191038`); o usuário já pode estudar pela aplicação. As aulas 99–100 e 101–102 e a etapa 4 só serão feitas a pedido do usuário.
 
+**Revisão do player e `en_mix` (02/12/2026, feedback do usuário sobre o piloto):** tela de aula refeita (cartão único, estados com cor, progresso segmentado, celebrações, transcrição sincronizada, modo imersão), preset `en_mix` no schema, validador e lote, piloto convertido e 59 clipes regenerados em staging. **Aguardando o usuário** ouvir `staging\_chapters\w4-c07\review-novos.html` e aprovar as capturas; só então publicar (`tools.chapter publish W4 7 --approved`). A versão publicada continua a anterior (build `20261202-191038`, vozes antigas), mas o player novo já vale para ela.
+
 ## Capítulos gerados
 | Livro | Capítulo | Data | Pacotes | Clipes | Tempo de síntese | Situação |
 |---|---|---|---|---|---|---|
 | W4 | 7 (Describing People) | 02/12/2026 | Guided Audio `w4-c07-l97-98` (piloto da etapa 3; 99–100 e 101–102 ainda não) | 117 (115 sintetizados, 2 do cache) | 464,5 s no total (síntese 409,7 s, RTF 1,91; pico 703 MB) | review aprovado e publicado em 02/12/2026 (build `20261202-191038`) |
+| W4 | 7 (Describing People) | 02/12/2026 | mesmo pacote, falas EN de modelo/resposta/diálogo em `en_mix` | 117 (59 sintetizados, 58 já prontos) | 213,6 s no total (síntese 184,8 s, RTF 1,75; pico 531 MB) | em staging; `review-novos.html` aguardando o usuário |
+
+## Etapa 3 — revisão do player e preset `en_mix` (02/12/2026)
+
+Pedido do usuário após o piloto: commit dos docs revisados pelo Claude do chat (DESIGN 3.7, 3.9 e telas de estudo; AUDIO `en_mix`; GUIDED_AUDIO Player e Modo imersão; CONTENT_FORMAT; FLASHCARDS), tela de aula refeita, `en_mix` no piloto. Etapa 4 não iniciada.
+
+### Commits
+- `e7ec253` Docs: feedback do piloto (só os 5 documentos alterados no chat). Revisados: coerentes entre si; o `en_mix` entrou no CONTENT_FORMAT e no AUDIO; o estado `gap` foi acrescentado à máquina de estados.
+- Commit desta entrega: código, testes, config e STATUS.
+
+### Preset `en_mix`
+| Item | Onde |
+|---|---|
+| Resolução por pacote: falas `en_mix` na ordem em que aparecem no pacote (blocos → faixas → eventos; seções → exercícios; cartões), cada ID contado uma vez; blocos de 1 a 7 falas com a mesma voz, sorteados entre as 8 vozes EN aprovadas, nunca repetindo a voz do bloco anterior. Semente = ID do pacote. Sorteio por SHA-256(`en_mix:<id>:<n>`), sem `random` nem `hash()` do Python, então é igual em qualquer máquina e versão | `tools/audio_index.py` (`playback_order`, `en_mix_voices`, `resolve_voices`) |
+| `resolve_voice` recusa `en_mix` isolado; `input_sha256` recebe a voz já resolvida. Lote, `validate --ready` e fixture de teste usam `resolve_voices` | `tools/audio_batch.py`, `tools/validate.py`, `tests/conftest.py` |
+| Schema: `en_mix` no enum de `voice`. Config: preset `en_mix` (`pool en-US`, `run [1, 7]`, semente = ID do pacote). Doctor confere que o grupo tem ≥ 2 vozes | `schemas/common.schema.json`, `config/audio.json`, `tools/doctor.py` |
+| Validador (Guided Audio, aviso): fala EN usada como `model`/`answer` sem `en_mix`; `en_mix` usado só como `instruction`/`cue`. `en_mix` em fala PT é erro (preset é en-US) | `tools/validate.py` (`guided_audio_voices`) |
+| Exemplo do contrato: `base`, `read_past` e `negative_answer` passaram a `en_mix` para seguir a regra nova (só a voz; nenhum outro campo) | `examples/guided_audio.json` |
+| Review só do que mudou: seção "Clipes novos nesta execução" em todo review; `--only-new` (lote e `tools.chapter audio`) restringe o review aos clipes sintetizados/copiados agora e grava `review-novos.html`, sem sobrescrever o review já aprovado | `tools/audio_batch.py`, `tools/chapter.py` |
+| Testes de determinismo: sequência fixada (golden), igual em dois processos com `PYTHONHASHSEED` diferentes, semente = ID, ordem de reprodução (não a do mapa), itens não-`en_mix` não deslocam a sequência, fala repetida conta uma vez, blocos 1–7 sem voz repetida em 4 sementes × 400 falas, só vozes aprovadas, hash muda com a voz, schema/validador/`--ready`/lote | `tests/test_en_mix.py` (19) |
+
+**Piloto `w4-c07-l97-98` (staging):** 63 falas EN com papel `model`/`answer` (inclui as 6 do diálogo, antes `am_fenrir`/`am_puck`) passaram a `en_mix`; instruções e cues continuam no narrador. Resultado: 17 blocos `onyx 4, eric 6, michael 2, fenrir 3, onyx 2, fenrir 4, liam 6, onyx 5, santa 7, eric 2, liam 7, puck 3, onyx 2, fenrir 1, michael 5, onyx 3, puck 1`; 7 das 8 vozes (`am_echo` não saiu nesta semente). 4 falas caíram em `am_michael` e não mudaram (cache). Atenção para o usuário: as falas `dl_a2`, `dl_b2`, `dl_a3`, `dl_b3` do diálogo ficaram todas em `am_onyx`, então os dois personagens soam iguais nesse trecho (efeito da regra "diálogos usam `en_mix`").
+
+| Comando | Resultado |
+|---|---|
+| `.\.venv\Scripts\python.exe -m tools.chapter validate W4 7 --draft` | 0 erros, 0 avisos |
+| `.\.venv\Scripts\python.exe -m tools.chapter audio W4 7 --dry-run --only-new` | 117 clipes: 58 prontos, 59 a sintetizar, 1628 caracteres (estimativa do script ~158 s; pelo RTF medido, ~4 min) |
+| `.\.venv\Scripts\python.exe -m tools.chapter audio W4 7 --only-new` | 59 sintetizados, 58 já prontos, 0 falhas; 213,6 s (síntese 184,8 s, RTF 1,75, modelo 2,9 s); pico 531 MB; 1 suspeito: `w_beard` (`am_onyx`, 118,9 ms/car., palavra curta, já era suspeito antes) |
+| `.\.venv\Scripts\python.exe -m tools.chapter validate W4 7 --ready` | 0 erros, 0 avisos |
+
+Review para o usuário: `staging\_chapters\w4-c07\review-novos.html` (59 clipes novos, uma amostra de cada uma das 7 vozes, 1 suspeito; nenhuma instrução PT nova nem `pron`). O review completo aprovado antes (`review.html`) ficou intacto.
+
+### Tela de aula (DESIGN 3.7, 3.9 e seção 4; GUIDED_AUDIO Player e Modo imersão)
+| Item | Onde |
+|---|---|
+| Cartão único centralizado (máx. 760 px), conteúdo centralizado: aula e duração, seletor de modo (Aula guiada / 🎧 Modo imersão), pílula do bloco, título da faixa, estado, transcrição, controles, ajustes, barra segmentada, atalhos. Sem cartões de objetivos nem roteiro | `app/templates/guided_audio/lesson.html`, `app/static/css/app.css` |
+| Estados 3.9 com cor, ícone e texto: 🎧 Ouça (Céu), 🗣️ Sua vez com contagem regressiva em barra e segundos (Manteiga), ✅ Confira (Menta: `answer` e o modelo que vem depois de uma pausa), ✗ O áudio parou (Pêssego), ⏸ Pausado e ⏭ Próxima faixa (neutros). Pílula `EN` na cor do estado, texto EN 28 px; pílula `PT` secundária, texto PT 19 px em `--muted` | idem; o estado de cada clipe (`state`) vem do servidor |
+| Transcrição sincronizada, ligada por padrão: texto aparece só quando o clipe começa, palavra por palavra (proporcional aos caracteres, com peso para pontuação, descontando o silêncio medido do Kokoro: 120 ms no início, 250 ms no fim), palavra falada destacada; texto completo fica até o próximo clipe; durante a pausa de um cue PT só o cue aparece. Desligar mostra "Transcrição desligada: estudo só de ouvido" | `app/modules/guided_audio.py` (`word_starts`), `app/static/js/guided_audio.js` |
+| Intervalos mínimos entre clipes seguidos (`gap_after_s`): 3 s entre falas EN, 1,5 s depois de instrução, 1,5 s da resposta-modelo ao próximo cue, 1 s nos outros casos; vale o maior aplicável; 2 s entre faixas; todos × "Tempo para responder" | `config/guided_audio_player.json`, `gap_seconds` |
+| Pausa `auto` = próximo `answer`/`model` × 2 + 2 s, limitada a 4–20 s | `auto_pause_seconds` |
+| Máquina de estados idle/playing/waiting/gap/paused/done/error; um `Audio()`, um timer; pausa congela o tempo restante de pausa ou intervalo | `guided_audio.js` |
+| Progresso segmentado: um segmento por faixa, agrupado por bloco, atual pulsando, clique leva à faixa, título ao passar o mouse; "N de 21 faixas · faltam M" | idem |
+| Celebrações (CSS/JS puros, sem som): segmento enche com salto, adesivo ✓ e estrelas saindo do segmento (< 1 s); pílula "🎉 Bloco concluído" ao fechar um bloco; vitória no cartão com troféu desenhado à mão (Manteiga), confete, total de faixas e tempo estudado, "Voltar às aulas" e "Ouvir de novo". Com `prefers-reduced-motion`: só a troca de cor | `app/static/img/trophy.svg`, CSS, JS |
+| Progresso no SQLite (`position_json`): faixa atual, faixas concluídas, tempo estudado, posição e tempo da imersão. Reabrir retoma ("Continuar da faixa N") com "↺ Recomeçar"; valores inválidos são descartados | `app/views.py` (`_clean_position`) |
+| Modo imersão: só as falas EN de modelo/resposta/diálogo, cada uma uma vez, na ordem da aula; 3 s entre frases (fixo, sem multiplicador; o controle "Tempo para responder" e "Pular pausa" somem); mesmo cartão, transcrição e barra (um segmento por frase, agrupado por bloco). Reutiliza os MP3 da aula | `GET /api/m/guided_audio/<id>/immersion` (acréscimo ao contrato interno), `immersion_payload` |
+| Atalhos: K/Espaço, N, P, R, S, T e I (imersão) | JS |
+| Testes de servidor: fórmula da pausa, valores da config, regras de intervalo, palavras, eventos com `state`/`gap_after_s`/`words`, página sem painéis e com 21 segmentos, retomada com faixas concluídas/tempo/imersão, imersão (ordem, sem PT, sem repetição, URLs, 404), JS sem `innerHTML` nem estilo inline em HTML | `tests/test_guided_audio.py` (+15) |
+
+### Testes do player no navegador (piloto `en_mix` publicado numa pasta temporária do scratchpad, servidor em 127.0.0.1:8011, som silenciado por script; `content/` e `data/` intactos)
+| Teste | Resultado |
+|---|---|
+| Aula inteira sem tela | Depois do clique, avançou sozinha pelas 21 faixas até a vitória (386 s, áudio a 4× e as 83 pausas puladas por script); 197 clipes tocados e nenhum colado ao anterior |
+| Intervalos | Instrução EN → frase EN 3.010 ms; resposta → cue 1.505–1.513 ms; instrução → cue 1.512 ms; resposta → instrução PT 1.006 ms |
+| Pausa auto | Faixa 21: 4.607 / 5.111 / 4.807 / 6.406 / 5.005 / 4.514 ms para pausas calculadas de 4,6 / 5,1 / 4,8 / 6,4 / 5,0 / 4,5 s; com 2×, 9.200 ms (4,6 × 2) |
+| Transcrição sincronizada | A meio do clipe "What does he look like?" só "What does he look" visível, "look" destacado, "like?" oculto; resposta só aparece quando toca |
+| Pausa e retomada | Em "Sua vez": contagem e barra congeladas por 2 s, espera ativa total 9.207 ms para 9.200 ms. Na imersão, intervalo 1.637 + 1.371 = 3.008 ms; nenhum som durante a pausa |
+| Retomada | Recarregar a página: "Continuar da faixa N", "↺ Recomeçar" e "2 de 21 faixas" restaurados; Recomeçar zera a barra |
+| Imersão | 63 frases em 9 grupos; 3.006–3.010 ms entre frases mesmo com 3×; tecla I alterna os modos |
+| Erro | `play()` com falha simulada: estado Pêssego "✗ O áudio parou", mensagem e "Tentar de novo", que retoma o mesmo evento |
+| Celebrações | ✓, estrelas, salto do segmento, "Bloco concluído" e vitória com confete conferidos. Este PC está com `prefers-reduced-motion: reduce` (animações do Windows desligadas); as capturas foram feitas desligando essa regra só na aba de teste. No uso normal, com essa configuração, a celebração fica só na troca de cor |
+
+Correções feitas durante o teste: vitória passou a mostrar "N de 21 faixas ouvidas até o fim" quando faixas foram puladas; a barra não fica cheia ao recomeçar depois da vitória; rótulo da imersão sem repetição ("Frase 1"); estrelas maiores.
+
+### Conferência da seção 7 do DESIGN.md
+| Item | Resultado |
+|---|---|
+| 1. Rede desligada | Placa de rede não desligada (alteração de sistema). Equivalente: todos os recursos vieram de `localhost:8011` (`performance.getEntriesByType('resource')`), fontes e troféu locais |
+| 2. Requisições externas | Nenhuma |
+| 3. Contraste | Escuro sobre pastel: Ouça 6,8; Sua vez 5,8; Confira 5,6; Erro 6,1; Pausado 10,7; texto EN 11,6. **Fora:** texto PT em `--muted` (exigido pelo 3.9) dá 2,9:1 no branco; branco sobre Céu no botão primário 3,3:1 (texto grande, pendência antiga) |
+| 4. Teclado | Ordem: Home, trilha, modos, Anterior, Pausar/Continuar, Próxima, Repetir, Pular pausa, velocidade, tempo, transcrição, segmentos; foco de 3 px visível; atalhos funcionam |
+| 5. Cores | Céu = módulo; Manteiga só em "Sua vez", estrelas e troféu; Menta só em "Confira" (e confete); Pêssego só em erro. Orçamento: no máximo Céu + uma cor de estado no cartão (3 com a celebração) |
+| 6. Console | Sem erros |
+| 7. Capturas | `staging\_chapters\w4-c07\capturas-player\` (1-ouca, 2-sua-vez, 3-confira, 4-faixa-concluida, 5-vitoria, 6-imersao), enviadas ao usuário |
+
+### Comandos finais
+| Comando | Resultado |
+|---|---|
+| `.\.venv\Scripts\python.exe -m tools.doctor` | 0 falhas, 0 avisos |
+| `.\.venv\Scripts\python.exe -m pytest -q` | **229 passed** em 257 s (195 anteriores + 19 de `test_en_mix.py` + 15 novos em `test_guided_audio.py`) |
+
+### Pendências
+1. **Usuário:** ouvir `staging\_chapters\w4-c07\review-novos.html` (59 clipes) e aprovar; decidir se o diálogo deve continuar em `en_mix` (personagens podem sair com a mesma voz) ou voltar a vozes fixas por personagem.
+2. **Usuário:** aprovar as capturas da tela; decidir o contraste do texto PT em `--muted` (2,9:1) e se quer celebrações mesmo com as animações do Windows desligadas.
+3. Depois da aprovação: `.\.venv\Scripts\python.exe -m tools.chapter publish W4 7 --approved`.
 
 ## Etapa 3 — Guided Audio (02/12/2026)
 

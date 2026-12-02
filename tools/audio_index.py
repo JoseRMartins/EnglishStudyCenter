@@ -41,26 +41,117 @@ def voice_language(voice: str, cfg: dict) -> str | None:
     return approved_voices(cfg).get(voice)
 
 
+AUDIO_REF_KEYS = ("audio_id", "feedback_audio_id", "audio_en", "audio_pt")
+EN_MIX_MIN_RUN = 1
+EN_MIX_MAX_RUN = 7
+
+
 def resolve_voice(entry: dict, cfg: dict) -> str:
-    """Preset → voz real. `en_any`: sha256(texto UTF-8) mod tamanho do pool, na ordem do config."""
+    """Preset → voz real para uma fala isolada.
+
+    `en_any`: sha256(texto UTF-8) mod tamanho do pool, na ordem do config.
+    `en_mix` depende da posição da fala no pacote: use `resolve_voices(doc, cfg)`.
+    """
     voice = entry["voice"]
     preset = cfg["presets"].get(voice)
     if preset is None:
         return voice
     if "voice" in preset:
         return preset["voice"]
+    if preset.get("select") == "en_mix":
+        raise ValueError("en_mix depende do pacote: use resolve_voices(doc, cfg)")
     pool = cfg["languages"][preset["pool"]]["voices"]
     idx = int(hashlib.sha256(entry["text"].encode("utf-8")).hexdigest(), 16) % len(pool)
     return pool[idx]
 
 
-def input_sha256(entry: dict, cfg: dict) -> str:
+def playback_order(doc: dict) -> list[str]:
+    """IDs de áudio na ordem em que aparecem no pacote (primeira ocorrência).
+
+    Percorre o documento em ordem (blocos → faixas → eventos, seções → exercícios,
+    cartões), pegando as referências `audio_id`, `feedback_audio_id`, `audio_en` e
+    `audio_pt`, sem olhar o mapa `audio`. IDs do mapa que não aparecem vão ao fim,
+    na ordem do mapa.
+    """
+    seen: dict[str, None] = {}
+
+    def walk(node) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key in AUDIO_REF_KEYS and isinstance(value, str):
+                    seen.setdefault(value, None)
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    walk({k: v for k, v in doc.items() if k != "audio"})
+    for aid in doc.get("audio", {}):
+        seen.setdefault(aid, None)
+    return [aid for aid in seen if aid in doc.get("audio", {})]
+
+
+def _hash_stream(seed: str):
+    """Inteiros pseudoaleatórios estáveis: SHA-256(seed:contador). Não depende do `random` do Python."""
+    n = 0
+    while True:
+        digest = hashlib.sha256(f"{seed}:{n}".encode("utf-8")).digest()
+        n += 1
+        yield int.from_bytes(digest[:8], "big")
+
+
+def en_mix_voices(ids: list[str], seed: str, pool: list[str]) -> dict[str, str]:
+    """Vozes em blocos irregulares (docs/AUDIO.md, `en_mix`).
+
+    Cada bloco tem de 1 a 7 falas seguidas com a mesma voz; a voz de um bloco
+    nunca repete a do bloco anterior. Determinístico: mesma lista e mesma semente
+    (ID do pacote), mesmo resultado, em qualquer máquina e versão do Python.
+    """
+    if len(pool) < 2:
+        raise ValueError("en_mix precisa de pelo menos duas vozes")
+    rnd = _hash_stream(f"en_mix:{seed}")
+    out: dict[str, str] = {}
+    prev: str | None = None
+    left = 0
+    voice = pool[0]
+    for aid in ids:
+        if left == 0:
+            choices = [v for v in pool if v != prev]
+            voice = choices[next(rnd) % len(choices)]
+            left = EN_MIX_MIN_RUN + next(rnd) % (EN_MIX_MAX_RUN - EN_MIX_MIN_RUN + 1)
+            prev = voice
+        out[aid] = voice
+        left -= 1
+    return out
+
+
+def resolve_voices(doc: dict, cfg: dict) -> dict[str, str]:
+    """Voz real de cada fala do pacote, inclusive `en_mix` (ordem de reprodução, semente = ID do pacote)."""
+    audio = doc.get("audio", {})
+    out: dict[str, str] = {}
+    mix: dict[str, list[str]] = {}
+    for aid in playback_order(doc):
+        entry = audio[aid]
+        preset = cfg["presets"].get(entry["voice"])
+        if preset is not None and preset.get("select") == "en_mix":
+            mix.setdefault(entry["voice"], []).append(aid)
+        else:
+            out[aid] = resolve_voice(entry, cfg)
+    for name, ids in mix.items():
+        pool = cfg["languages"][cfg["presets"][name]["pool"]]["voices"]
+        out.update(en_mix_voices(ids, doc["id"], pool))
+    return out
+
+
+def input_sha256(entry: dict, cfg: dict, voice: str | None = None) -> str:
+    """Hash canônico de entrada. `voice` = voz já resolvida (obrigatória para `en_mix`)."""
     eng = cfg["engine"]
     canonical = {
         "text": entry["text"],
         "pron": entry.get("pron") or {},
         "lang": entry["lang"],
-        "voice": resolve_voice(entry, cfg),
+        "voice": voice if voice is not None else resolve_voice(entry, cfg),
         "speed": cfg["speed"],
         "model_sha256": eng["model"]["sha256"],
         "voices_sha256": eng["voices"]["sha256"],

@@ -1,25 +1,43 @@
-"""Guided Audio: roteiro da aula e faixas para o player (etapa 3).
+"""Guided Audio: roteiro da aula, faixas e modo imersão para o player.
 
 O player (app/static/js/guided_audio.js) recebe uma faixa por vez, com os
-eventos na ordem do pacote. Pausas `"auto"` já chegam em segundos, calculadas
-pela duração do próximo clipe `answer`/`model` (docs/modules/GUIDED_AUDIO.md):
-duração × 1,5 + 1,5 s, limitada a 3–15 s. O multiplicador do aluno (1×/2×/3×)
-e a velocidade do áudio ficam no navegador e não se misturam.
-Nada aqui importa o motor de voz.
+eventos na ordem do pacote, já com tudo que é regra de tempo resolvido aqui
+(docs/modules/GUIDED_AUDIO.md, seção Player; valores em
+config/guided_audio_player.json):
+
+- pausa `"auto"` = duração do próximo clipe `answer`/`model` × 2 + 2 s,
+  limitada a 4–20 s;
+- intervalo mínimo depois de cada clipe que é seguido de outro clipe
+  (`gap_after_s`): 3 s entre duas falas em inglês, 1,5 s depois de uma
+  instrução, 1,5 s depois da resposta-modelo antes do próximo cue; vale o
+  maior dos mínimos que se aplicam, e 1 s nos demais casos;
+- estado visual de cada clipe (`state`): `check` (✅ Confira) para `answer` e
+  para o modelo que vem logo depois de uma pausa; `listen` (🎧 Ouça) no resto;
+- palavras com o início estimado (`words`), proporcional aos caracteres, para
+  a transcrição sincronizada.
+
+O multiplicador do aluno (1×/2×/3×) e a velocidade do áudio ficam no
+navegador e não se misturam. Nada aqui importa o motor de voz.
 """
 
 from __future__ import annotations
 
 import json
+import re
+from functools import lru_cache
 from pathlib import Path
 
 from app.catalog import Package
 
-AUTO_FACTOR = 1.5
-AUTO_EXTRA_S = 1.5
-AUTO_MIN_S = 3.0
-AUTO_MAX_S = 15.0
+PLAYER_CONFIG = Path(__file__).resolve().parents[2] / "config" / "guided_audio_player.json"
 MAX_INDEX_BYTES = 5 * 1024 * 1024
+SENTENCE_ROLES = ("model", "answer")
+PUNCT_END = re.compile(r"[.,;:!?…]+[\"')\]]*$")
+
+
+@lru_cache(maxsize=1)
+def player_config() -> dict:
+    return json.loads(PLAYER_CONFIG.read_text(encoding="utf-8"))
 
 
 def audio_durations(build_dir: Path) -> dict[str, int]:
@@ -40,16 +58,47 @@ def audio_durations(build_dir: Path) -> dict[str, int]:
 
 
 def auto_pause_seconds(next_duration_ms: int | None) -> float:
+    ap = player_config()["auto_pause"]
     if not next_duration_ms:
-        return AUTO_MIN_S
-    raw = next_duration_ms / 1000 * AUTO_FACTOR + AUTO_EXTRA_S
-    return round(min(AUTO_MAX_S, max(AUTO_MIN_S, raw)), 1)
+        return float(ap["min_s"])
+    raw = next_duration_ms / 1000 * ap["factor"] + ap["extra_s"]
+    return round(min(ap["max_s"], max(ap["min_s"], raw)), 1)
+
+
+def gap_seconds(prev_role: str, prev_lang: str, next_role: str, next_lang: str, prev_is_check: bool) -> float:
+    """Intervalo mínimo entre dois clipes seguidos (sem pausa de resposta entre eles)."""
+    g = player_config()["gaps"]
+    options = [g["default_s"]]
+    if prev_role == "instruction":
+        options.append(g["after_instruction_s"])
+    if prev_lang == "en-US" and next_lang == "en-US":
+        options.append(g["between_english_s"])
+    if (prev_role == "answer" or prev_is_check) and next_role == "cue":
+        options.append(g["after_answer_before_cue_s"])
+    return float(max(options))
+
+
+def word_starts(text: str) -> list[dict]:
+    """Palavras com o início estimado (0–1) dentro do trecho falado.
+
+    O Kokoro não dá tempo por palavra; a estimativa é proporcional ao número de
+    caracteres, com peso extra para a pontuação (pausa curta da fala).
+    """
+    weight_punct = player_config()["transcript"]["punctuation_weight"]
+    tokens = text.split()
+    weights = [len(t) + 1 + (weight_punct if PUNCT_END.search(t) else 0) for t in tokens]
+    total = sum(weights) or 1
+    out, acc = [], 0
+    for tok, w in zip(tokens, weights):
+        out.append({"w": tok, "s": round(acc / total, 4)})
+        acc += w
+    return out
 
 
 def outline(content: dict) -> list[dict]:
     """Lista plana de faixas, na ordem da aula, com o bloco de cada uma."""
     tracks = []
-    for block in content["blocks"]:
+    for bi, block in enumerate(content["blocks"]):
         for track in block["tracks"]:
             tracks.append(
                 {
@@ -57,6 +106,7 @@ def outline(content: dict) -> list[dict]:
                     "title": track["title"],
                     "block_id": block["id"],
                     "block_title": block["title"],
+                    "block_index": bi,
                 }
             )
     return tracks
@@ -70,6 +120,46 @@ def find_track(content: dict, track_id: str) -> tuple[dict, dict] | None:
     return None
 
 
+def _play(ev: dict, entry: dict, media_url, durations: dict[str, int], state: str) -> dict:
+    return {
+        "type": "play",
+        "role": ev["role"],
+        "state": state,
+        "audio_id": ev["audio_id"],
+        "url": media_url(ev["audio_id"]),
+        "duration_ms": durations.get(ev["audio_id"]),
+        "text": entry["text"],
+        "lang": entry["lang"],
+        "words": word_starts(entry["text"]),
+        "gap_after_s": 0.0,
+    }
+
+
+def track_events(content: dict, track: dict, durations: dict[str, int], media_url) -> list[dict]:
+    audio = content["audio"]
+    raw = track["events"]
+    events: list[dict] = []
+    for i, ev in enumerate(raw):
+        prev = raw[i - 1] if i > 0 else None
+        nxt = raw[i + 1] if i + 1 < len(raw) else None
+        if ev["type"] == "play":
+            entry = audio[ev["audio_id"]]
+            is_check = ev["role"] == "answer" or (prev is not None and prev["type"] == "pause")
+            item = _play(ev, entry, media_url, durations, "check" if is_check else "listen")
+            if nxt is not None and nxt["type"] == "play":
+                item["gap_after_s"] = gap_seconds(
+                    ev["role"], entry["lang"], nxt["role"], audio[nxt["audio_id"]]["lang"], is_check
+                )
+            events.append(item)
+        else:
+            if ev["seconds"] == "auto":
+                seconds = auto_pause_seconds(durations.get(nxt["audio_id"]) if nxt else None)
+            else:
+                seconds = float(ev["seconds"])
+            events.append({"type": "pause", "seconds": seconds, "auto": ev["seconds"] == "auto"})
+    return events
+
+
 def track_payload(pkg: Package, track_id: str, media_url) -> dict | None:
     """Faixa pronta para o player, ou None se o ID não existe no pacote."""
     found = find_track(pkg.content, track_id)
@@ -77,53 +167,75 @@ def track_payload(pkg: Package, track_id: str, media_url) -> dict | None:
         return None
     block, track = found
     durations = audio_durations(pkg.build_dir)
-    audio = pkg.content["audio"]
-    events = []
-    raw = track["events"]
-    for i, ev in enumerate(raw):
-        if ev["type"] == "play":
-            entry = audio[ev["audio_id"]]
-            events.append(
-                {
-                    "type": "play",
-                    "role": ev["role"],
-                    "audio_id": ev["audio_id"],
-                    "url": media_url(ev["audio_id"]),
-                    "duration_ms": durations.get(ev["audio_id"]),
-                    "text": entry["text"],
-                    "lang": entry["lang"],
-                }
-            )
-        else:
-            nxt = raw[i + 1] if i + 1 < len(raw) else None
-            if ev["seconds"] == "auto":
-                seconds = auto_pause_seconds(durations.get(nxt["audio_id"]) if nxt else None)
-            else:
-                seconds = float(ev["seconds"])
-            events.append({"type": "pause", "seconds": seconds, "auto": ev["seconds"] == "auto"})
     return {
         "id": track["id"],
         "title": track["title"],
         "block_id": block["id"],
         "block_title": block["title"],
         "revision": pkg.revision,
-        "events": events,
+        "events": track_events(pkg.content, track, durations, media_url),
     }
 
 
+def immersion_sentences(content: dict) -> list[tuple[dict, str]]:
+    """Frases em inglês da aula (modelos, respostas, diálogo), cada uma uma vez, na ordem em que tocam."""
+    audio = content["audio"]
+    seen: set[str] = set()
+    out = []
+    for block in content["blocks"]:
+        for track in block["tracks"]:
+            for ev in track["events"]:
+                if ev["type"] != "play" or ev["role"] not in SENTENCE_ROLES or ev["audio_id"] in seen:
+                    continue
+                if audio[ev["audio_id"]]["lang"] != "en-US":
+                    continue
+                seen.add(ev["audio_id"])
+                out.append((block, ev["audio_id"]))
+    return out
+
+
+def immersion_payload(pkg: Package, media_url) -> dict:
+    """Modo imersão: só inglês, sem instruções PT nem pausas de resposta, 3 s entre frases."""
+    durations = audio_durations(pkg.build_dir)
+    audio = pkg.content["audio"]
+    gap = float(player_config()["immersion"]["between_sentences_s"])
+    items = []
+    for n, (block, aid) in enumerate(immersion_sentences(pkg.content)):
+        ev = _play({"audio_id": aid, "role": "model"}, audio[aid], media_url, durations, "listen")
+        items.append(
+            {
+                "id": f"s{n + 1}",
+                "title": f"Frase {n + 1}",
+                "block_id": block["id"],
+                "block_title": block["title"],
+                "events": [ev],
+            }
+        )
+    return {"revision": pkg.revision, "gap_s": gap, "items": items}
+
+
 def lesson_minutes(pkg: Package) -> int:
-    """Estimativa da duração da aula (áudio + pausas a 1×), em minutos."""
+    """Estimativa da duração da aula (áudio, pausas e intervalos a 1×), em minutos."""
     durations = audio_durations(pkg.build_dir)
     total_ms = 0
+    n_tracks = 0
     for block in pkg.content["blocks"]:
         for track in block["tracks"]:
-            raw = track["events"]
-            for i, ev in enumerate(raw):
+            n_tracks += 1
+            for ev in track_events(pkg.content, track, durations, lambda _aid: ""):
                 if ev["type"] == "play":
-                    total_ms += durations.get(ev["audio_id"], 0)
-                elif ev["seconds"] == "auto":
-                    nxt = raw[i + 1] if i + 1 < len(raw) else None
-                    total_ms += int(auto_pause_seconds(durations.get(nxt["audio_id"]) if nxt else None) * 1000)
+                    total_ms += (ev["duration_ms"] or 0) + int(ev["gap_after_s"] * 1000)
                 else:
                     total_ms += int(ev["seconds"] * 1000)
+    total_ms += int(max(0, n_tracks - 1) * player_config()["gaps"]["between_tracks_s"] * 1000)
     return max(1, round(total_ms / 60000))
+
+
+def client_config() -> dict:
+    """Valores de tempo que o navegador precisa (os demais já vêm resolvidos nos eventos)."""
+    cfg = player_config()
+    return {
+        "between_tracks_s": cfg["gaps"]["between_tracks_s"],
+        "lead_in_ms": cfg["transcript"]["lead_in_ms"],
+        "tail_ms": cfg["transcript"]["tail_ms"],
+    }

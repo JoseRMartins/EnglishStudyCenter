@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Troféu">
+  <!-- Troféu desenhado à mão para a tela de vitória (DESIGN.md 3.7 e 5): só Manteiga + branco. -->
+  <path d="M46 34 H22 a4 4 0 0 0 -4 4 c0 22 12 36 34 38" fill="none" stroke="#F2B705" stroke-width="8" stroke-linecap="round"/>
+  <path d="M114 34 H138 a4 4 0 0 1 4 4 c0 22 -12 36 -34 38" fill="none" stroke="#F2B705" stroke-width="8" stroke-linecap="round"/>
+  <path d="M44 24 H116 V58 c0 22 -16 40 -36 40 s-36 -18 -36 -40 Z" fill="#FFF4C7" stroke="#F2B705" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M60 36 v20 c0 8 5 16 12 20" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M80 44 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5 Z" fill="#F2B705" stroke="#7A5A00" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M72 98 h16 v16 h-16 Z" fill="#FFF4C7" stroke="#F2B705" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M50 114 h60 a6 6 0 0 1 6 6 v14 h-72 v-14 a6 6 0 0 1 6 -6 Z" fill="#F2B705" stroke="#7A5A00" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M64 124 h32" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>

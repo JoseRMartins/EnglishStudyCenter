@@ -47,6 +47,7 @@
   "presets": {
     "en_teacher": {"lang": "en-US", "voice": "am_michael"},
     "pt_teacher": {"lang": "pt-BR", "voice": "pm_alex"},
-    "en_any": {"lang": "en-US", "pool": "en-US", "select": "sha256(text) mod 8"}
+    "en_any": {"lang": "en-US", "pool": "en-US", "select": "sha256(text) mod 8"},
+    "en_mix": {"lang": "en-US", "pool": "en-US", "select": "en_mix", "run": [1, 7], "seed": "package id"}
   }
 }

@@ -24,7 +24,7 @@
     "base": {
       "text": "She went to the bank yesterday.",
       "lang": "en-US",
-      "voice": "en_teacher"
+      "voice": "en_mix"
     },
     "translate": {
       "text": "Agora, traduza para o inglês.",
@@ -44,12 +44,12 @@
     "negative_answer": {
       "text": "She didn't go to the bank yesterday.",
       "lang": "en-US",
-      "voice": "en_teacher"
+      "voice": "en_mix"
     },
     "read_past": {
       "text": "I read the news yesterday.",
       "lang": "en-US",
-      "voice": "en_teacher",
+      "voice": "en_mix",
       "pron": {
         "read": "ɹˈɛd"
       }

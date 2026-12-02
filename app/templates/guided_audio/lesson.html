@@ -5,101 +5,110 @@
 {% set sprite = url_for('static', filename='icons/sprite.svg') %}
 <nav class="crumbs" aria-label="Navegação"><a href="{{ url_for('core.home') }}">Home</a> <span aria-hidden="true">/</span> <a href="{{ url_for('core.module_catalog', module=module.key) }}">{{ module.title }}</a> <span aria-hidden="true">/</span> <span>{{ c.title }}</span></nav>
 
-<div class="page-head ga-head">
-  <span class="sticker sticker-56"><svg class="icon" aria-hidden="true" focusable="false"><use href="{{ sprite }}#headphones"></use></svg></span>
-  <div>
-    <h1>{{ c.title }}</h1>
-    <p class="lead">{{ c.source.scope }} · {{ tracks | length }} faixas · cerca de {{ minutes }} min</p>
+{# Tela de estudo (DESIGN.md seção 4): um cartão único, centralizado, com contexto, título,
+   estado (3.9), transcrição, controles e progresso segmentado (3.7). Sem painéis laterais. #}
+<section class="study-card ga-player" id="ga-player" data-state="idle" data-mode="lesson" aria-labelledby="ga-title">
+  <div class="study-body" id="ga-body">
+    <div class="study-top">
+      <span class="sticker"><svg class="icon" aria-hidden="true" focusable="false"><use href="{{ sprite }}#headphones"></use></svg></span>
+      <div class="study-lesson">
+        <p class="study-lesson-title">{{ c.title }}</p>
+        <p class="study-lesson-meta">{{ tracks | length }} faixas · cerca de {{ minutes }} min</p>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="group" aria-label="Modo de estudo">
+      <button type="button" class="mode-btn" id="ga-mode-lesson" aria-pressed="true">▶ Aula guiada</button>
+      <button type="button" class="mode-btn" id="ga-mode-immersion" aria-pressed="false"{% if not n_sentences %} disabled{% endif %}>🎧 Modo imersão</button>
+    </div>
+
+    <p class="study-context"><span class="pill pill-soft" id="ga-block">Bloco {{ tracks[start_index].block_index + 1 }} de {{ blocks_count }} · {{ tracks[start_index].block_title }}</span></p>
+    <h1 class="study-title" id="ga-title">{{ tracks[start_index].title }}</h1>
+
+    <div class="state-badge" id="ga-state" data-tone="idle" role="status" aria-live="polite">
+      <span class="state-icon" id="ga-state-icon" aria-hidden="true">▶</span>
+      <span class="state-text" id="ga-state-text">{% if completed %}Você já terminou esta aula uma vez. Pode ouvir de novo quando quiser.{% else %}Pronto para começar{% endif %}</span>
+      <span class="state-seconds" id="ga-state-seconds" hidden></span>
+    </div>
+    <div class="countdown" id="ga-countdown" hidden aria-hidden="true"><div class="countdown-fill" id="ga-countdown-fill"></div></div>
+
+    <div class="transcript" id="ga-transcript" hidden>
+      <span class="lang-pill" id="ga-lang">EN</span>
+      <p class="transcript-text" id="ga-text"></p>
+    </div>
+    <p class="transcript-off" id="ga-transcript-off" hidden>Transcrição desligada: estudo só de ouvido.</p>
+
+    <div class="ga-start" id="ga-start">
+      <button type="button" class="button button-primary button-big" id="ga-begin">
+        {% if resumed %}▶ Continuar da faixa {{ start_index + 1 }}{% else %}▶ Começar aula{% endif %}
+      </button>
+      <button type="button" class="button button-secondary" id="ga-restart"{% if not resumed %} hidden{% endif %}>↺ Recomeçar</button>
+    </div>
+
+    <div class="ga-controls" id="ga-controls" hidden>
+      <div class="ga-transport">
+        <button type="button" class="button button-secondary" id="ga-prev" aria-keyshortcuts="P">« Anterior</button>
+        <button type="button" class="button button-primary button-big ga-toggle" id="ga-toggle" aria-keyshortcuts="K Space">❚❚ Pausar</button>
+        <button type="button" class="button button-secondary" id="ga-next" aria-keyshortcuts="N">Próxima »</button>
+      </div>
+      <div class="ga-transport ga-transport-small">
+        <button type="button" class="button button-secondary button-small" id="ga-repeat" aria-keyshortcuts="R">↻ Repetir faixa</button>
+        <button type="button" class="button button-secondary button-small" id="ga-skip" aria-keyshortcuts="S" disabled>Pular pausa ⏩</button>      </div>
+    </div>
+
+    <div class="ga-error box box-warn" id="ga-error" role="alert" hidden>
+      <p id="ga-error-text"></p>
+      <button type="button" class="button button-secondary" id="ga-retry">Tentar de novo</button>
+    </div>
+
+    <div class="ga-settings">
+      <fieldset class="segmented">
+        <legend>Velocidade</legend>
+        {% for r in ['0.75', '1', '1.25'] %}
+        <label><input type="radio" name="ga-rate" value="{{ r }}"{% if r == '1' %} checked{% endif %}><span>{{ r | replace('.', ',') }}×</span></label>
+        {% endfor %}
+      </fieldset>
+      <fieldset class="segmented" id="ga-mult-group">
+        <legend>Tempo para responder</legend>
+        {% for m in ['1', '2', '3'] %}
+        <label><input type="radio" name="ga-mult" value="{{ m }}"{% if m == '1' %} checked{% endif %}><span>{{ m }}×</span></label>
+        {% endfor %}
+      </fieldset>
+      <label class="switch"><input type="checkbox" id="ga-transcript-toggle" aria-keyshortcuts="T" checked><span>Mostrar transcrição</span></label>
+    </div>
+
+    <div class="seg-progress">
+      <div class="segbar" id="ga-segs" role="group" aria-label="Faixas da aula">
+        {% set ns = namespace(i=0) %}
+        {% for block in c.blocks %}
+        <div class="seg-group" data-block="{{ loop.index0 }}">
+          {% for t in block.tracks %}
+          <button type="button" class="seg" data-index="{{ ns.i }}" title="{{ ns.i + 1 }}. {{ t.title }}" aria-label="Faixa {{ ns.i + 1 }}: {{ t.title }}"></button>
+          {% set ns.i = ns.i + 1 %}
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="seg-foot">
+        <span class="seg-label" id="ga-seg-label">0 de {{ tracks | length }} faixas · faltam {{ tracks | length }}</span>
+        <span class="pill block-done" id="ga-block-done" hidden>🎉 Bloco concluído</span>
+      </div>
+    </div>
+
+    <p class="ga-keys">Atalhos: K ou Espaço pausa · N próxima · P anterior · R repetir · S pular pausa · T transcrição · I imersão</p>
   </div>
-</div>
 
-<section class="ga-player press-static" id="ga-player" aria-labelledby="ga-now-title">
-  <div class="ga-now">
-    <p class="ga-block" id="ga-now-block">{{ tracks[start_index].block_title }}</p>
-    <h2 class="ga-track" id="ga-now-title">{{ tracks[start_index].title }}</h2>
-    <p class="ga-count" id="ga-now-count">Faixa {{ start_index + 1 }} de {{ tracks | length }}</p>
+  <div class="victory" id="ga-victory" hidden>
+    <div class="confetti" id="ga-confetti" aria-hidden="true"></div>
+    <img class="victory-trophy" src="{{ url_for('static', filename='img/trophy.svg') }}" alt="" width="132" height="132">
+    <h2 class="victory-title" id="ga-victory-title" tabindex="-1">Aula concluída!</h2>
+    <p class="victory-stats" id="ga-victory-stats"></p>
+    <div class="victory-actions">
+      <a class="button button-primary" href="{{ url_for('core.module_catalog', module=module.key) }}">« Voltar às aulas</a>
+      <button type="button" class="button button-secondary" id="ga-again">↻ Ouvir de novo</button>
+    </div>
   </div>
-
-  <p class="ga-status" id="ga-status" role="status" aria-live="polite">
-    {% if completed %}Você já terminou esta aula uma vez. Pode ouvir de novo quando quiser.{% else %}Pronto para começar.{% endif %}
-  </p>
-
-  <div class="ga-wait" id="ga-wait" hidden>
-    <div class="progress" aria-hidden="true"><div class="progress-fill" id="ga-wait-fill"></div></div>
-    <span class="ga-wait-seconds" id="ga-wait-seconds" aria-hidden="true"></span>
-  </div>
-
-  <div class="ga-start" id="ga-start">
-    <button type="button" class="button button-primary button-big" id="ga-begin">
-      {% if start_index > 0 %}▶ Continuar da faixa {{ start_index + 1 }}{% else %}▶ Começar aula{% endif %}
-    </button>
-    {% if start_index > 0 %}
-    <button type="button" class="button button-secondary" id="ga-begin-first">Começar do início</button>
-    {% endif %}
-  </div>
-
-  <div class="ga-controls" id="ga-controls" hidden>
-    <button type="button" class="button button-secondary" id="ga-prev" aria-keyshortcuts="P">« Anterior</button>
-    <button type="button" class="button button-primary" id="ga-toggle" aria-keyshortcuts="K Space">❚❚ Pausar</button>
-    <button type="button" class="button button-secondary" id="ga-next" aria-keyshortcuts="N">Próxima »</button>
-    <button type="button" class="button button-secondary" id="ga-repeat" aria-keyshortcuts="R">↻ Repetir faixa</button>
-    <button type="button" class="button button-secondary" id="ga-skip" aria-keyshortcuts="S" disabled>Pular pausa ⏩</button>
-  </div>
-
-  <div class="ga-error box box-warn" id="ga-error" role="alert" hidden>
-    <p id="ga-error-text"></p>
-    <button type="button" class="button button-secondary" id="ga-retry">Tentar de novo</button>
-  </div>
-
-  <div class="ga-settings">
-    <fieldset class="segmented">
-      <legend>Velocidade do áudio</legend>
-      {% for r in ['0.75', '1', '1.25'] %}
-      <label><input type="radio" name="ga-rate" value="{{ r }}"{% if r == '1' %} checked{% endif %}><span>{{ r | replace('.', ',') }}×</span></label>
-      {% endfor %}
-    </fieldset>
-    <fieldset class="segmented">
-      <legend>Tempo para responder</legend>
-      {% for m in ['1', '2', '3'] %}
-      <label><input type="radio" name="ga-mult" value="{{ m }}"{% if m == '1' %} checked{% endif %}><span>{{ m }}×</span></label>
-      {% endfor %}
-    </fieldset>
-    <label class="switch"><input type="checkbox" id="ga-transcript-toggle" aria-keyshortcuts="T"><span>Mostrar transcrição</span></label>
-  </div>
-
-  <div class="ga-transcript" id="ga-transcript" hidden>
-    <p class="ga-transcript-label">Agora</p>
-    <p class="literal" id="ga-transcript-text">—</p>
-  </div>
-
-  <div class="ga-lesson-progress">
-    <div class="progress" aria-hidden="true"><div class="progress-fill" id="ga-lesson-fill"></div></div>
-    <span class="muted" id="ga-lesson-label">0 de {{ tracks | length }} faixas ouvidas nesta sessão</span>
-  </div>
-
-  <p class="ga-keys muted">Atalhos: K ou Espaço pausa e retoma · N próxima · P anterior · R repetir · S pular pausa · T transcrição</p>
 </section>
-
-<div class="ga-columns">
-  <section class="box">
-    <h2>🎯 Objetivos</h2>
-    <ul>{% for o in c.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
-  </section>
-
-  <nav class="box ga-outline" aria-label="Roteiro da aula">
-    <h2>Roteiro da aula</h2>
-    {% set ns = namespace(i=0) %}
-    {% for block in c.blocks %}
-    <h3>{{ block.title }}</h3>
-    <ol class="ga-tracklist" start="{{ ns.i + 1 }}">
-      {% for t in block.tracks %}
-      <li><button type="button" class="ga-track-btn" data-index="{{ ns.i }}"{% if ns.i == start_index %} aria-current="step"{% endif %}>{{ t.title }}<span class="ga-done-mark" hidden> ✓</span></button></li>
-      {% set ns.i = ns.i + 1 %}
-      {% endfor %}
-    </ol>
-    {% endfor %}
-  </nav>
-</div>
 
 <script type="application/json" id="ga-data">{{ player_data | tojson }}</script>
 <script src="{{ url_for('static', filename='js/guided_audio.js') }}" defer></script>

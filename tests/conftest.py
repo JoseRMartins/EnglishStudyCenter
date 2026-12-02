@@ -112,6 +112,7 @@ def make_audio(pkg: Path, doc: dict) -> None:
     adir = pkg / "audio"
     adir.mkdir(exist_ok=True)
     assets = {}
+    voices = audio_index.resolve_voices(doc, cfg)
     for i, (aid, entry) in enumerate(doc["audio"].items()):
         out = adir / f"{aid}.mp3"
         subprocess.run(
@@ -124,7 +125,7 @@ def make_audio(pkg: Path, doc: dict) -> None:
         )
         probe = audio_index.probe_mp3(out, cfg)
         assets[aid] = {
-            "input_sha256": audio_index.input_sha256(entry, cfg),
+            "input_sha256": audio_index.input_sha256(entry, cfg, voices[aid]),
             "file_sha256": audio_index.file_sha256(out),
             "duration_ms": probe["duration_ms"],
             "file": f"audio/{aid}.mp3",

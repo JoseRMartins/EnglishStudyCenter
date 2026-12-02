@@ -7,7 +7,8 @@ import re
 
 import pytest
 
-from app.modules.guided_audio import auto_pause_seconds
+from app.modules import guided_audio as ga
+from app.modules.guided_audio import auto_pause_seconds, gap_seconds, word_starts
 from tools import chapter
 from tools.build_lexicon import build as build_lexicon
 from tools.build_lexicon import write_json_atomic
@@ -37,11 +38,52 @@ def player_data(html: str) -> dict:
 
 @pytest.mark.parametrize(
     ("duration_ms", "seconds"),
-    [(None, 3.0), (0, 3.0), (600, 3.0), (2000, 4.5), (4000, 7.5), (9000, 15.0), (60000, 15.0)],
+    [(None, 4.0), (0, 4.0), (600, 4.0), (1000, 4.0), (2000, 6.0), (3300, 8.6), (4000, 10.0), (9000, 20.0), (60000, 20.0)],
 )
 def test_auto_pause_formula(duration_ms, seconds):
-    # duração do próximo answer/model × 1,5 + 1,5 s, limitada a 3–15 s
+    # duração do próximo answer/model × 2 + 2 s, limitada a 4–20 s (GUIDED_AUDIO.md, revisão de 02/12/2026)
     assert auto_pause_seconds(duration_ms) == seconds
+
+
+def test_player_config_matches_documented_values():
+    cfg = json.loads((ROOT / "config" / "guided_audio_player.json").read_text(encoding="utf-8"))
+    assert cfg["auto_pause"] == {"factor": 2.0, "extra_s": 2.0, "min_s": 4.0, "max_s": 20.0}
+    g = cfg["gaps"]
+    assert (g["between_english_s"], g["after_instruction_s"], g["after_answer_before_cue_s"]) == (3.0, 1.5, 1.5)
+    assert cfg["immersion"]["between_sentences_s"] == 3.0
+
+
+# --- intervalos mínimos entre clipes ----------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("prev", "nxt", "prev_check", "seconds"),
+    [
+        (("instruction", "pt-BR"), ("cue", "pt-BR"), False, 1.5),   # depois de uma instrução
+        (("instruction", "en-US"), ("model", "en-US"), False, 3.0),  # instrução EN + frase EN: vale o maior
+        (("model", "en-US"), ("model", "en-US"), False, 3.0),        # duas frases em inglês
+        (("answer", "en-US"), ("cue", "pt-BR"), False, 1.5),         # resposta-modelo → próximo cue
+        (("model", "en-US"), ("cue", "pt-BR"), True, 1.5),           # modelo de conferência → cue
+        (("answer", "en-US"), ("cue", "en-US"), False, 3.0),         # cue em inglês: 3 s entre frases EN
+        (("cue", "pt-BR"), ("model", "en-US"), False, 1.0),          # demais casos: nunca colado
+    ],
+)
+def test_gap_rules(prev, nxt, prev_check, seconds):
+    assert gap_seconds(prev[0], prev[1], nxt[0], nxt[1], prev_check) == seconds
+
+
+def test_word_starts_are_proportional_and_ordered():
+    words = word_starts("She went to the bank yesterday.")
+    assert [w["w"] for w in words] == ["She", "went", "to", "the", "bank", "yesterday."]
+    starts = [w["s"] for w in words]
+    assert starts[0] == 0 and starts == sorted(starts) and starts[-1] < 1
+    # palavra mais longa ocupa mais tempo
+    assert starts[5] - starts[4] > starts[3] - starts[2]
+    # a pontuação pesa como pausa curta: "go." empurra a palavra seguinte mais que "go"
+    a = word_starts("I go home")
+    b = word_starts("I go. Home")
+    assert b[2]["s"] > a[2]["s"]
+    assert word_starts("") == []
 
 
 # --- página e API ------------------------------------------------------------
@@ -50,6 +92,13 @@ def test_auto_pause_formula(duration_ms, seconds):
 def test_lesson_page_renders_player_without_answers(client, published):
     html = client.get("/m/guided_audio/fixture-past").get_data(as_text=True)
     assert 'id="ga-player"' in html and 'class="theme-guided_audio"' in html
+    # Tela de estudo (DESIGN.md seção 4): um cartão, sem painéis de objetivos nem roteiro.
+    assert html.count('class="study-card') == 1
+    assert "Roteiro da aula" not in html and "Objetivos" not in html
+    assert html.count('class="seg"') == 4 and html.count('class="seg-group"') == 2
+    assert "0 de 4 faixas · faltam 4" in html
+    assert 'id="ga-mode-immersion"' in html and "Modo imersão" in html
+    assert 'id="ga-transcript-toggle" aria-keyshortcuts="T" checked' in html  # transcrição ligada por padrão
     assert 'src="/static/js/guided_audio.js"' in html
     data = player_data(html)
     assert data["revision"] == 1 and data["start_index"] == 0 and data["resumed"] is False
@@ -71,13 +120,22 @@ def test_item_returns_track_with_urls_durations_and_auto_pauses(client, publishe
     ev = data["events"]
     assert [e["type"] for e in ev] == ["play", "play", "pause", "play", "play", "pause", "play"]
     assert ev[1] == {
-        "type": "play", "role": "cue", "audio_id": "pt_cue",
+        "type": "play", "role": "cue", "state": "listen", "audio_id": "pt_cue",
         "url": "/media/guided_audio/fixture-past/audio/pt_cue.mp3",
         "duration_ms": ev[1]["duration_ms"], "text": "Ela foi ao banco ontem.", "lang": "pt-BR",
+        "words": word_starts("Ela foi ao banco ontem."), "gap_after_s": 0.0,
     }
     assert 500 <= ev[1]["duration_ms"] <= 800  # tom de 0,6 s do fixture
-    # pausa auto antes de um answer de ~0,6 s → mínimo de 3 s
-    assert ev[2] == {"type": "pause", "seconds": 3.0, "auto": True}
+    # pausa auto antes de um answer de ~0,6 s → mínimo de 4 s
+    assert ev[2] == {"type": "pause", "seconds": 4.0, "auto": True}
+    # intervalos: instrução → cue 1,5 s; resposta → cue 1,5 s; antes de pausa e no fim, nenhum
+    assert [e.get("gap_after_s") for e in ev] == [1.5, 0.0, None, 1.5, 0.0, None, 0.0]
+    # estados: resposta = Confira (menta); instrução e cue = Ouça
+    assert [e.get("state") for e in ev] == ["listen", "listen", None, "check", "listen", None, "check"]
+    repeat = client.get("/api/m/guided_audio/fixture-past/items/t_repeat").json["events"]
+    # instrução EN → frase EN: 3 s; o modelo depois da pausa é a conferência
+    assert repeat[0]["gap_after_s"] == 3.0
+    assert [e.get("state") for e in repeat] == ["listen", "listen", None, "check"]
     fixed = client.get("/api/m/guided_audio/fixture-past/items/t_transform").json["events"]
     assert fixed[2] == {"type": "pause", "seconds": 7.0, "auto": False}
     # a URL de mídia devolvida funciona
@@ -106,7 +164,7 @@ def test_resume_from_saved_track(client, published):
     html = client.get("/m/guided_audio/fixture-past").get_data(as_text=True)
     data = player_data(html)
     assert data["start_index"] == 2 and data["resumed"] is True
-    assert "Continuar da faixa 3" in html and "Começar do início" in html
+    assert "Continuar da faixa 3" in html and "↺ Recomeçar" in html
     # posição desconhecida (faixa removida numa revisão) volta ao início
     post(client, "/api/m/guided_audio/fixture-past/progress", {"revision": 1, "position": {"track": "sumiu"}})
     assert player_data(client.get("/m/guided_audio/fixture-past").get_data(as_text=True))["start_index"] == 0
@@ -124,8 +182,10 @@ def test_player_js_is_local_and_has_single_audio_element():
     js = (ROOT / "app" / "static" / "js" / "guided_audio.js").read_text(encoding="utf-8")
     assert "http" not in js and "speechSynthesis" not in js and "getUserMedia" not in js
     assert js.count("new Audio(") == 1
-    for state in ("idle", "playing", "waiting", "paused", "done", "error"):
+    for state in ("idle", "playing", "waiting", "gap", "paused", "done", "error"):
         assert f"'{state}'" in js
+    # sem estilo inline em HTML gerado (CSP style-src 'self'); só propriedades via CSSOM
+    assert "setAttribute('style'" not in js and "innerHTML" not in js
 
 
 # --- instruções fixas (config/guided_audio_instructions.json) -----------------
@@ -223,3 +283,56 @@ def test_find_chapter_rejects_bad_input(book, number):
 def test_chapter_publish_requires_approval(capsys):
     assert chapter.main(["publish", "W4", "7"]) == 2
     assert "--approved" in capsys.readouterr().out
+
+
+# --- retomada e modo imersão -------------------------------------------------------
+
+
+def test_resume_restores_done_tracks_study_time_and_immersion(client, published):
+    url = "/api/m/guided_audio/fixture-past/progress"
+    body = {"revision": 1, "position": {
+        "track": "t_translate", "done": ["t_intro", "t_repeat", "sumiu", "t_intro"], "study_ms": 61000,
+        "imm": {"index": 2, "study_ms": 9000},
+    }}
+    assert post(client, url, body).status_code == 200
+    data = player_data(client.get("/m/guided_audio/fixture-past").get_data(as_text=True))
+    assert data["start_index"] == 2 and data["resumed"] is True
+    assert data["done"] == ["t_intro", "t_repeat"]  # IDs desconhecidos e repetidos descartados
+    assert data["study_ms"] == 61000
+    assert data["immersion"] == {"count": 3, "index": 2, "study_ms": 9000}
+    # valores inválidos voltam ao padrão sem quebrar a página
+    post(client, url, {"revision": 1, "position": {"track": "t_intro", "done": "x", "study_ms": -5,
+                                                   "imm": {"index": 99, "study_ms": True}}})
+    data = player_data(client.get("/m/guided_audio/fixture-past").get_data(as_text=True))
+    assert (data["done"], data["study_ms"], data["immersion"]["index"], data["immersion"]["study_ms"]) == ([], 0, 0, 0)
+
+
+def test_immersion_lists_english_sentences_once_in_order(client, published):
+    resp = client.get("/api/m/guided_audio/fixture-past/immersion")
+    assert resp.status_code == 200 and resp.headers["Cache-Control"] == "no-store"
+    data = resp.json
+    assert data["revision"] == 1 and data["gap_s"] == 3.0
+    items = data["items"]
+    # só frases EN de modelo/resposta: sem instruções, sem cues PT, sem pausas; "base" uma vez só
+    assert [i["events"][0]["audio_id"] for i in items] == ["base", "read_past", "negative_answer"]
+    assert [i["id"] for i in items] == ["s1", "s2", "s3"]
+    for it in items:
+        assert len(it["events"]) == 1
+        ev = it["events"][0]
+        assert ev["type"] == "play" and ev["lang"] == "en-US" and ev["gap_after_s"] == 0.0
+        assert ev["words"] and client.get(ev["url"]).status_code == 200
+    blocks = {b["id"] for b in json.loads((ROOT / "examples" / "guided_audio.json").read_text(encoding="utf-8"))["blocks"]}
+    assert all(i["block_id"] in blocks and i["block_title"] for i in items)
+
+
+def test_immersion_unknown_package_is_404(client, published):
+    resp = client.get("/api/m/guided_audio/nao-existe/immersion")
+    assert resp.status_code == 404 and resp.is_json
+
+
+def test_immersion_reuses_lesson_audio(env):
+    # Reutiliza os MP3 da aula: toda frase da imersão já está no mapa audio e é tocada na aula.
+    content = env.package_doc()
+    ids = [aid for _b, aid in ga.immersion_sentences(content)]
+    played = {ev["audio_id"] for b in content["blocks"] for t in b["tracks"] for ev in t["events"] if ev["type"] == "play"}
+    assert ids == ["base", "read_past", "negative_answer"] and set(ids) <= played

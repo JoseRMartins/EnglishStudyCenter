@@ -352,6 +352,7 @@ def plan(pkg_dirs: list[Path], cfg: dict, cache_dir: Path, log: Callable[[str], 
             log(f"{doc['id']}: removidos {len(removed)} clipe(s) que saíram do mapa audio: {', '.join(sorted(removed))}")
         indexes[pkg] = assets
         roles = audio_roles(doc)
+        voices = audio_index.resolve_voices(doc, cfg)
         for aid, entry in doc["audio"].items():
             clip = Clip(
                 pkg=pkg,
@@ -359,9 +360,9 @@ def plan(pkg_dirs: list[Path], cfg: dict, cache_dir: Path, log: Callable[[str], 
                 pkg_id=doc["id"],
                 audio_id=aid,
                 entry=entry,
-                voice=audio_index.resolve_voice(entry, cfg),
+                voice=voices[aid],
                 g2p=cfg["languages"][entry["lang"]]["g2p"],
-                input_sha=audio_index.input_sha256(entry, cfg),
+                input_sha=audio_index.input_sha256(entry, cfg, voices[aid]),
                 roles=roles.get(aid, set()),
             )
             old = assets.get(aid)
@@ -498,6 +499,7 @@ def run_batch(
     cache_dir: Path = DEFAULT_CACHE,
     review_path: Path | None = None,
     dry_run: bool = False,
+    only_new: bool = False,
     log: Callable[[str], None] = print,
 ) -> BatchResult:
     started = time.perf_counter()
@@ -588,7 +590,7 @@ def run_batch(
 
         result.peak_ram_mb = peak_ram_mb()
         result.wall_s = round(time.perf_counter() - started, 1)
-        result.review_html, result.review_json = write_review(result, docs, review_path, cfg)
+        result.review_html, result.review_json = write_review(result, docs, review_path, cfg, only_new=only_new)
         return result
     finally:
         for lock in reversed(locks):
@@ -623,8 +625,15 @@ def peak_ram_mb() -> float | None:
 # review.html
 
 
-def review_selection(clips: list[Clip], heteronyms: set[str]) -> list[tuple[str, list[Clip]]]:
+NEW_STATUSES = ("synth", "cache", "duplicate")
+
+
+def review_selection(clips: list[Clip], heteronyms: set[str], only_new: bool = False) -> list[tuple[str, list[Clip]]]:
+    """Seções do review. `only_new`: só os clipes que mudaram nesta execução (voz, texto ou pron novos)."""
     ok = [c for c in clips if c.status != "failed"]
+    new = [c for c in ok if c.status in NEW_STATUSES]
+    if only_new:
+        ok = new
     voices: dict[str, Clip] = {}
     for c in sorted(ok, key=lambda c: (c.status != "synth", c.pkg_id, c.audio_id)):
         voices.setdefault(c.voice, c)
@@ -633,6 +642,7 @@ def review_selection(clips: list[Clip], heteronyms: set[str]) -> list[tuple[str,
         if c.entry["lang"] == "en-US" and set(textlang.words(c.text)) & heteronyms
     ]
     return [
+        ("Clipes novos nesta execução (voz, texto ou pron diferentes do que já existia)", new),
         ("Uma amostra de cada voz usada", sorted(voices.values(), key=lambda c: c.voice)),
         ("Pronúncia forçada (pron)", [c for c in ok if c.entry.get("pron")]),
         ("Heterônimos (conferir a leitura)", het),
@@ -693,7 +703,9 @@ def _clip_html(c: Clip, base: Path) -> str:
     )
 
 
-def write_review(result: BatchResult, docs: dict[Path, dict], review_path: Path | None, cfg: dict) -> tuple[Path, Path]:
+def write_review(
+    result: BatchResult, docs: dict[Path, dict], review_path: Path | None, cfg: dict, only_new: bool = False
+) -> tuple[Path, Path]:
     pkgs = list(docs)
     if review_path is None:
         if len(pkgs) == 1:
@@ -705,7 +717,7 @@ def write_review(result: BatchResult, docs: dict[Path, dict], review_path: Path 
     review_path.parent.mkdir(parents=True, exist_ok=True)
     base = review_path.parent
     heteronyms = set(json.loads(HETERONYMS.read_text(encoding="utf-8"))["words"])
-    sections = review_selection(result.clips, heteronyms)
+    sections = review_selection(result.clips, heteronyms, only_new)
     e = html.escape
     titles = ", ".join(e(d["id"]) for d in docs.values())
     parts = [
@@ -719,6 +731,11 @@ def write_review(result: BatchResult, docs: dict[Path, dict], review_path: Path 
         f"<p class=stats>{len(result.clips)} clipes · {result.count('synth')} novos · {result.count('existing')} já prontos · "
         f"{result.count('duplicate')} duplicados · {result.count('cache')} do cache · {len(result.failed)} falhas</p>",
     ]
+    if only_new:
+        parts.append(
+            "<p class=lead><b>Só os clipes que mudaram nesta execução.</b> Os já aprovados e inalterados "
+            "ficaram de fora; as seções abaixo consideram apenas os novos.</p>"
+        )
     if result.failed:
         parts.append("<section class=fail><h2>Falhas</h2><ul>")
         parts += [f"<li><b>{e(c.pkg_id)}/{e(c.audio_id)}</b>: {e(c.error or '')}</li>" for c in result.failed]
@@ -727,8 +744,9 @@ def write_review(result: BatchResult, docs: dict[Path, dict], review_path: Path 
         parts.append(f"<section><h2>{e(title)} <span class=n>({len(items)})</span></h2>")
         parts.append("<ul>" + "".join(_clip_html(c, base) for c in items) + "</ul>" if items else "<p class=none>Nenhum.</p>")
         parts.append("</section>")
-    parts.append(f"<details><summary>Todos os clipes ({len(result.clips)})</summary><ul>")
-    parts += [_clip_html(c, base) for c in result.clips if c.status != "failed"]
+    listed = [c for c in result.clips if c.status != "failed" and (not only_new or c.status in NEW_STATUSES)]
+    parts.append(f"<details><summary>Todos os clipes{' novos' if only_new else ''} ({len(listed)})</summary><ul>")
+    parts += [_clip_html(c, base) for c in listed]
     parts.append("</ul></details></body></html>")
     review_path.write_text("\n".join(parts), encoding="utf-8")
 
@@ -742,6 +760,7 @@ def write_review(result: BatchResult, docs: dict[Path, dict], review_path: Path 
             "synth_total_s": round(result.synth_total_s, 1),
             "wall_s": result.wall_s,
             "peak_ram_mb": result.peak_ram_mb,
+            "only_new": only_new,
             "review_sections": {t: [f"{c.pkg_id}/{c.audio_id}" for c in items] for t, items in sections},
             "clips": [
                 {
@@ -778,6 +797,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--review", type=Path, help="caminho do review.html (padrão: no pacote, ou staging/_review/ para vários)")
     ap.add_argument("--dry-run", action="store_true", help="só conta clipes e estima o tempo")
     ap.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
+    ap.add_argument("--only-new", action="store_true", help="review só com os clipes que mudaram nesta execução")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -787,7 +807,8 @@ def main(argv: list[str] | None = None) -> int:
         print(msg, flush=True)
 
     try:
-        res = run_batch(args.packages, cache_dir=args.cache, review_path=args.review, dry_run=args.dry_run, log=log)
+        res = run_batch(args.packages, cache_dir=args.cache, review_path=args.review, dry_run=args.dry_run,
+                        only_new=args.only_new, log=log)
     except BatchError as exc:
         print(f"[FALHA] {exc}")
         return 1

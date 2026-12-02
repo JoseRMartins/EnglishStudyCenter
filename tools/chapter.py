@@ -144,17 +144,20 @@ def cmd_validate(ch: Chapter, level: str) -> int:
     return 1 if bad else 0
 
 
-def cmd_audio(ch: Chapter, dry_run: bool) -> int:
+def cmd_audio(ch: Chapter, dry_run: bool, only_new: bool = False) -> int:
     from tools import audio_batch
 
     pkgs = staged_packages(ch)
     if not pkgs:
         print("nenhum pacote do capítulo em staging")
         return 1
-    review = STAGING / "_chapters" / ch.id / "review.html"
+    # --only-new: review separado, só com o que mudou; o review completo aprovado antes fica intacto.
+    review = STAGING / "_chapters" / ch.id / ("review-novos.html" if only_new else "review.html")
     argv = [str(p) for p in pkgs] + ["--review", str(review)]
     if dry_run:
         argv.append("--dry-run")
+    if only_new:
+        argv.append("--only-new")
     return audio_batch.main(argv)
 
 
@@ -197,6 +200,7 @@ def main(argv: list[str] | None = None) -> int:
             g.add_argument("--ready", dest="level", action="store_const", const="ready")
         if name == "audio":
             p.add_argument("--dry-run", action="store_true")
+            p.add_argument("--only-new", action="store_true", help="review-novos.html só com os clipes que mudaram")
         if name == "publish":
             p.add_argument("--approved", action="store_true")
     args = ap.parse_args(argv)
@@ -208,7 +212,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "validate":
         return cmd_validate(ch, args.level or "draft")
     if args.cmd == "audio":
-        return cmd_audio(ch, args.dry_run)
+        return cmd_audio(ch, args.dry_run, args.only_new)
     return cmd_publish(ch, args.approved)
 
 

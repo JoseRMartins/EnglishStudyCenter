@@ -86,21 +86,48 @@ def _saved_progress(module: str, pkg: catalog.Package) -> tuple[dict, bool]:
     return (position if isinstance(position, dict) else {}), bool(row["completed"])
 
 
+def _clean_position(position: dict, ids: list[str], n_sentences: int) -> dict:
+    """Posição salva (faixa atual, faixas concluídas, tempo estudado, imersão), descartando o que não confere."""
+    done = position.get("done")
+    done = [t for t in done if t in ids] if isinstance(done, list) else []
+    study_ms = position.get("study_ms")
+    study_ms = study_ms if isinstance(study_ms, int) and not isinstance(study_ms, bool) and study_ms >= 0 else 0
+    imm = position.get("imm") if isinstance(position.get("imm"), dict) else {}
+    imm_index = imm.get("index")
+    imm_index = imm_index if isinstance(imm_index, int) and not isinstance(imm_index, bool) and 0 <= imm_index < max(1, n_sentences) else 0
+    imm_ms = imm.get("study_ms")
+    imm_ms = imm_ms if isinstance(imm_ms, int) and not isinstance(imm_ms, bool) and imm_ms >= 0 else 0
+    return {
+        "track": position.get("track") if position.get("track") in ids else None,
+        "done": list(dict.fromkeys(done)),
+        "study_ms": study_ms,
+        "imm": {"index": imm_index, "study_ms": imm_ms},
+    }
+
+
 def _guided_audio_page(info, pkg: catalog.Package):
     tracks = guided_audio.outline(pkg.content)
     position, completed = _saved_progress("guided_audio", pkg)
     ids = [t["id"] for t in tracks]
-    start = ids.index(position["track"]) if position.get("track") in ids else 0
+    n_sentences = len(guided_audio.immersion_sentences(pkg.content))
+    pos = _clean_position(position, ids, n_sentences)
+    start = ids.index(pos["track"]) if pos["track"] else 0
     data = {
         "module": "guided_audio",
         "package_id": pkg.id,
         "revision": pkg.revision,
         "tracks": tracks,
         "start_index": start,
-        "resumed": bool(position.get("track") in ids and start > 0),
+        "resumed": bool(start > 0 or pos["done"]),
         "completed": completed,
+        "done": pos["done"],
+        "study_ms": pos["study_ms"],
+        "immersion": {"count": n_sentences, **pos["imm"]},
+        "timing": guided_audio.client_config(),
         "item_url": url_for("core.package_item", module="guided_audio", package_id=pkg.id, item_id="__ID__"),
+        "immersion_url": url_for("core.guided_audio_immersion", package_id=pkg.id),
         "progress_url": url_for("core.save_progress", module="guided_audio", package_id=pkg.id),
+        "catalog_url": url_for("core.module_catalog", module="guided_audio"),
     }
     return render_template(
         "guided_audio/lesson.html",
@@ -109,6 +136,9 @@ def _guided_audio_page(info, pkg: catalog.Package):
         c=pkg.content,
         tracks=tracks,
         start_index=start,
+        resumed=data["resumed"],
+        blocks_count=len(pkg.content["blocks"]),
+        n_sentences=n_sentences,
         completed=completed,
         minutes=guided_audio.lesson_minutes(pkg),
         player_data=data,
@@ -129,6 +159,17 @@ def package_item(module: str, package_id: str, item_id: str):
     )
     if payload is None:
         abort(404, description="Faixa não encontrada")
+    return jsonify(payload)
+
+
+@bp.get("/api/m/guided_audio/<package_id>/immersion")
+def guided_audio_immersion(package_id: str):
+    """Modo imersão: as frases em inglês da aula, na ordem, com os MP3 já publicados."""
+    pkg = _package_or_404("guided_audio", package_id)
+    payload = guided_audio.immersion_payload(
+        pkg,
+        lambda aid: url_for("core.media_audio", module="guided_audio", package_id=package_id, audio_id=aid),
+    )
     return jsonify(payload)
 
 

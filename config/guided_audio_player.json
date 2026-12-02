@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "_doc": "Tempos do player do Guided Audio (docs/modules/GUIDED_AUDIO.md, seção Player). Segundos a 1×; intervalos e pausas são multiplicados pelo controle 'Tempo para responder' (1×/2×/3×), exceto no modo imersão.",
+  "auto_pause": {
+    "factor": 2.0,
+    "extra_s": 2.0,
+    "min_s": 4.0,
+    "max_s": 20.0
+  },
+  "gaps": {
+    "between_english_s": 3.0,
+    "after_instruction_s": 1.5,
+    "after_answer_before_cue_s": 1.5,
+    "default_s": 1.0,
+    "between_tracks_s": 2.0
+  },
+  "immersion": {
+    "between_sentences_s": 3.0
+  },
+  "transcript": {
+    "_doc": "Silêncio medido nos MP3 do Kokoro (02/12/2026): ~130 ms no início e ~250 ms no fim. A revelação palavra por palavra é proporcional aos caracteres no trecho falado.",
+    "lead_in_ms": 120,
+    "tail_ms": 250,
+    "punctuation_weight": 2
+  }
+}

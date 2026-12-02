@@ -169,6 +169,31 @@ class Semantics:
                 tw = f"{bw}/tracks/{ti}"
                 self.nav(track["id"], tw)
                 self.track_events(track["events"], tw)
+        self.guided_audio_voices()
+
+    def guided_audio_voices(self) -> None:
+        """Frases-modelo e respostas EN usam `en_mix`; instruções e cues, o narrador fixo (GUIDED_AUDIO.md)."""
+        roles: dict[str, set[str]] = {}
+        for block in self.doc["blocks"]:
+            for track in block["tracks"]:
+                for ev in track["events"]:
+                    if ev["type"] == "play":
+                        roles.setdefault(ev["audio_id"], set()).add(ev["role"])
+        for aid, rs in roles.items():
+            entry = self.audio.get(aid)
+            if entry is None or entry["lang"] != "en-US":
+                continue
+            sentence = bool(rs & {"model", "answer"})
+            if sentence and entry["voice"] != "en_mix":
+                self.rep.warn(
+                    f"audio/{aid}: frase EN usada como {'/'.join(sorted(rs & {'model', 'answer'}))} com voz "
+                    f"{entry['voice']}; frases-modelo, respostas e diálogos usam en_mix"
+                )
+            elif not sentence and entry["voice"] == "en_mix":
+                self.rep.warn(
+                    f"audio/{aid}: en_mix usado só como {'/'.join(sorted(rs))}; instruções e cues usam o narrador "
+                    "(en_teacher/pt_teacher)"
+                )
 
     def track_events(self, events: list[dict], tw: str) -> None:
         rep = self.rep
@@ -458,6 +483,7 @@ def check_ready(doc: dict, pkg_dir: Path, cfg: dict, rep: Report) -> None:
     for aid in sorted(set(assets) - set(audio)):
         rep.error(f"audio_build.json: asset {aid!r} fora do mapa audio (índice órfão)")
     enc = cfg["encoding"]
+    voices = audio_index.resolve_voices(doc, cfg)
     for aid in sorted(audio):
         where = f"audio/{aid}.mp3"
         asset = assets.get(aid)
@@ -471,7 +497,7 @@ def check_ready(doc: dict, pkg_dir: Path, cfg: dict, rep: Report) -> None:
         if not path.is_file():
             rep.error(f"{where}: arquivo ausente")
             continue
-        if asset.get("input_sha256") != audio_index.input_sha256(audio[aid], cfg):
+        if asset.get("input_sha256") != audio_index.input_sha256(audio[aid], cfg, voices[aid]):
             rep.error(f"{where}: texto/voz/pron/modelo mudaram desde a síntese (input_sha256 diferente); regenerar")
         if asset.get("file_sha256") != audio_index.file_sha256(path):
             rep.error(f"{where}: file_sha256 não confere com o arquivo")
