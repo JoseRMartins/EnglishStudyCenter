@@ -1,7 +1,7 @@
 # STATUS
 
 ## Etapa atual
-Etapa 2 (áudio em lote) **concluída** em 02/12/2026 e aprovada pelo usuário. Depois dela, a pedido do usuário, a Home e o shell foram refeitos no padrão de `docs/DESIGN.md` (seção abaixo), **aguardando aprovação visual do usuário** pela captura de tela. Próximo passo: etapa 3 (Guided Audio), com piloto de um capítulo indicado pelo usuário, somente a pedido dele.
+Etapa 2 (áudio em lote) **concluída** em 02/12/2026 e aprovada pelo usuário. Depois dela, a pedido do usuário, a Home e o shell foram refeitos no padrão de `docs/DESIGN.md` (seção abaixo), **aprovados pelo usuário** pela captura de tela em 02/12/2026. Próximo passo: etapa 3 (Guided Audio), com piloto de um capítulo indicado pelo usuário, somente a pedido dele.
 
 ## Padrão visual — Home e shell (02/12/2026)
 
@@ -55,7 +55,7 @@ Pedido do usuário: aplicar `docs/DESIGN.md` à Home e ao shell; catálogo, paco
 | `.\.venv\Scripts\python.exe -m pytest -q` | **145 passed** em 223 s (127 anteriores + 18 de `tests/test_design.py`) |
 
 ### Pendências do padrão visual
-1. Usuário: aprovar a captura da Home.
+1. ~~Usuário: aprovar a captura da Home.~~ Aprovada pelo usuário em 02/12/2026.
 2. Contraste para decidir no `DESIGN.md` (não alterei o documento): texto branco sobre a cor forte fica abaixo de 4,5:1 em todas as cores (Céu 3,3; Lilás 3,8; Rosa 3,2; Manteiga 1,8), então o botão primário da seção 3.8 com texto branco não passa no WCAG AA, e na Manteiga nem o ícone branco do adesivo chega a 3:1. `--muted` (`#9A93AD`) dá 2,9:1 no branco; para texto secundário criei `--ink-soft` `#625B78` (6,4:1) e deixei `--muted` sem uso em texto. Nesta entrega nenhum texto branco ficou sobre cor forte.
 3. A mensagem da página 404 continua a padrão do Werkzeug, em inglês (já era assim; fora do escopo de "sem redesenho").
 
