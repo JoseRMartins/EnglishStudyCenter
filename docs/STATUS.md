@@ -1,7 +1,7 @@
 # STATUS
 
 ## Etapa atual
-Etapa 2 (áudio em lote) **implementada e testada** em 02/12/2026: critérios automáticos do ROADMAP cobertos (127 passed), doctor sem falhas, lote de teste EN/PT real gerado com retomada após interrupção. **Pendente do usuário:** ouvir `staging/guided_audio/teste-etapa2/review.html` e aprovar. Próximo passo depois da aprovação: etapa 3 (Guided Audio), somente a pedido do usuário.
+Etapa 2 (áudio em lote) **concluída** em 02/12/2026: critérios automáticos do ROADMAP cobertos (127 passed), doctor sem falhas, lote de teste EN/PT real gerado com retomada após interrupção e **aprovado pelo usuário por escuta** no `review.html`. Próximo passo: etapa 3 (Guided Audio), com piloto de um capítulo indicado pelo usuário, somente a pedido dele.
 
 ## Etapa 2 — Áudio em lote (02/12/2026)
 
@@ -55,7 +55,7 @@ Fonemas: `read_past` = `aɪ ɹˈɛd ðə nˈuːz jˈɛstɚdˌeɪ.` (1 troca de `
 | `.\.venv\Scripts\python.exe -m pytest -q` | **127 passed** em 223 s (9 etapa 0 + 97 etapa 1 + 21 etapa 2) |
 
 ### Pendências da etapa 2
-1. **Usuário:** abrir `staging\guided_audio\teste-etapa2\review.html` no navegador (duplo clique) e ouvir; dizer ao Claude os IDs com problema. É a aprovação sonora exigida antes de usar o lote em conteúdo real.
+1. ~~Usuário: ouvir `staging\guided_audio\teste-etapa2\review.html`.~~ Aprovado pelo usuário em 02/12/2026 (vozes, `pron` de `read`, instruções PT e as 8 vozes EN).
 2. Decisão registrada: `audio_batch` exige validação estrutural (não `--draft`), para o lote de teste rodar sem fonte real; o fluxo normal continua `validate --draft` → `audio_batch` → `validate --ready` → `publish`.
 
 ## Etapa 1 — Núcleo (02/12/2026)
