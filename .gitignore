@@ -3,13 +3,13 @@
 .tools/
 models/
 
-# Fontes e dados pessoais: nunca versionar automaticamente
-sources/
+# Conteúdo gerado e dados pessoais: nunca versionar automaticamente
+# (sources/ é versionado: repositório privado, decisão do usuário em 02/12/2026)
 content/
 staging/
 data/
 
-# Derivado das fontes (regenerável com tools.build_lexicon); fica fora do Git como sources/
+# Derivado das fontes (regenerável com tools.build_lexicon)
 derived/
 
 # Caches e temporários
