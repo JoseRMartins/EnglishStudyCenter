@@ -9,7 +9,9 @@ Professor particular que conduz uma aula apenas pelo som. Base: Catch Up Session
 1. Ler a lição integralmente; identificar verbos, palavras, expressões, gramática e contextos realmente presentes. Não inventar conteúdo atribuído ao livro.
 2. Selecionar blocos relevantes: introdução/metas faladas; verbos; vocabulário; expressões; gramática; situações reais; recuperação final. Em cada bloco aplicável: ouvir modelo → repetir (até duas vezes) → recuperação PT→EN → substituição/transformação → resposta correta. Intercalar apresentação e prática. Se for lição de revisão, iniciar por recuperação, depois modelos e drills.
 3. Narrador: `en_teacher` (`am_michael`) e `pt_teacher` (`pm_alex`) nas instruções e nos cues. Frases-modelo, respostas e falas de diálogo em inglês usam `en_mix` (vozes em blocos irregulares, `docs/AUDIO.md`). Instruções fixas repetidas ("Listen and repeat", "Agora, diga em inglês", "Mais uma vez") usam IDs e textos idênticos em todas as aulas, para o cache gerar uma vez e o usuário aprovar uma vez; escrever números e siglas por extenso nos textos PT. Redigir instruções faladas naturais (PT-BR ou EN adequado ao nível), exemplos próprios e respostas-modelo. Pistas não devem revelar a resposta. Ex.: frase-base, pista nova, pausa, modelo. Incluir transformações afirmativa/negativa/interrogativa somente quando pertinentes. Diálogos de duas vozes opcionais; role-play autoguiado com pausas.
-4. Estruturar `blocks/tracks/events`, gerar todos os clips em lote e validar. Quantidade proporcional à densidade da lição; não forçar categorias ausentes nem um número fixo. Produzir aula independente, sem depender do Interactive Practice.
+4. **Um item por clipe.** Formas que o aluno deve repetir separadamente (verbo e passado como `eat, ate`; `remember, remembered`; pares e listas de palavras) viram clipes separados, um por forma, com o intervalo de 3 s do player entre eles. Nunca separar itens a repetir por vírgula dentro do mesmo clipe: o TTS lê tudo de uma vez, sem a pausa. O validador acusa clipe `model`/`answer` com vírgula entre formas de uma mesma palavra.
+5. **Significado em PT:** todo clipe `model` e `answer` em inglês leva `gloss` com o significado em português ("Como ele é?"), usado no rótulo da faixa e abaixo da frase.
+6. Estruturar `blocks/tracks/events`, gerar todos os clips em lote e validar. Quantidade proporcional à densidade da lição; não forçar categorias ausentes nem um número fixo. Produzir aula independente, sem depender do Interactive Practice.
 
 ## Player
 
@@ -22,6 +24,10 @@ Visual: `docs/DESIGN.md` (tela de estudo com cartão único centralizado, estado
 - Controles: iniciar por clique; autoplay de eventos; anterior/próxima faixa; repetir faixa; pular pausa; pausar/retomar; velocidade 0,75×/1×/1,25×; tempo para responder 1×/2×/3×; atalhos de teclado.
 - Máquina de estados: idle/playing/waiting/gap/paused/done/error; um único áudio e um único timer ativos. Cancelar handlers e timer ao navegar; pausa congela o tempo restante; retomar restaura; erro de mídia para o fluxo e permite tentar de novo. Auto avanço só no término real do áudio, da pausa ou do intervalo. Sem sobreposição de som.
 - Progresso salvo por faixa no SQLite; reabrir retoma da última faixa, com "Recomeçar". Status é exposição concluída, não domínio da fala.
+
+## Rótulo da faixa (player, canto esquerdo)
+
+Formato: **ação em vermelho negrito** (`--acao`, DESIGN 2.6) + significado em PT do item que está tocando, entre aspas. Ex.: **Ouça e repita:** "Como ele é?". Na linha de baixo, "Faixa 9 de 21 · Bloco 4 de 9". A ação vem do campo `action` da faixa (ou, se ausente, do texto antes de ":" no título da faixa); o significado vem do `gloss` do clipe atual. Sem `gloss`, mostrar o assunto da faixa.
 
 ## Modo imersão
 

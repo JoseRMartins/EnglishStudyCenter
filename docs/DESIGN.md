@@ -66,7 +66,15 @@ A cor identifica o módulo em todas as telas dele: cartão da home, cabeçalho d
 | Flashcards | Rosa | Repetição rápida |
 | Grammar Lab | Manteiga | Estrutura, regra |
 
-**Menta e Pêssego ficam reservadas** para retorno de resposta (certo = menta, errado = pêssego) e para avisos, para nunca confundir cor de módulo com resultado.
+**Menta e Pêssego ficam reservadas** e nunca são cor de módulo: menta = **concluído e certo** (blocos feitos, contador de feitas, resposta correta); pêssego = erro e aviso.
+
+### 2.6 Cor de ação (o que fazer agora)
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--acao` | `#D63B3B` (vermelho) | Só o verbo da tarefa atual, em negrito: "Ouça e repita:", "Diga em inglês:", "Transforme:". Nada mais usa esse vermelho. |
+
+Pedido do usuário (02/12/2026): a instrução precisa saltar aos olhos. O vermelho não colide com erro, porque erro é pêssego (laranja).
 
 ### 2.5 Regras de contraste
 
@@ -116,8 +124,17 @@ Cartão apertável não clicável, fundo pastel. Primeira linha: emoji + nome, 1
 ### 3.6 Bloco literal
 Frase-modelo, fonemas, texto para copiar. Fundo `--bg-soft`, borda esquerda de 4 px na cor forte do módulo, raio 10 px, Roboto Mono 15 px. Texto sempre selecionável, nunca imagem.
 
-### 3.7 Progresso segmentado e celebrações
-Toda sessão de estudo (aula, exercícios, cartões) mostra progresso por **barra segmentada**: um segmento por item (faixa, exercício, cartão), agrupados por bloco com um pequeno espaço entre grupos. Concluído = cor forte do módulo; atual = pulsando suave; restante = `--line`. Texto ao lado: "8 de 21 faixas · faltam 13". Clicar num segmento leva ao item; passar o mouse mostra o título.
+### 3.7 Progresso, contadores e celebrações
+Sessões divididas em blocos (aulas do Guided Audio) usam o **mapa de blocos** do padrão 11A-4 (seção 4.1): um nó por bloco ligado por uma linha. Bloco concluído = nó menta com ✓ e linha menta até ele; bloco atual = nó branco com borda e halo na cor do módulo, nome em negrito; blocos futuros = nó branco numerado, borda `--line`. Dentro do bloco atual, pontinhos de faixa ("faixa 1 de 3 do bloco"). Sessões sem blocos usam a barra segmentada: um segmento por item, concluído em menta, atual pulsando, restante `--line`.
+
+**Contadores em pílula:** "✓ 8 feitas" (menta), "⏱ faltam 13" (manteiga) e "de 21 faixas" em texto secundário.
+
+**Animação em toda barra e todo número de progresso:**
+- Números (feitas, faltam, faixa X de Y, porcentagens) contam até o valor novo em 400–600 ms, com um pequeno pulo de escala (1 → 1,15 → 1) ao mudar.
+- Barras e linhas crescem com transição de largura de 500 ms, `ease-out`.
+- Nó que vira concluído: troca de cor com "pop" (0,8 → 1,15 → 1) e o ✓ se desenhando.
+- Halo do nó atual e pontinho da faixa atual pulsam devagar.
+- Ao carregar a página, as barras partem de zero até o valor salvo, uma vez só.
 
 Celebrações no estilo de jogo, curtas (menos de 1 s) e sem bloquear o áudio nem a interação:
 - **Item concluído:** o segmento enche com um pequeno salto, um adesivo ✓ aparece e some, e uma explosão curta de estrelas ou confete sai do segmento.
@@ -155,6 +172,17 @@ Toda página usa `base.html` com três regiões:
 **Telas de estudo** (aula, exercício, cartão): um único cartão principal, centralizado (largura máxima ~760 px), com o conteúdo centralizado dentro dele: contexto (bloco), título do item, estado (3.9), texto, controles e progresso (3.7). Sem painéis laterais de objetivos ou roteiro: a navegação é pela barra segmentada.
 
 Barra lateral e cabeçalho ficam fixos ao rolar. Uso só no PC: projetar para 1280–1920 px de largura; abaixo de 900 px os cartões viram uma coluna.
+
+### 4.1 Padrão de tela de estudo "11A-4" (aprovado pelo usuário em 02/12/2026)
+
+Referência visual: `docs/mockups/guided-audio-11A4.png`. Estrutura, de cima para baixo:
+
+1. **Cabeçalho da aula:** adesivo do módulo, título e linha de dados (lições, faixas, duração). À direita, o **interruptor de modo**: cápsula branca apertável com duas opções; a ativa preenchida na cor do módulo com texto branco e ícone, a inativa em texto secundário.
+2. **Cartão "Blocos da aula":** rótulo, contadores em pílula à direita (3.7) e o mapa de blocos.
+3. **Palco** (sem cartão, fundo da página): pontinhos de faixa do bloco, pílula de estado (3.9), frase grande centralizada com transcrição sincronizada e o significado em PT menor abaixo, quando houver.
+4. **Player fixo embaixo** (cartão apertável de largura total): à esquerda, adesivo na cor do estado + rótulo da faixa (ver GUIDED_AUDIO.md, "Rótulo da faixa") + "Faixa 9 de 21 · Bloco 4 de 9"; no centro, anterior, **pausar/tocar grande na cor do módulo**, próxima e repetir (borda menta); à direita, Velocidade (chips na cor do módulo), Resposta (chips manteiga) e a caixa Texto.
+
+O mesmo esqueleto vale para as telas de estudo dos outros módulos, trocando o conteúdo do palco.
 
 ## 5. Imagens
 
