@@ -18,6 +18,7 @@
   },
   "read_past": {
    "text": "I read the news yesterday.",
+   "gloss": "Eu li as notícias ontem.",
    "lang": "en-US",
    "voice": "en_teacher",
    "pron": {
@@ -26,6 +27,7 @@
   },
   "read_present": {
    "text": "I read the news every morning.",
+   "gloss": "Eu leio as notícias toda manhã.",
    "lang": "en-US",
    "voice": "en_teacher"
   },
@@ -41,6 +43,7 @@
   },
   "read_answer": {
    "text": "I read the news yesterday.",
+   "gloss": "Eu li as notícias ontem.",
    "lang": "en-US",
    "voice": "en_teacher",
    "pron": {
@@ -54,36 +57,43 @@
   },
   "any_help": {
    "text": "Can you help me, please?",
+   "gloss": "Você pode me ajudar, por favor?",
    "lang": "en-US",
    "voice": "en_any"
   },
   "any_friends": {
    "text": "We visited our friends last Sunday.",
+   "gloss": "Nós visitamos nossos amigos no domingo passado.",
    "lang": "en-US",
    "voice": "en_any"
   },
   "any_chairs": {
    "text": "There are two chairs next to the desk.",
+   "gloss": "Há duas cadeiras ao lado da mesa.",
    "lang": "en-US",
    "voice": "en_any"
   },
   "any_clean": {
    "text": "I always clean up my desk after work.",
+   "gloss": "Eu sempre arrumo minha mesa depois do trabalho.",
    "lang": "en-US",
    "voice": "en_any"
   },
   "any_brother": {
    "text": "I visited my brother last week.",
+   "gloss": "Eu visitei meu irmão na semana passada.",
    "lang": "en-US",
    "voice": "en_any"
   },
   "any_week": {
    "text": "I visited our friends last week.",
+   "gloss": "Eu visitei nossos amigos na semana passada.",
    "lang": "en-US",
    "voice": "en_any"
   },
   "fenrir_hi": {
    "text": "Hi! My name is Tom. Nice to meet you.",
+   "gloss": "Oi! Meu nome é Tom. Prazer em conhecer você.",
    "lang": "en-US",
    "voice": "am_fenrir"
   }

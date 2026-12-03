@@ -1,4 +1,4 @@
-/* Guided Audio — player de eventos (docs/modules/GUIDED_AUDIO.md, docs/DESIGN.md 3.7, 3.9 e 4).
+/* Guided Audio — player de eventos (docs/modules/GUIDED_AUDIO.md, docs/DESIGN.md 3.7, 3.9 e 4.1).
  *
  * Máquina de estados: idle → playing → (gap | waiting) → … → done, com paused e error.
  *   playing  clipe tocando (🎧 Ouça ou ✅ Confira, conforme o evento)
@@ -9,9 +9,14 @@
  * sobreposição de som nem avanço fantasma. Auto avanço só no término real do
  * áudio, da pausa ou do intervalo.
  *
- * Dois modos no mesmo cartão: "lesson" (faixas da aula) e "immersion" (as
- * frases em inglês da aula, sem português nem pausas, 3 s entre frases).
- * Tempos, estados e palavras já chegam resolvidos pelo servidor.
+ * Dois modos na mesma tela 11A-4: "lesson" (faixas da aula) e "immersion"
+ * (as frases em inglês da aula, sem português nem pausas, 3 s entre frases).
+ * Tempos, estados, palavras e significados já chegam resolvidos pelo servidor.
+ *
+ * Progresso (3.7): mapa de blocos (concluído em menta, atual com halo),
+ * pontinhos das faixas do bloco e contadores em pílula. Números contam até o
+ * valor novo com um pulo de escala; barras crescem por transição de largura;
+ * com prefers-reduced-motion, tudo vai direto ao valor, só troca de cor.
  */
 (() => {
   'use strict';
@@ -24,17 +29,22 @@
 
   const $ = (id) => document.getElementById(id);
   const el = {
-    body: $('ga-body'), block: $('ga-block'), title: $('ga-title'),
+    body: $('ga-body'),
     modeLesson: $('ga-mode-lesson'), modeImm: $('ga-mode-immersion'),
+    countDone: $('ga-count-done'), countDoneWord: $('ga-count-done-word'), countLeft: $('ga-count-left'), countTotal: $('ga-count-total'), countUnit: $('ga-count-unit'),
+    mapWrap: $('ga-map-wrap'), map: $('ga-map'), mapFill: $('ga-map-fill'),
+    dotsRow: $('ga-dots-row'), dots: $('ga-dots'), dotsUnit: $('ga-dots-unit'), dotPos: $('ga-dot-pos'), dotTotal: $('ga-dot-total'),
     state: $('ga-state'), stateIcon: $('ga-state-icon'), stateText: $('ga-state-text'), stateSec: $('ga-state-seconds'),
     countdown: $('ga-countdown'), countdownFill: $('ga-countdown-fill'),
-    transcript: $('ga-transcript'), lang: $('ga-lang'), text: $('ga-text'), transcriptOff: $('ga-transcript-off'),
+    transcript: $('ga-transcript'), lang: $('ga-lang'), text: $('ga-text'), gloss: $('ga-gloss'), transcriptOff: $('ga-transcript-off'),
     start: $('ga-start'), begin: $('ga-begin'), restart: $('ga-restart'),
-    controls: $('ga-controls'), prev: $('ga-prev'), toggle: $('ga-toggle'), next: $('ga-next'),
+    prev: $('ga-prev'), toggle: $('ga-toggle'), toggleIcon: $('ga-toggle-icon'), next: $('ga-next'),
     repeat: $('ga-repeat'), skip: $('ga-skip'),
     error: $('ga-error'), errorText: $('ga-error-text'), retry: $('ga-retry'),
     multGroup: $('ga-mult-group'), transcriptToggle: $('ga-transcript-toggle'),
-    segs: $('ga-segs'), segLabel: $('ga-seg-label'), blockDone: $('ga-block-done'),
+    barSticker: $('ga-bar-sticker'), barGlyph: $('ga-bar-glyph'), action: $('ga-action'), meaning: $('ga-meaning'),
+    whereUnit: $('ga-where-unit'), pos: $('ga-pos'), total: $('ga-total'), bpos: $('ga-bpos'), btotal: $('ga-btotal'),
+    blockDone: $('ga-block-done'),
     victory: $('ga-victory'), victoryTitle: $('ga-victory-title'), victoryStats: $('ga-victory-stats'),
     confetti: $('ga-confetti'), again: $('ga-again'),
   };
@@ -50,6 +60,9 @@
   const TONES = {
     idle: '▶', listen: '🎧', turn: '🗣️', check: '✅', error: '✗', paused: '⏸', next: '⏭',
   };
+  // Adesivo do player na cor do estado; em Ouça e no início, o ícone de fones.
+  const STICKER_GLYPH = { turn: '🗣', check: '✓', error: '✗', paused: '❚❚', next: '»' };
+  const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const blockIndexOf = (items) => {
     const order = [];
@@ -58,6 +71,17 @@
       if (k < 0) { order.push(it.block_id); k = order.length - 1; }
       return k;
     });
+  };
+
+  // Blocos da sessão, na ordem: título, primeiro item e quantos itens.
+  const blockList = (items, blocks) => {
+    const out = [];
+    items.forEach((it, i) => {
+      const b = blocks[i];
+      if (!out[b]) out[b] = { id: it.block_id, title: it.block_title, first: i, count: 0 };
+      out[b].count += 1;
+    });
+    return out;
   };
 
   const sessions = {
@@ -80,6 +104,7 @@
     },
   };
   sessions.lesson.blocks = blockIndexOf(cfg.tracks);
+  sessions.lesson.blockList = blockList(cfg.tracks, sessions.lesson.blocks);
   for (let i = 0; i < sessions.immersion.index; i += 1) sessions.immersion.done.add(i);
 
   const S = {
@@ -96,6 +121,7 @@
     prefs: loadPrefs(),
     cache: new Map(),
     tone: 'idle',
+    mapDone: null,       // blocos já concluídos no último desenho do mapa (para o "pop")
   };
   const cur = () => sessions[S.mode];
 
@@ -170,6 +196,7 @@
     imm.items = data.items;
     imm.gapS = data.gap_s;
     imm.blocks = blockIndexOf(data.items);
+    imm.blockList = blockList(data.items, imm.blocks);
     if (imm.index >= imm.items.length) { imm.index = 0; imm.done.clear(); }
   }
 
@@ -207,94 +234,241 @@
     el.stateSec.hidden = tone !== 'turn';
     el.countdown.hidden = tone !== 'turn';
     el.transcript.dataset.tone = tone;
+    el.lang.dataset.tone = tone;
+    el.barSticker.dataset.tone = tone;
+    el.barGlyph.textContent = STICKER_GLYPH[tone] || '';
   }
 
-  function renderHeader() {
+  // ---------------------------------------------------------------- números e barras animados (DESIGN 3.7)
+
+  const numAnims = new WeakMap();
+  const COUNT_MS = 500;
+  const COUNT_STEP_MS = 25;
+
+  // Conta do valor mostrado até `to` em ~500 ms, com um pulo de escala; sem movimento, vai direto.
+  // Passos por setTimeout (e não requestAnimationFrame), para o número chegar ao valor final
+  // mesmo com a aba em segundo plano.
+  function setNumber(node, to) {
+    const from = Number(node.dataset.value);
+    if (from === to && numAnims.has(node)) return; // já está contando até este valor
+    node.dataset.value = String(to);
+    const old = numAnims.get(node);
+    if (old) { clearTimeout(old); numAnims.delete(node); }
+    if (!Number.isFinite(from) || from === to || reduceMotion.matches) {
+      node.textContent = String(to);
+      return;
+    }
+    node.classList.remove('bump');
+    void node.offsetWidth; // reinicia o pulo
+    node.classList.add('bump');
+    const t0 = performance.now();
+    const step = () => {
+      const k = Math.min(1, (performance.now() - t0) / COUNT_MS);
+      const eased = 1 - (1 - k) ** 3;
+      node.textContent = String(Math.round(from + (to - from) * eased));
+      if (k < 1) numAnims.set(node, setTimeout(step, COUNT_STEP_MS));
+      else numAnims.delete(node);
+    };
+    step();
+  }
+
+  // ---------------------------------------------------------------- UI: rótulo da faixa e posição
+
+  function renderLabel(ev) {
+    const item = cur().items[cur().index];
+    const meaning = ev && ev.gloss ? `“${ev.gloss}”` : item.subject;
+    el.action.textContent = meaning ? `${item.action}:` : item.action;
+    el.meaning.textContent = meaning || '';
+  }
+
+  function renderWhere() {
     const s = cur();
-    const item = s.items[s.index];
-    const nBlocks = new Set(s.items.map((t) => t.block_id)).size;
-    el.block.textContent = `Bloco ${s.blocks[s.index] + 1} de ${nBlocks} · ${item.block_title}`;
-    el.title.textContent = S.mode === 'immersion' ? `Frase ${s.index + 1} de ${s.items.length}` : item.title;
+    const imm = S.mode === 'immersion';
+    el.whereUnit.textContent = imm ? 'Frase' : 'Faixa';
+    setNumber(el.pos, s.index + 1);
+    setNumber(el.total, s.items.length);
+    setNumber(el.bpos, s.blocks[s.index] + 1);
+    setNumber(el.btotal, s.blockList.length);
   }
 
   function renderControls() {
     const s = cur();
     const st = S.state;
     const pauseLike = st === 'waiting' || (st === 'paused' && S.pausedFrom === 'waiting');
-    el.skip.disabled = !(pauseLike && S.timer && S.timer.kind === 'pause');
+    const imm = S.mode === 'immersion';
+    el.skip.hidden = imm || !(pauseLike && S.timer && S.timer.kind === 'pause');
     el.prev.disabled = s.index === 0;
     el.next.disabled = s.index >= s.items.length - 1;
-    if (st === 'paused') el.toggle.textContent = '▶ Continuar';
-    else el.toggle.textContent = '❚❚ Pausar';
-    el.toggle.disabled = st === 'error' || st === 'done';
-    const imm = S.mode === 'immersion';
-    el.repeat.textContent = imm ? '↻ Repetir frase' : '↻ Repetir faixa';
-    el.skip.hidden = imm;
+    const showPlay = !S.started || st === 'paused' || st === 'done' || st === 'error';
+    el.toggleIcon.className = `tp ${showPlay ? 'tp-play' : 'tp-pause'}`;
+    let label = 'Pausar';
+    if (!S.started) label = imm ? 'Começar a imersão' : 'Começar a aula';
+    else if (st === 'paused') label = 'Continuar';
+    el.toggle.setAttribute('aria-label', label);
+    el.toggle.disabled = S.started && (st === 'error' || st === 'done');
+    el.repeat.setAttribute('aria-label', imm ? 'Repetir frase' : 'Repetir faixa');
+    el.prev.setAttribute('aria-label', imm ? 'Frase anterior' : 'Faixa anterior');
+    el.next.setAttribute('aria-label', imm ? 'Próxima frase' : 'Próxima faixa');
     el.multGroup.hidden = imm;
     el.modeLesson.setAttribute('aria-pressed', String(!imm));
     el.modeImm.setAttribute('aria-pressed', String(imm));
     root.dataset.mode = S.mode;
   }
 
-  // ---------------------------------------------------------------- UI: progresso segmentado (DESIGN 3.7)
+  // ---------------------------------------------------------------- UI: mapa de blocos, pontinhos e contadores (DESIGN 3.7)
 
-  function buildSegments() {
-    const s = cur();
-    el.segs.replaceChildren();
-    el.segs.setAttribute('aria-label', S.mode === 'immersion' ? 'Frases da imersão' : 'Faixas da aula');
-    let group = null;
-    let lastBlock = -1;
-    s.items.forEach((item, i) => {
-      if (s.blocks[i] !== lastBlock) {
-        group = document.createElement('div');
-        group.className = 'seg-group';
-        group.dataset.block = String(s.blocks[i]);
-        el.segs.appendChild(group);
-        lastBlock = s.blocks[i];
-      }
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'seg';
-      b.dataset.index = String(i);
-      const imm = S.mode === 'immersion';
-      b.title = imm ? item.title : `${i + 1}. ${item.title}`;
-      b.setAttribute('aria-label', imm ? item.title : `Faixa ${i + 1}: ${item.title}`);
-      b.addEventListener('click', () => go(i));
-      group.appendChild(b);
-    });
-    renderSegments();
+  function blockIsDone(s, b) {
+    const blk = s.blockList[b];
+    for (let k = blk.first; k < blk.first + blk.count; k += 1) if (!s.done.has(k)) return false;
+    return true;
   }
 
-  function renderSegments() {
+  function checkMark() {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'node-check');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function buildMap() {
     const s = cur();
-    const segs = el.segs.querySelectorAll('.seg');
-    segs.forEach((b, i) => {
-      b.classList.toggle('is-done', s.done.has(i));
-      const isCur = i === s.index && S.started && S.state !== 'done';
-      b.classList.toggle('is-current', isCur);
-      if (isCur) b.setAttribute('aria-current', 'step');
-      else b.removeAttribute('aria-current');
+    el.map.replaceChildren();
+    el.mapWrap.style.setProperty('--n', String(s.blockList.length));
+    s.blockList.forEach((blk, b) => {
+      const li = document.createElement('li');
+      li.className = 'map-item';
+      li.dataset.block = String(b);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'map-node';
+      btn.title = blk.title;
+      const dot = document.createElement('span');
+      dot.className = 'node-dot';
+      const num = document.createElement('span');
+      num.className = 'node-num';
+      num.textContent = String(b + 1);
+      dot.append(num, checkMark());
+      btn.appendChild(dot);
+      btn.addEventListener('click', () => {
+        const ss = cur();
+        const bk = ss.blockList[b];
+        let i = bk.first;
+        while (i < bk.first + bk.count - 1 && ss.done.has(i)) i += 1;
+        go(i);
+      });
+      const name = document.createElement('span');
+      name.className = 'map-name';
+      name.textContent = blk.title;
+      name.setAttribute('aria-hidden', 'true');
+      li.append(btn, name);
+      el.map.appendChild(li);
     });
+    S.mapDone = null;
+    el.mapFill.style.width = '0%';
+  }
+
+  function renderMap() {
+    const s = cur();
+    const n = s.blockList.length;
+    const current = s.blocks[s.index];
+    const doneNow = new Set();
+    let lead = 0;
+    s.blockList.forEach((_b, b) => { if (blockIsDone(s, b)) doneNow.add(b); });
+    while (lead < n && doneNow.has(lead)) lead += 1;
+    el.map.querySelectorAll('.map-item').forEach((li, b) => {
+      const isDone = doneNow.has(b);
+      const isCur = b === current;
+      li.classList.toggle('is-done', isDone);
+      li.classList.toggle('is-current', isCur);
+      const btn = li.firstChild;
+      const state = isDone ? 'concluído' : (isCur ? 'atual' : 'a fazer');
+      btn.setAttribute('aria-label', `Bloco ${b + 1} de ${n}: ${s.blockList[b].title} (${state})`);
+      if (isCur) btn.setAttribute('aria-current', 'step');
+      else btn.removeAttribute('aria-current');
+      if (S.mapDone && isDone && !S.mapDone.has(b)) {
+        li.classList.remove('pop');
+        void li.offsetWidth;
+        li.classList.add('pop');
+      }
+    });
+    S.mapDone = doneNow;
+    // A linha menta vai do primeiro nó até o último bloco concluído em sequência e entra no nó atual.
+    let fillTo = lead - 1 + (lead < n && current === lead ? 1 : 0);
+    fillTo = Math.max(0, Math.min(n - 1, fillTo));
+    el.mapFill.style.width = n > 1 ? `${(100 * fillTo) / (n - 1)}%` : '0%';
+  }
+
+  function renderDots() {
+    const s = cur();
+    const b = s.blocks[s.index];
+    const blk = s.blockList[b];
+    const imm = S.mode === 'immersion';
+    if (el.dots.dataset.key !== `${S.mode}:${b}`) {
+      el.dots.dataset.key = `${S.mode}:${b}`;
+      el.dots.replaceChildren();
+      for (let k = 0; k < blk.count; k += 1) {
+        const i = blk.first + k;
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'track-dot';
+        d.dataset.index = String(i);
+        const title = imm ? s.items[i].title : `Faixa ${i + 1}: ${s.items[i].title}`;
+        d.title = title;
+        d.setAttribute('aria-label', title);
+        d.addEventListener('click', () => go(i));
+        el.dots.appendChild(d);
+      }
+      el.dots.setAttribute('aria-label', imm ? 'Frases do bloco' : 'Faixas do bloco');
+    }
+    el.dots.querySelectorAll('.track-dot').forEach((d) => {
+      const i = Number(d.dataset.index);
+      d.classList.toggle('is-done', s.done.has(i));
+      const isCur = i === s.index;
+      d.classList.toggle('is-current', isCur);
+      if (isCur) d.setAttribute('aria-current', 'step');
+      else d.removeAttribute('aria-current');
+    });
+    el.dotsUnit.textContent = imm ? 'frase' : 'faixa';
+    setNumber(el.dotPos, s.index - blk.first + 1);
+    setNumber(el.dotTotal, blk.count);
+  }
+
+  function renderCounters() {
+    const s = cur();
     const n = s.items.length;
     const k = s.done.size;
-    const [one, many] = s.unit;
-    el.segLabel.textContent = `${k} de ${n} ${n === 1 ? one : many} · faltam ${n - k}`;
+    setNumber(el.countDone, k);
+    el.countDoneWord.textContent = k === 1 ? 'feita' : 'feitas';
+    setNumber(el.countLeft, n - k);
+    setNumber(el.countTotal, n);
+    el.countUnit.textContent = n === 1 ? s.unit[0] : s.unit[1];
   }
 
-  function segAt(i) {
-    return el.segs.querySelector(`.seg[data-index="${i}"]`);
+  function renderProgress() {
+    renderMap();
+    renderDots();
+    renderCounters();
+    renderWhere();
+  }
+
+  function dotAt(i) {
+    return el.dots.querySelector(`.track-dot[data-index="${i}"]`);
   }
 
   // ---------------------------------------------------------------- celebrações (DESIGN 3.7)
 
   function celebrateItem(i) {
-    const seg = segAt(i);
+    const seg = dotAt(i);
     if (!seg) return;
     seg.classList.remove('pop');
     void seg.offsetWidth; // reinicia a animação
     seg.classList.add('pop');
     if (reduceMotion.matches) return;
-    const host = el.segs.parentElement;
+    const host = el.dotsRow;
     const hostBox = host.getBoundingClientRect();
     const box = seg.getBoundingClientRect();
     const fx = document.createElement('div');
@@ -375,7 +549,10 @@
     currentEvent = null;
     words = [];
     el.text.replaceChildren();
+    el.gloss.textContent = '';
+    el.gloss.hidden = true;
     el.transcript.hidden = true;
+    el.lang.hidden = true;
     el.transcriptOff.hidden = S.prefs.transcript || !S.started;
   }
 
@@ -384,8 +561,9 @@
     words = [];
     el.text.replaceChildren();
     el.transcriptOff.hidden = S.prefs.transcript;
-    if (!S.prefs.transcript) { el.transcript.hidden = true; return; }
+    if (!S.prefs.transcript) { el.transcript.hidden = true; el.lang.hidden = true; return; }
     const en = ev.lang === 'en-US';
+    el.lang.hidden = false;
     el.lang.textContent = en ? 'EN' : 'PT';
     el.lang.dataset.lang = en ? 'en' : 'pt';
     el.text.lang = ev.lang;
@@ -398,6 +576,9 @@
       el.text.appendChild(span);
       words.push({ el: span, s: w.s });
     });
+    // Significado em PT abaixo da frase em inglês (campo gloss), quando houver.
+    el.gloss.textContent = en && ev.gloss ? ev.gloss : '';
+    el.gloss.hidden = !(en && ev.gloss);
     el.transcript.hidden = false;
   }
 
@@ -478,8 +659,8 @@
     S.eventIndex = 0;
     const gen = S.gen;
     setState('playing');
-    renderHeader();
-    renderSegments();
+    renderProgress();
+    renderLabel(null);
     renderControls();
     clearTranscript();
     setBadge('idle', 'Carregando…');
@@ -523,6 +704,7 @@
     if (ev.type === 'play') {
       setState('playing');
       setBadge(...listenBadge(ev));
+      renderLabel(ev);
       showTranscript(ev);
       playClip(ev);
     } else {
@@ -557,7 +739,7 @@
     const s = cur();
     const i = s.index;
     s.done.add(i);
-    renderSegments();
+    renderProgress();
     celebrateItem(i);
     maybeCelebrateBlock(i);
     if (s.done.size >= s.items.length || i >= s.items.length - 1) {
@@ -574,7 +756,7 @@
   function finish() {
     const s = cur();
     setState('done');
-    renderSegments();
+    renderProgress();
     renderControls();
     showVictory(s.done.size, s.items.length, s.studyMs);
     // A próxima visita começa do início; a vitória já mostrou o que foi feito agora.
@@ -684,7 +866,6 @@
   function begin(i) {
     S.started = true;
     el.start.hidden = true;
-    el.controls.hidden = false;
     startItem(i);
   }
 
@@ -720,8 +901,8 @@
       }
     }
     el.blockDone.hidden = true;
-    buildSegments();
-    renderHeader();
+    buildMap();
+    renderProgress();
     begin(cur().index);
   }
 
@@ -729,7 +910,7 @@
 
   el.begin.addEventListener('click', () => begin(cur().index));
   el.restart.addEventListener('click', restart);
-  el.toggle.addEventListener('click', toggle);
+  el.toggle.addEventListener('click', () => { if (!S.started) begin(cur().index); else toggle(); });
   el.prev.addEventListener('click', () => { if (cur().index > 0) startItem(cur().index - 1); });
   el.next.addEventListener('click', () => { if (cur().index < cur().items.length - 1) startItem(cur().index + 1); });
   el.repeat.addEventListener('click', () => startItem(cur().index));
@@ -769,7 +950,7 @@
     const k = e.key.toLowerCase();
     if (k === 't') { el.transcriptToggle.click(); return; }
     if (k === 'i' && !el.modeImm.disabled) { setMode(S.mode === 'immersion' ? 'lesson' : 'immersion'); return; }
-    if (el.controls.hidden || !el.victory.hidden) return;
+    if (!S.started || !el.victory.hidden) return;
     if (k === 'k' || (k === ' ' && !onControl)) { e.preventDefault(); toggle(); }
     else if (k === 'n') el.next.click();
     else if (k === 'p') el.prev.click();
@@ -790,8 +971,12 @@
   });
 
   applyPrefsToUI();
-  buildSegments();
-  renderHeader();
+  buildMap();
+  // Ao abrir a página, contadores e linha do mapa partem de zero até o valor salvo (uma vez só).
+  // setTimeout, e não requestAnimationFrame, para valer também com a aba em segundo plano.
+  setTimeout(renderProgress, 60);
+  renderDots();
+  renderLabel(null);
   renderControls();
   setBadge('idle', el.stateText.textContent);
 })();

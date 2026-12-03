@@ -9,6 +9,7 @@ check/reveal/rate chegam com os motores dos outros módulos (etapas 4–6).
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from flask import Blueprint, abort, current_app, jsonify, render_template, request, send_file, url_for
@@ -24,6 +25,7 @@ from app.security import MEDIA_CSP
 bp = Blueprint("core", __name__)
 
 MAX_POSITION_BYTES = 4096
+LESSONS_IN_TITLE = re.compile(r"^(.*?)\s*\((Lições? [^()]+)\)\s*$")
 
 
 def content_root() -> Path:
@@ -129,8 +131,11 @@ def _guided_audio_page(info, pkg: catalog.Package):
         "progress_url": url_for("core.save_progress", module="guided_audio", package_id=pkg.id),
         "catalog_url": url_for("core.module_catalog", module="guided_audio"),
     }
+    head = LESSONS_IN_TITLE.match(pkg.content["title"])
     return render_template(
         "guided_audio/lesson.html",
+        lesson_title=head.group(1) if head else pkg.content["title"],
+        lesson_range=head.group(2) if head else None,
         module=info,
         pkg=pkg,
         c=pkg.content,

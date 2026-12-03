@@ -14,7 +14,9 @@ config/guided_audio_player.json):
 - estado visual de cada clipe (`state`): `check` (✅ Confira) para `answer` e
   para o modelo que vem logo depois de uma pausa; `listen` (🎧 Ouça) no resto;
 - palavras com o início estimado (`words`), proporcional aos caracteres, para
-  a transcrição sincronizada.
+  a transcrição sincronizada;
+- significado em PT do clipe (`gloss`) e, por faixa, a ação e o assunto do
+  rótulo do player (seção "Rótulo da faixa").
 
 O multiplicador do aluno (1×/2×/3×) e a velocidade do áudio ficam no
 navegador e não se misturam. Nada aqui importa o motor de voz.
@@ -95,15 +97,36 @@ def word_starts(text: str) -> list[dict]:
     return out
 
 
+def track_label(track: dict) -> tuple[str, str]:
+    """Ação (verbo da tarefa, em vermelho no player) e assunto da faixa.
+
+    Usa o campo `action` da faixa, se existir; senão, o texto antes de ":" no
+    título ("Ouça e repita: o cabelo" → "Ouça e repita", "o cabelo"). Título
+    sem ":" vira só ação ("Passe para a negativa").
+    """
+    title = track["title"].strip()
+    action = (track.get("action") or "").strip().rstrip(":").strip()
+    head, sep, tail = title.partition(":")
+    if action:
+        subject = tail.strip() if sep and head.strip() == action else ("" if title == action else title)
+        return action, subject
+    if sep and head.strip() and tail.strip():
+        return head.strip(), tail.strip()
+    return title.rstrip(":").strip(), ""
+
+
 def outline(content: dict) -> list[dict]:
     """Lista plana de faixas, na ordem da aula, com o bloco de cada uma."""
     tracks = []
     for bi, block in enumerate(content["blocks"]):
         for track in block["tracks"]:
+            action, subject = track_label(track)
             tracks.append(
                 {
                     "id": track["id"],
                     "title": track["title"],
+                    "action": action,
+                    "subject": subject,
                     "block_id": block["id"],
                     "block_title": block["title"],
                     "block_index": bi,
@@ -130,6 +153,7 @@ def _play(ev: dict, entry: dict, media_url, durations: dict[str, int], state: st
         "duration_ms": durations.get(ev["audio_id"]),
         "text": entry["text"],
         "lang": entry["lang"],
+        "gloss": entry.get("gloss") if entry["lang"] == "en-US" else None,
         "words": word_starts(entry["text"]),
         "gap_after_s": 0.0,
     }
@@ -167,9 +191,12 @@ def track_payload(pkg: Package, track_id: str, media_url) -> dict | None:
         return None
     block, track = found
     durations = audio_durations(pkg.build_dir)
+    action, subject = track_label(track)
     return {
         "id": track["id"],
         "title": track["title"],
+        "action": action,
+        "subject": subject,
         "block_id": block["id"],
         "block_title": block["title"],
         "revision": pkg.revision,
@@ -206,6 +233,8 @@ def immersion_payload(pkg: Package, media_url) -> dict:
             {
                 "id": f"s{n + 1}",
                 "title": f"Frase {n + 1}",
+                "action": "Ouça",
+                "subject": "",
                 "block_id": block["id"],
                 "block_title": block["title"],
                 "events": [ev],

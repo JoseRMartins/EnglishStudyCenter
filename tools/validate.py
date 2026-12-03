@@ -181,9 +181,24 @@ class Semantics:
                         roles.setdefault(ev["audio_id"], set()).add(ev["role"])
         for aid, rs in roles.items():
             entry = self.audio.get(aid)
-            if entry is None or entry["lang"] != "en-US":
+            if entry is None:
+                continue
+            if entry["lang"] != "en-US":
+                if "gloss" in entry:
+                    self.rep.warn(f"audio/{aid}: gloss em áudio {entry['lang']}; gloss é o significado em PT de um clipe em inglês")
                 continue
             sentence = bool(rs & {"model", "answer"})
+            if sentence and not entry.get("gloss", "").strip():
+                self.rep.error(
+                    f"audio/{aid}: clipe {'/'.join(sorted(rs & {'model', 'answer'}))} em inglês sem gloss "
+                    "(significado em PT, obrigatório no Guided Audio)"
+                )
+            forms = joined_forms(entry["text"]) if sentence else None
+            if forms:
+                self.rep.error(
+                    f"audio/{aid}: formas separadas por vírgula no mesmo clipe ({', '.join(forms)}); "
+                    "um item por clipe, cada forma no seu (GUIDED_AUDIO.md, geração, item 4)"
+                )
             if sentence and entry["voice"] != "en_mix":
                 self.rep.warn(
                     f"audio/{aid}: frase EN usada como {'/'.join(sorted(rs & {'model', 'answer'}))} com voz "
@@ -308,6 +323,21 @@ class Semantics:
 
 # ---------------------------------------------------------------------------
 # Regras com disco (draft / ready)
+
+
+FORM_WORD = re.compile(r"^[A-Za-z][A-Za-z'’-]*$")
+
+
+def joined_forms(text: str) -> list[str] | None:
+    """Formas soltas lidas num só clipe ("eat, ate", "remember, remembered.").
+
+    Acusa quando o texto, separado por vírgulas, tem duas ou mais partes e todas
+    são uma palavra só. Frases com vírgula ("Yes, he does.") não entram.
+    """
+    parts = [p.strip().rstrip(".!?;:…").strip() for p in text.split(",")]
+    if len(parts) < 2 or not all(FORM_WORD.match(p) for p in parts):
+        return None
+    return parts
 
 
 def load_ga_instructions(paths: Paths) -> dict[str, dict]:

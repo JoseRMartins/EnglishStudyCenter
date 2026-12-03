@@ -223,3 +223,5 @@ def test_batch_synthesizes_mix_voices_and_review_lists_new_clips(env, tmp_path):
     assert validate(pkg, "ready", env.paths).ok
     html = res.review_html.read_text(encoding="utf-8")
     assert "Clipes novos nesta execução" in html
+    # Significado em PT (gloss) aparece na revisão, junto da frase.
+    assert "significado: “Ela foi ao banco ontem.”" in html

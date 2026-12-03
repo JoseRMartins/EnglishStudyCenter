@@ -23,6 +23,7 @@
     },
     "base": {
       "text": "She went to the bank yesterday.",
+      "gloss": "Ela foi ao banco ontem.",
       "lang": "en-US",
       "voice": "en_mix"
     },
@@ -43,11 +44,13 @@
     },
     "negative_answer": {
       "text": "She didn't go to the bank yesterday.",
+      "gloss": "Ela não foi ao banco ontem.",
       "lang": "en-US",
       "voice": "en_mix"
     },
     "read_past": {
       "text": "I read the news yesterday.",
+      "gloss": "Eu li as notícias ontem.",
       "lang": "en-US",
       "voice": "en_mix",
       "pron": {

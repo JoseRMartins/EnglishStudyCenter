@@ -5,11 +5,76 @@ Etapa 3 (Guided Audio) **implementada** em 02/12/2026; o usuário escolheu o W4,
 
 **Revisão do player e `en_mix` (02/12/2026, feedback do usuário sobre o piloto):** tela de aula refeita (cartão único, estados com cor, progresso segmentado, celebrações, transcrição sincronizada, modo imersão), preset `en_mix` no schema, validador e lote, piloto convertido e 59 clipes regenerados em staging. **Aguardando o usuário** ouvir `staging\_chapters\w4-c07\review-novos.html` e aprovar as capturas; só então publicar (`tools.chapter publish W4 7 --approved`). A versão publicada continua a anterior (build `20261202-191038`, vozes antigas), mas o player novo já vale para ela.
 
+**Padrão 11A-4, gloss e um item por clipe (02/12/2026, decisões do usuário no chat):** aula e Modo imersão no padrão de tela 11A-4 (DESIGN 4.1) com animações de progresso (3.7); campo `gloss` no schema, validador e piloto; formas compostas do piloto separadas em clipes (`remember`/`remembered`, `like`/`liked`) e validador acusando vírgula entre formas. 31 clipes regenerados em staging. **Aguardando o usuário** ouvir `staging\_chapters\w4-c07\review-novos.html` (agora com o significado de cada frase) e aprovar as capturas em `staging\_chapters\w4-c07\capturas-11a4\`; só então publicar. Etapa 4 não iniciada.
+
 ## Capítulos gerados
 | Livro | Capítulo | Data | Pacotes | Clipes | Tempo de síntese | Situação |
 |---|---|---|---|---|---|---|
 | W4 | 7 (Describing People) | 02/12/2026 | Guided Audio `w4-c07-l97-98` (piloto da etapa 3; 99–100 e 101–102 ainda não) | 117 (115 sintetizados, 2 do cache) | 464,5 s no total (síntese 409,7 s, RTF 1,91; pico 703 MB) | review aprovado e publicado em 02/12/2026 (build `20261202-191038`) |
-| W4 | 7 (Describing People) | 02/12/2026 | mesmo pacote, falas EN de modelo/resposta/diálogo em `en_mix` | 117 (59 sintetizados, 58 já prontos) | 213,6 s no total (síntese 184,8 s, RTF 1,75; pico 531 MB) | em staging; `review-novos.html` aguardando o usuário |
+| W4 | 7 (Describing People) | 02/12/2026 | mesmo pacote, falas EN de modelo/resposta/diálogo em `en_mix` | 117 (59 sintetizados, 58 já prontos) | 213,6 s no total (síntese 184,8 s, RTF 1,75; pico 531 MB) | substituído pela linha abaixo (não publicado) |
+| W4 | 7 (Describing People) | 02/12/2026 | mesmo pacote, formas separadas (+2 clipes) e `gloss` | 119 (31 sintetizados, 4 do cache, 84 já prontos) | 86,7 s no total (síntese 68,0 s, RTF 1,32; pico 510 MB) | em staging, `--ready`; `review-novos.html` (35 clipes novos) aguardando o usuário |
+
+## Etapa 3 — padrão de tela 11A-4, gloss e um item por clipe (02/12/2026)
+
+Pedido do usuário: commit dos docs e do mockup feitos no chat; padrão 11A-4 na aula e no Modo imersão; animações de progresso; separar formas no mesmo clipe; campo `gloss`. Etapa 4 não iniciada.
+
+### Commits
+- `c400d3b` Docs: padrão de tela 11A-4, cor de ação, gloss e um item por clipe (DESIGN, GUIDED_AUDIO, CONTENT_FORMAT e `docs/mockups/guided-audio-11A4.png`, só eles).
+- Commit desta entrega: código, testes, exemplo, schema e STATUS.
+
+### Divergências encontradas nos docs (não alterados; decidir)
+1. DESIGN seção 4, "Telas de estudo: um único cartão principal… barra segmentada", e GUIDED_AUDIO "Player" ("cartão único centralizado… barra segmentada") e "Modo imersão" ("mesmo cartão, mesma barra segmentada") contradizem a 4.1/11A-4. Segui a 4.1, como pedido; os trechos antigos precisam ser reescritos no chat.
+2. GUIDED_AUDIO cita o campo `action` da faixa, que não existe no schema nem no CONTENT_FORMAT. O código lê `action` se um dia existir, mas hoje usa o texto antes de ":" no título (título sem ":" vira só ação, ex.: "Passe para a negativa"; "O que você vai aprender", da abertura, sai inteiro em vermelho).
+3. DESIGN 2.6 vem antes da 2.5 (só ordem).
+4. 3.9 pede texto PT em `--muted` (2,9:1, abaixo de AA); o significado (gloss) usa o mesmo tom. Mantido até o usuário decidir (pendência anterior).
+
+### O que mudou
+- **Schema e validador:** `gloss` (texto, 1–300) em `audio`; erro quando clipe `model`/`answer` em inglês não tem `gloss`; aviso para `gloss` em áudio pt-BR; erro para formas separadas por vírgula no mesmo clipe `model`/`answer` (`joined_forms`: duas ou mais partes e todas com uma palavra só, ex.: "eat, ate", "remember, remembered."; frases como "Yes, he does." passam). `gloss` não entra no hash do áudio: preencher significado não regenera clipe. Exemplo `examples/guided_audio.json` com `gloss`.
+- **Gerador:** a geração segue GUIDED_AUDIO itens 4–5 (Claude escreve o pacote; o validador barra o erro). O piloto foi refeito assim: `v_remember` "remember." + `v_remembered` "remembered."; `v_like` "like." + `v_liked` "liked."; cada forma em modelo → pausa → modelo, com o intervalo de 3 s do player entre formas. `gloss` em todas as 65 frases EN de modelo/resposta.
+- **Servidor:** eventos `play` trazem `gloss` (só en-US); faixas trazem `action` e `subject` (`track_label`); imersão usa ação "Ouça"; título "… (Lições 97–98)" vira título + "Lições 97–98" na linha de dados.
+- **Tela (11A-4):** cabeçalho com adesivo, título, "Lições 97–98 · 21 faixas · cerca de 18 min" e interruptor de modo (ativo cheio em Céu); cartão "Blocos da aula" com pílulas "✓ N feitas" (menta), "⏱ faltam N" (manteiga), "de T faixas" e mapa de blocos (concluído menta com ✓, atual com borda e halo Céu, futuros numerados; clique leva à primeira faixa não feita do bloco); palco sem cartão com pontinhos das faixas do bloco ("faixa 2 de 3 do bloco"), pílula de estado, pílula EN/PT, contagem regressiva, frase grande com transcrição sincronizada (palavras futuras clarinhas, atual destacada) e o significado abaixo; player fixo embaixo (sticky) com adesivo na cor do estado, rótulo **ação em vermelho** + "significado", "Faixa 9 de 21 · Bloco 4 de 9", anterior/tocar-pausar grande/próxima/repetir (borda menta), Velocidade (Céu), Resposta (manteiga) e Texto. "Pular pausa" aparece ao lado da pílula só durante "Sua vez". Modo imersão usa a mesma tela: mapa dos blocos com frases, "frase N de M do bloco", "de 65 frases", rótulo "Ouça: “…”", sem chips de Resposta.
+- **Desvio consciente do mockup:** a pílula de estado é pastel com texto escuro e borda forte (no mockup é cheia com texto branco), porque branco sobre Manteiga e sobre Céu em 16 px não passa AA. Ícones do player desenhados em CSS (`clip-path`), sem baixar novos ícones.
+- **Animações (3.7):** números contam até o valor novo em 500 ms (ease-out, passos de 25 ms por `setTimeout`, para chegar ao fim também em aba de fundo) com pulo 1 → 1,15 → 1; linha do mapa cresce com `width 500ms ease-out`; nó que vira concluído faz "pop" 0,8 → 1,15 → 1 e o ✓ se desenha; halo do nó atual e pontinho atual pulsam; ao abrir a página, contadores e linha partem de zero (primeira pintura adiada 60 ms). Faixa concluída: pontinho salta, ✓ e estrelas; bloco concluído: pílula "Bloco concluído". Com `prefers-reduced-motion`: nada se move, números e linha vão direto ao valor.
+- **Revisão de áudio:** cada clipe mostra "significado: “…”" (`tools/audio_batch.py`).
+
+### Testes no navegador (piloto do staging publicado numa pasta temporária do scratchpad, 127.0.0.1:8011, 1280×860, som silenciado por script; `content/` e `data/` intactos)
+| Verificação | Resultado |
+|---|---|
+| Rótulo com gloss | modelo `q_he`: **Troque a palavra na pergunta:** “Como ele é?”; cue `k_she` (sem gloss): só a ação; resposta `a_he`: **Responda:** “Ele tem cabelo curto, cacheado e preto, e barba.”; imersão: **Ouça:** “cabelo ondulado” |
+| Contadores | "✓ 1 feita / ⏱ faltam 20 / de 21 faixas" (singular), imersão "de 65 frases" |
+| Animações com movimento (reduced-motion desligado por script no CSSOM e no `matchMedia`, painel visível) | contagem 21 → 65 em 14 passos em ~500 ms; linha do mapa 0 → 117 px (12,5 % de 932 px) em ~30 quadros com ease-out; nó 1 com `node-pop` e `check-draw`; estrelas e "Bloco concluído" apareceram; halo `halo` e pontinho `dot-pulse` ativos |
+| Animações sem movimento (configuração real deste PC: reduce = true) | contagem 21 → 65 direto; halo, pontinho e pulo com `animation: none`; transição da linha 0 s |
+| Defeito achado e corrigido | duas pinturas seguidas com o mesmo alvo cortavam a contagem (saltava direto ao fim); agora a contagem em curso continua |
+| Rede | só `localhost:8011` |
+| Console | sem erros da aplicação (os erros na lista vinham de um teste meu com iframe, bloqueado pelos cabeçalhos anti-frame da aplicação) |
+| Teclado | modo, nós do mapa, pontinhos, transporte, chips e Texto recebem foco com contorno de 3 px |
+
+Capturas: `staging\_chapters\w4-c07\capturas-11a4\` — `1-ouca.png`, `2-sua-vez.png`, `3-confira.png`, `4-imersao.png`.
+
+### Conferência da seção 7 do DESIGN.md
+1. Rede desligada: fontes, ícones e imagens locais (`vendor.json` conferido pelo doctor); nenhuma URL externa na página (teste).
+2. Requisições só a localhost.
+3. Contraste: `--acao` #D63B3B sobre branco 4,6:1 (texto 18 px negrito); pílulas e contadores escuro-sobre-pastel; texto branco só no botão tocar e no modo ativo (19 px negrito, texto grande sobre Céu 3,3:1). Pendente: PT e gloss em `--muted` (2,9:1).
+4. Teclado completo com foco visível (acima) e atalhos K/Espaço, N, P, R, S, T, I.
+5. Cores: Céu = módulo; menta só em concluído/Confira/repetir; manteiga em Sua vez, faltam e Resposta; pêssego só em erro; vermelho só no verbo da tarefa.
+6. Console sem erros da aplicação.
+7. Capturas entregues ao usuário.
+
+### Comandos
+| Comando | Resultado |
+|---|---|
+| `.\.venv\Scripts\python.exe -m tools.validate staging\guided_audio\w4-c07-l97-98` (antes do gloss) | 65 erros: 63 frases sem gloss e 2 clipes com formas juntas (`v_remember`, `v_like`) |
+| mesmo comando depois do piloto refeito | 0 erros, 0 avisos |
+| `.\.venv\Scripts\python.exe -m tools.chapter audio W4 7 --dry-run --only-new` | 119 clipes: 84 prontos, 4 do cache, 31 a sintetizar, 793 caracteres (estimativa do script ~78 s) |
+| `.\.venv\Scripts\python.exe -m tools.chapter audio W4 7 --only-new` | 31 sintetizados, 4 do cache, 84 prontos, 0 falhas; 86,7 s (síntese 68,0 s, RTF 1,32); pico 510 MB. Além das 4 formas novas, 27 frases mudaram de voz porque os 2 clipes inseridos deslocam a sequência do `en_mix` |
+| `.\.venv\Scripts\python.exe -m tools.validate staging\guided_audio\w4-c07-l97-98 --ready` | 0 erros, 0 avisos |
+| `.\.venv\Scripts\python.exe -m tools.doctor` | 0 falhas, 0 avisos |
+| `.\.venv\Scripts\python.exe -m pytest -q` | primeira rodada: 263 passed, 3 failed em 305 s — os 3 de `test_audio_batch.py` usam `tests/fixtures/etapa2_lote_teste.json`, que não tinha `gloss` (o validador novo barrou). Fixture recebeu `gloss` nas 10 frases; `pytest -q tests/test_audio_batch.py`: 21 passed. Total: **266 passed** (229 anteriores + 37 em `tests/test_ga_11a4.py`) |
+
+### Pendências
+1. **Usuário:** ouvir `staging\_chapters\w4-c07\review-novos.html` (35 clipes novos; cada um com o significado) e aprovar vozes e textos dos `gloss`. Diálogo: `dl_b1` e `dl_a2` (personagens diferentes) saíram as duas em `am_onyx`; decidir se o diálogo fica em `en_mix` ou ganha vozes fixas por personagem.
+2. **Usuário:** aprovar as capturas 11A-4; decidir o tom do texto PT e do gloss (`--muted` 2,9:1 ou `--ink-soft` 6,4:1); reescrever no chat os trechos de DESIGN 4 e GUIDED_AUDIO que ainda falam em cartão único e barra segmentada; dizer se quer o campo `action` no schema.
+3. Depois da aprovação: `.\.venv\Scripts\python.exe -m tools.chapter publish W4 7 --approved`. Até lá a versão publicada (build `20261202-191038`) roda no player novo sem `gloss`: o rótulo mostra ação + assunto da faixa e não há significado abaixo da frase.
 
 ## Etapa 3 — revisão do player e preset `en_mix` (02/12/2026)
 

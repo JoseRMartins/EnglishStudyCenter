@@ -92,11 +92,10 @@ def test_word_starts_are_proportional_and_ordered():
 def test_lesson_page_renders_player_without_answers(client, published):
     html = client.get("/m/guided_audio/fixture-past").get_data(as_text=True)
     assert 'id="ga-player"' in html and 'class="theme-guided_audio"' in html
-    # Tela de estudo (DESIGN.md seção 4): um cartão, sem painéis de objetivos nem roteiro.
-    assert html.count('class="study-card') == 1
+    # Tela de estudo 11A-4 (DESIGN.md 4.1): sem painéis de objetivos nem roteiro; mapa e pontinhos vêm do JS.
+    assert html.count('class="press blocks-card"') == 1 and html.count('class="press player-bar"') == 1
     assert "Roteiro da aula" not in html and "Objetivos" not in html
-    assert html.count('class="seg"') == 4 and html.count('class="seg-group"') == 2
-    assert "0 de 4 faixas · faltam 4" in html
+    assert 'id="ga-map"' in html and 'id="ga-dots"' in html
     assert 'id="ga-mode-immersion"' in html and "Modo imersão" in html
     assert 'id="ga-transcript-toggle" aria-keyshortcuts="T" checked' in html  # transcrição ligada por padrão
     assert 'src="/static/js/guided_audio.js"' in html
@@ -123,7 +122,7 @@ def test_item_returns_track_with_urls_durations_and_auto_pauses(client, publishe
         "type": "play", "role": "cue", "state": "listen", "audio_id": "pt_cue",
         "url": "/media/guided_audio/fixture-past/audio/pt_cue.mp3",
         "duration_ms": ev[1]["duration_ms"], "text": "Ela foi ao banco ontem.", "lang": "pt-BR",
-        "words": word_starts("Ela foi ao banco ontem."), "gap_after_s": 0.0,
+        "gloss": None, "words": word_starts("Ela foi ao banco ontem."), "gap_after_s": 0.0,
     }
     assert 500 <= ev[1]["duration_ms"] <= 800  # tom de 0,6 s do fixture
     # pausa auto antes de um answer de ~0,6 s → mínimo de 4 s
@@ -180,6 +179,8 @@ def test_completed_flag_is_shown(client, published):
 
 def test_player_js_is_local_and_has_single_audio_element():
     js = (ROOT / "app" / "static" / "js" / "guided_audio.js").read_text(encoding="utf-8")
+    # O namespace SVG é um identificador, não um endereço: nenhuma requisição sai dele.
+    js = js.replace("'http://www.w3.org/2000/svg'", "SVG_NS")
     assert "http" not in js and "speechSynthesis" not in js and "getUserMedia" not in js
     assert js.count("new Audio(") == 1
     for state in ("idle", "playing", "waiting", "gap", "paused", "done", "error"):

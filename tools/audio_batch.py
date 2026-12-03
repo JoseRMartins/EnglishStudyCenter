@@ -685,6 +685,8 @@ def _clip_html(c: Clip, base: Path) -> str:
         local = datetime.fromisoformat(c.created).astimezone()
         details.append(f"gerado em {local.strftime('%d/%m/%Y %H:%M')}")
     extra = ""
+    gloss = c.entry.get("gloss")
+    gloss = f"<p class=gloss lang=pt-BR>significado: “{e(gloss)}”</p>" if gloss else ""
     if pron:
         forced = ", ".join(f"{e(k)} → /{e(v)}/" for k, v in pron.items())
         extra += f"<p class=pron>pron: {forced} ({c.pron_replacements} troca(s))</p>"
@@ -697,7 +699,7 @@ def _clip_html(c: Clip, base: Path) -> str:
     if c.suspect:
         extra += f"<p class=sus>suspeito: {e('; '.join(c.suspect))}</p>"
     return (
-        f"<li><p class=text lang={e(c.entry['lang'])}>{e(c.text)}</p>"
+        f"<li><p class=text lang={e(c.entry['lang'])}>{e(c.text)}</p>{gloss}"
         f"<p class=meta>{' · '.join(details)}</p>{extra}"
         f"<audio controls preload=none src=\"{e(rel)}\"></audio></li>"
     )
@@ -784,7 +786,7 @@ REVIEW_CSS = """
 body{font-family:"Segoe UI",system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#1d1f24;background:#f6f4ef;line-height:1.45}
 h1{margin:0 0 .3rem}h2{margin:2rem 0 .6rem;font-size:1.2rem}.n,.meta,.stats,.lead{color:#5b606b}
 ul{list-style:none;padding:0}li{background:#fff;border:1px solid #dcd8cf;border-radius:10px;padding:.8rem 1rem;margin:.6rem 0}
-.text{font-size:1.1rem;margin:0 0 .3rem}.meta{font-size:.85rem;margin:0 0 .4rem}.ph,.pron{font-size:.85rem;margin:.2rem 0}
+.text{font-size:1.1rem;margin:0 0 .3rem}.meta{font-size:.85rem;margin:0 0 .4rem}.ph,.pron{font-size:.85rem;margin:.2rem 0}.gloss{font-size:.95rem;margin:0 0 .3rem;color:#625B78}
 .sus{color:#8a3b00;font-weight:600;margin:.2rem 0}.fail{background:#fde8e4;border-radius:10px;padding:.5rem 1rem}
 audio{width:100%;margin-top:.3rem}code{background:#ece8df;padding:0 .3rem;border-radius:4px}.none{color:#5b606b}
 summary{cursor:pointer;font-weight:600;margin-top:2rem}.ipa{font-size:.8rem;color:#5b606b}.ipa summary{font-weight:400;margin:0}
