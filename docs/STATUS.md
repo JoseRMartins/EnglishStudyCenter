@@ -5,14 +5,14 @@ Etapa 3 (Guided Audio) **implementada** em 02/12/2026; o usuário escolheu o W4,
 
 **Revisão do player e `en_mix` (02/12/2026, feedback do usuário sobre o piloto):** tela de aula refeita (cartão único, estados com cor, progresso segmentado, celebrações, transcrição sincronizada, modo imersão), preset `en_mix` no schema, validador e lote, piloto convertido e 59 clipes regenerados em staging. **Aguardando o usuário** ouvir `staging\_chapters\w4-c07\review-novos.html` e aprovar as capturas; só então publicar (`tools.chapter publish W4 7 --approved`). A versão publicada continua a anterior (build `20261202-191038`, vozes antigas), mas o player novo já vale para ela.
 
-**Padrão 11A-4, gloss e um item por clipe (02/12/2026, decisões do usuário no chat):** aula e Modo imersão no padrão de tela 11A-4 (DESIGN 4.1) com animações de progresso (3.7); campo `gloss` no schema, validador e piloto; formas compostas do piloto separadas em clipes (`remember`/`remembered`, `like`/`liked`) e validador acusando vírgula entre formas. 31 clipes regenerados em staging. **Aguardando o usuário** ouvir `staging\_chapters\w4-c07\review-novos.html` (agora com o significado de cada frase) e aprovar as capturas em `staging\_chapters\w4-c07\capturas-11a4\`; só então publicar. Etapa 4 não iniciada.
+**Padrão 11A-4, gloss e um item por clipe (02/12/2026, decisões do usuário no chat):** aula e Modo imersão no padrão de tela 11A-4 (DESIGN 4.1) com animações de progresso (3.7); campo `gloss` no schema, validador e piloto; formas compostas do piloto separadas em clipes (`remember`/`remembered`, `like`/`liked`) e validador acusando vírgula entre formas. 31 clipes regenerados. Review e capturas **aprovados pelo usuário** em 02/12/2026 ("tudo aprovado") e piloto **publicado** como revision 2 (build `20261203-014202`). O progresso salvo da revision 1 não passa para a 2: a aula recomeça do início. Etapa 4 não iniciada.
 
 ## Capítulos gerados
 | Livro | Capítulo | Data | Pacotes | Clipes | Tempo de síntese | Situação |
 |---|---|---|---|---|---|---|
 | W4 | 7 (Describing People) | 02/12/2026 | Guided Audio `w4-c07-l97-98` (piloto da etapa 3; 99–100 e 101–102 ainda não) | 117 (115 sintetizados, 2 do cache) | 464,5 s no total (síntese 409,7 s, RTF 1,91; pico 703 MB) | review aprovado e publicado em 02/12/2026 (build `20261202-191038`) |
 | W4 | 7 (Describing People) | 02/12/2026 | mesmo pacote, falas EN de modelo/resposta/diálogo em `en_mix` | 117 (59 sintetizados, 58 já prontos) | 213,6 s no total (síntese 184,8 s, RTF 1,75; pico 531 MB) | substituído pela linha abaixo (não publicado) |
-| W4 | 7 (Describing People) | 02/12/2026 | mesmo pacote, formas separadas (+2 clipes) e `gloss` | 119 (31 sintetizados, 4 do cache, 84 já prontos) | 86,7 s no total (síntese 68,0 s, RTF 1,32; pico 510 MB) | em staging, `--ready`; `review-novos.html` (35 clipes novos) aguardando o usuário |
+| W4 | 7 (Describing People) | 02/12/2026 | mesmo pacote, formas separadas (+2 clipes) e `gloss` | 119 (31 sintetizados, 4 do cache, 84 já prontos) | 86,7 s no total (síntese 68,0 s, RTF 1,32; pico 510 MB) | review aprovado; publicado em 02/12/2026 como revision 2 (build `20261203-014202`) |
 
 ## Etapa 3 — padrão de tela 11A-4, gloss e um item por clipe (02/12/2026)
 
@@ -71,10 +71,19 @@ Capturas: `staging\_chapters\w4-c07\capturas-11a4\` — `1-ouca.png`, `2-sua-vez
 | `.\.venv\Scripts\python.exe -m tools.doctor` | 0 falhas, 0 avisos |
 | `.\.venv\Scripts\python.exe -m pytest -q` | primeira rodada: 263 passed, 3 failed em 305 s — os 3 de `test_audio_batch.py` usam `tests/fixtures/etapa2_lote_teste.json`, que não tinha `gloss` (o validador novo barrou). Fixture recebeu `gloss` nas 10 frases; `pytest -q tests/test_audio_batch.py`: 21 passed. Total: **266 passed** (229 anteriores + 37 em `tests/test_ga_11a4.py`) |
 
+### Publicação (02/12/2026)
+O usuário aprovou review e capturas ("Ok, tudo aprovado. Suba tudo."), mantendo como estão o diálogo em `en_mix` e o texto PT/gloss em `--muted`.
+
+| Comando | Resultado |
+|---|---|
+| `.\.venv\Scripts\python.exe -m tools.chapter publish W4 7 --approved` | recusado: o conteúdo mudou e `revision` continuava 1 (proteção do publish) |
+| `revision` 1 → 2 em `staging\guided_audio\w4-c07-l97-98\content.json`; `tools.validate … --ready` | 0 erros, 0 avisos |
+| mesmo publish | `[OK]` build `20261203-014202`, `current.json` com revision 2; build anterior mantido em `builds/` |
+| conferência com o `content/` real e banco temporário (test client) | página 200; `t_verbs_repeat`: remember. → pausa 4 s → remember. → 3 s → remembered. …, cada play com `gloss`; MP3 200 `audio/mpeg`; imersão com 65 frases |
+
 ### Pendências
-1. **Usuário:** ouvir `staging\_chapters\w4-c07\review-novos.html` (35 clipes novos; cada um com o significado) e aprovar vozes e textos dos `gloss`. Diálogo: `dl_b1` e `dl_a2` (personagens diferentes) saíram as duas em `am_onyx`; decidir se o diálogo fica em `en_mix` ou ganha vozes fixas por personagem.
-2. **Usuário:** aprovar as capturas 11A-4; decidir o tom do texto PT e do gloss (`--muted` 2,9:1 ou `--ink-soft` 6,4:1); reescrever no chat os trechos de DESIGN 4 e GUIDED_AUDIO que ainda falam em cartão único e barra segmentada; dizer se quer o campo `action` no schema.
-3. Depois da aprovação: `.\.venv\Scripts\python.exe -m tools.chapter publish W4 7 --approved`. Até lá a versão publicada (build `20261202-191038`) roda no player novo sem `gloss`: o rótulo mostra ação + assunto da faixa e não há significado abaixo da frase.
+1. Velocidade da fala: o usuário notou as frases rápidas. Medido na versão anterior: intervalos de 3 s e pausas de 4–7 s corretos, mas a fala em si tem mediana de ~250 palavras/min com síntese a 1.0 (AUDIO.md). Em aberto: usar Velocidade 0,75× no player ou sintetizar mais devagar (muda a regra do AUDIO.md e refaz os clipes).
+2. Docs (chat): reescrever os trechos de DESIGN 4 e GUIDED_AUDIO que ainda falam em cartão único e barra segmentada; decidir sobre o campo `action` no schema.
 
 ## Etapa 3 — revisão do player e preset `en_mix` (02/12/2026)
 
