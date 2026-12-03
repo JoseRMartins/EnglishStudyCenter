@@ -20,7 +20,7 @@ Os quatro schemas em `schemas/` são normativos (Draft 2020-12). Os exemplos em 
 
 | Módulo | Estrutura específica |
 |---|---|
-| Guided Audio | `objectives[]`, `blocks[]` → `tracks[]` → `events[]`: play (`audio_id`, `role`), pause (`seconds`: número ou `"auto"`). |
+| Guided Audio | `objectives[]`, `blocks[]` → `tracks[]` (`id`, `title`, `action?`, `events`) → `events[]`: play (`audio_id`, `role`), pause (`seconds`: número ou `"auto"`). `action` opcional: o verbo da tarefa mostrado em vermelho no rótulo do player ("Ouça e repita"); sem ele, vale o texto antes de ":" no título. |
 | Interactive Practice | `objectives[]`, `sections[]` → `exercises[]`. |
 | Flashcards | `cards[]`: `id`, `en`, `pt`, `audio_en`, `audio_pt`, `tags[]`. |
 | Grammar Lab | `topic` (`id`, `code` da grade, `order`, `name`, `subtopics[]`), `reference` opcional (`rule` + `examples` e/ou `doc_url`), `sections[]` → `exercises[]`. |

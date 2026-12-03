@@ -49,7 +49,7 @@ def test_player_config_matches_documented_values():
     cfg = json.loads((ROOT / "config" / "guided_audio_player.json").read_text(encoding="utf-8"))
     assert cfg["auto_pause"] == {"factor": 2.0, "extra_s": 2.0, "min_s": 4.0, "max_s": 20.0}
     g = cfg["gaps"]
-    assert (g["between_english_s"], g["after_instruction_s"], g["after_answer_before_cue_s"]) == (3.0, 1.5, 1.5)
+    assert (g["between_english_s"], g["after_instruction_s"], g["after_item_s"]) == (3.0, 1.5, 3.0)
     assert cfg["immersion"]["between_sentences_s"] == 3.0
 
 
@@ -62,8 +62,9 @@ def test_player_config_matches_documented_values():
         (("instruction", "pt-BR"), ("cue", "pt-BR"), False, 1.5),   # depois de uma instrução
         (("instruction", "en-US"), ("model", "en-US"), False, 3.0),  # instrução EN + frase EN: vale o maior
         (("model", "en-US"), ("model", "en-US"), False, 3.0),        # duas frases em inglês
-        (("answer", "en-US"), ("cue", "pt-BR"), False, 1.5),         # resposta-modelo → próximo cue
-        (("model", "en-US"), ("cue", "pt-BR"), True, 1.5),           # modelo de conferência → cue
+        (("answer", "en-US"), ("cue", "pt-BR"), False, 3.0),         # item → próximo item: 3 s em qualquer idioma
+        (("model", "en-US"), ("cue", "pt-BR"), True, 3.0),           # modelo de conferência → cue
+        (("answer", "en-US"), ("instruction", "pt-BR"), False, 3.0), # último item → instrução final
         (("answer", "en-US"), ("cue", "en-US"), False, 3.0),         # cue em inglês: 3 s entre frases EN
         (("cue", "pt-BR"), ("model", "en-US"), False, 1.0),          # demais casos: nunca colado
     ],
@@ -127,8 +128,8 @@ def test_item_returns_track_with_urls_durations_and_auto_pauses(client, publishe
     assert 500 <= ev[1]["duration_ms"] <= 800  # tom de 0,6 s do fixture
     # pausa auto antes de um answer de ~0,6 s → mínimo de 4 s
     assert ev[2] == {"type": "pause", "seconds": 4.0, "auto": True}
-    # intervalos: instrução → cue 1,5 s; resposta → cue 1,5 s; antes de pausa e no fim, nenhum
-    assert [e.get("gap_after_s") for e in ev] == [1.5, 0.0, None, 1.5, 0.0, None, 0.0]
+    # intervalos: instrução → cue 1,5 s; resposta → cue 3 s; antes de pausa e no fim, nenhum
+    assert [e.get("gap_after_s") for e in ev] == [1.5, 0.0, None, 3.0, 0.0, None, 0.0]
     # estados: resposta = Confira (menta); instrução e cue = Ouça
     assert [e.get("state") for e in ev] == ["listen", "listen", None, "check", "listen", None, "check"]
     repeat = client.get("/api/m/guided_audio/fixture-past/items/t_repeat").json["events"]

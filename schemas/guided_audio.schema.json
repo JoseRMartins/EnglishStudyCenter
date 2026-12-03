@@ -67,6 +67,11 @@
                   "minLength": 1,
                   "maxLength": 300
                 },
+                "action": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
                 "events": {
                   "type": "array",
                   "items": {

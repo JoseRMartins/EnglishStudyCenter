@@ -8,9 +8,10 @@ config/guided_audio_player.json):
 - pausa `"auto"` = duração do próximo clipe `answer`/`model` × 2 + 2 s,
   limitada a 4–20 s;
 - intervalo mínimo depois de cada clipe que é seguido de outro clipe
-  (`gap_after_s`): 3 s entre duas falas em inglês, 1,5 s depois de uma
-  instrução, 1,5 s depois da resposta-modelo antes do próximo cue; vale o
-  maior dos mínimos que se aplicam, e 1 s nos demais casos;
+  (`gap_after_s`): 3 s entre um item e o próximo (depois de todo modelo ou
+  resposta, em qualquer idioma, e entre duas falas em inglês), 1,5 s depois
+  de uma instrução; vale o maior dos mínimos que se aplicam, e 1 s nos
+  demais casos;
 - estado visual de cada clipe (`state`): `check` (✅ Confira) para `answer` e
   para o modelo que vem logo depois de uma pausa; `listen` (🎧 Ouça) no resto;
 - palavras com o início estimado (`words`), proporcional aos caracteres, para
@@ -75,8 +76,9 @@ def gap_seconds(prev_role: str, prev_lang: str, next_role: str, next_lang: str, 
         options.append(g["after_instruction_s"])
     if prev_lang == "en-US" and next_lang == "en-US":
         options.append(g["between_english_s"])
-    if (prev_role == "answer" or prev_is_check) and next_role == "cue":
-        options.append(g["after_answer_before_cue_s"])
+    if prev_role in SENTENCE_ROLES or prev_is_check:
+        # Fim de um item (frase, verbo, palavra): 3 s antes do próximo, seja cue, modelo ou instrução.
+        options.append(g["after_item_s"])
     return float(max(options))
 
 

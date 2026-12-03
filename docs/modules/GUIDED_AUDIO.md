@@ -15,10 +15,10 @@ Professor particular que conduz uma aula apenas pelo som. Base: Catch Up Session
 
 ## Player
 
-Visual: `docs/DESIGN.md` (tela de estudo com cartão único centralizado, estados 3.9, progresso e celebrações 3.7). Sem cartões de objetivos nem de roteiro; a navegação entre faixas é pela barra segmentada.
+Visual: `docs/DESIGN.md` (padrão de tela de estudo 11A-4, seção 4.1; estados 3.9; mapa de blocos, contadores, animações e celebrações 3.7). Sem cartões de objetivos nem de roteiro; a navegação entre faixas é pelo mapa de blocos (cada nó leva à primeira faixa não feita do bloco) e pelos pontinhos das faixas do bloco atual.
 
 - Uma faixa = sequência de eventos `play` e `pause`. `role` distingue `instruction`, `model`, `cue`, `answer`. O aluno ouve o estímulo, fala durante a pausa e escuta o modelo correto. Nenhuma avaliação de voz.
-- **Intervalos mínimos entre clipes**, além das pausas de resposta: 3 s entre duas frases em inglês; 1,5 s depois de uma instrução; 1,5 s depois da resposta-modelo antes do próximo cue. Valores em config, multiplicados pelo controle "Tempo para responder" (1×/2×/3×). Frases coladas uma na outra são defeito.
+- **Intervalos mínimos entre clipes**, além das pausas de resposta: **3 s entre um item e o próximo** (frase, verbo ou palavra: depois de todo modelo ou resposta, seja o próximo clipe cue, modelo ou instrução, em qualquer idioma; e entre duas falas em inglês); 1,5 s depois de uma instrução. Ex.: frase x + 3 s + frase y; verbo x + 3 s + verbo y. Decisão do usuário em 02/12/2026 (antes, 1,5 s entre a resposta e o próximo cue em PT). Valores em config, multiplicados pelo controle "Tempo para responder" (1×/2×/3×). Frases coladas uma na outra são defeito.
 - **Pausa de resposta `seconds: "auto"`:** pausa = duração do próximo clipe `answer` ou `model` × 2 + 2 s, limitada a 4–20 s, antes do multiplicador do aluno (a fórmula anterior, × 1,5 + 1,5 s, foi considerada curta pelo usuário). Número fixo só quando a tarefa exigir. Velocidade do áudio e duração da pausa são controles independentes. A pausa mostra contagem regressiva visual (estado "Sua vez", DESIGN 3.9).
 - **Transcrição sincronizada:** o texto de cada clipe aparece só quando ele começa a tocar, revelado palavra por palavra em sincronia com o áudio (estimativa proporcional aos caracteres sobre a duração do clipe, porque o Kokoro não fornece tempo por palavra). A palavra falada fica destacada. Ao terminar o clipe, o texto completo fica até o próximo clipe. Durante a pausa de um cue em PT aparece só o cue; a resposta em inglês só aparece quando o áudio dela tocar. A opção "Mostrar transcrição" desliga tudo para estudo só de ouvido; o padrão é ligada.
 - Controles: iniciar por clique; autoplay de eventos; anterior/próxima faixa; repetir faixa; pular pausa; pausar/retomar; velocidade 0,75×/1×/1,25×; tempo para responder 1×/2×/3×; atalhos de teclado.
@@ -27,11 +27,11 @@ Visual: `docs/DESIGN.md` (tela de estudo com cartão único centralizado, estado
 
 ## Rótulo da faixa (player, canto esquerdo)
 
-Formato: **ação em vermelho negrito** (`--acao`, DESIGN 2.6) + significado em PT do item que está tocando, entre aspas. Ex.: **Ouça e repita:** "Como ele é?". Na linha de baixo, "Faixa 9 de 21 · Bloco 4 de 9". A ação vem do campo `action` da faixa (ou, se ausente, do texto antes de ":" no título da faixa); o significado vem do `gloss` do clipe atual. Sem `gloss`, mostrar o assunto da faixa.
+Formato: **ação em vermelho negrito** (`--acao`, DESIGN 2.6) + significado em PT do item que está tocando, entre aspas. Ex.: **Ouça e repita:** "Como ele é?". Na linha de baixo, "Faixa 9 de 21 · Bloco 4 de 9". A ação vem do campo opcional `action` da faixa (schema e CONTENT_FORMAT; se ausente, do texto antes de ":" no título da faixa; título sem ":" vira só ação); o significado vem do `gloss` do clipe atual. Sem `gloss`, mostrar o assunto da faixa.
 
 ## Modo imersão
 
-Botão "🎧 Modo imersão" na página da aula. Toca em sequência todas as frases em inglês da aula, sem instruções em português e sem pausas de resposta, com 3 s de silêncio entre frases, nas vozes do `en_mix`. Reutiliza os MP3 da aula (nenhuma síntese nova). Mesmo cartão, mesma transcrição sincronizada, mesma barra segmentada (um segmento por frase). Origem: prompt de imersão do usuário — ouvir inglês com várias vozes masculinas sem padrão previsível de troca.
+Botão "🎧 Modo imersão" na página da aula. Toca em sequência todas as frases em inglês da aula, sem instruções em português e sem pausas de resposta, com 3 s de silêncio entre frases, nas vozes do `en_mix`. Reutiliza os MP3 da aula (nenhuma síntese nova). Mesma tela 11A-4 e mesma transcrição sincronizada: o mapa mostra os blocos da aula, os pontinhos são as frases do bloco atual ("frase 2 de 11 do bloco"), os contadores contam frases ("de 65 frases") e o rótulo é **Ouça:** + significado; sem os chips de Resposta. Origem: prompt de imersão do usuário — ouvir inglês com várias vozes masculinas sem padrão previsível de troca.
 
 ## Aceite
 

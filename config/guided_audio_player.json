@@ -10,7 +10,7 @@
   "gaps": {
     "between_english_s": 3.0,
     "after_instruction_s": 1.5,
-    "after_answer_before_cue_s": 1.5,
+    "after_item_s": 3.0,
     "default_s": 1.0,
     "between_tracks_s": 2.0
   },

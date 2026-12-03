@@ -81,9 +81,19 @@ O usuário aprovou review e capturas ("Ok, tudo aprovado. Suba tudo."), mantendo
 | mesmo publish | `[OK]` build `20261203-014202`, `current.json` com revision 2; build anterior mantido em `builds/` |
 | conferência com o `content/` real e banco temporário (test client) | página 200; `t_verbs_repeat`: remember. → pausa 4 s → remember. → 3 s → remembered. …, cada play com `gloss`; MP3 200 `audio/mpeg`; imersão com 65 frases |
 
-### Pendências
-1. Velocidade da fala: o usuário notou as frases rápidas. Medido na versão anterior: intervalos de 3 s e pausas de 4–7 s corretos, mas a fala em si tem mediana de ~250 palavras/min com síntese a 1.0 (AUDIO.md). Em aberto: usar Velocidade 0,75× no player ou sintetizar mais devagar (muda a regra do AUDIO.md e refaz os clipes).
-2. Docs (chat): reescrever os trechos de DESIGN 4 e GUIDED_AUDIO que ainda falam em cartão único e barra segmentada; decidir sobre o campo `action` no schema.
+### Pendências resolvidas (03/12/2026)
+1. **Espaçamento entre itens** (o usuário esclareceu: não é a velocidade da voz, que fica em 1.0, e sim o espaço entre um item e o próximo, "frase x + 3 s + frase y; verbo x + 3 s + verbo y"). Na aula publicada, 22 passagens resposta → cue em PT tinham 1,5 s e a resposta → "Muito bem!" final tinha 1 s. Regra nova: 3 s depois de todo modelo ou resposta, seja qual for o clipe seguinte (`config/guided_audio_player.json`: `after_answer_before_cue_s` 1,5 → `after_item_s` 3,0; `gap_seconds`; GUIDED_AUDIO "Intervalos mínimos"). Só instrução → primeiro item continua em 1,5 s. Vale na hora para a aula publicada (config do player, sem republicar nem refazer áudio). Medido no build `20261203-014202`: todas as 76 passagens item → item agora com 3,0 s.
+2. **Docs alinhados ao 11A-4:** DESIGN seção 4 ("Telas de estudo" aponta para a 4.1), GUIDED_AUDIO "Player" (mapa de blocos e pontinhos em vez de barra segmentada) e "Modo imersão" (mesma tela 11A-4); DESIGN 2.5 voltou para antes da 2.6.
+3. **Campo `action`:** decidido pelo Claude (o usuário deixou a escolha): opcional na faixa, no `schemas/guided_audio.schema.json` (1–60 caracteres) e no CONTENT_FORMAT; sem ele, vale o texto antes de ":" no título. O piloto publicado não foi alterado (mudar o conteúdo exigiria nova revision e zeraria o progresso salvo).
+
+| Comando (03/12/2026) | Resultado |
+|---|---|
+| `.\.venv\Scripts\python.exe -m tools.doctor` | 0 falhas, 0 avisos |
+| `.\.venv\Scripts\python.exe -m pytest -q` | 266 passed, 3 errors (erros de preparação/encerramento de fixture em `test_guided_audio.py`; a rodada durou 11 h 46 min porque o PC dormiu no meio) |
+| `.\.venv\Scripts\python.exe -m pytest -q tests\test_guided_audio.py tests\test_ga_11a4.py` | 82 passed em 84 s (inclui os 3 que deram erro e os 2 testes novos: `action` opcional e 3 s depois de todo item) |
+
+### Pendência
+- `git push origin main` depende do login do usuário no GitHub (a janela de credenciais foi fechada na tentativa de 02/12/2026).
 
 ## Etapa 3 — revisão do player e preset `en_mix` (02/12/2026)
 

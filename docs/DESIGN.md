@@ -68,6 +68,12 @@ A cor identifica o módulo em todas as telas dele: cartão da home, cabeçalho d
 
 **Menta e Pêssego ficam reservadas** e nunca são cor de módulo: menta = **concluído e certo** (blocos feitos, contador de feitas, resposta correta); pêssego = erro e aviso.
 
+### 2.5 Regras de contraste
+
+- Sobre pastel, texto no tom escuro da mesma cor. Texto branco só sobre cor forte.
+- Cor nunca é o único sinal: todo estado tem ícone ou emoji e texto ("✓ Correto", "✗ Tente de novo").
+- Foco visível em todo elemento interativo: contorno de 3 px na cor forte do módulo (ou `--ink` na home), afastado 3 px.
+
 ### 2.6 Cor de ação (o que fazer agora)
 
 | Token | Valor | Uso |
@@ -75,12 +81,6 @@ A cor identifica o módulo em todas as telas dele: cartão da home, cabeçalho d
 | `--acao` | `#D63B3B` (vermelho) | Só o verbo da tarefa atual, em negrito: "Ouça e repita:", "Diga em inglês:", "Transforme:". Nada mais usa esse vermelho. |
 
 Pedido do usuário (02/12/2026): a instrução precisa saltar aos olhos. O vermelho não colide com erro, porque erro é pêssego (laranja).
-
-### 2.5 Regras de contraste
-
-- Sobre pastel, texto no tom escuro da mesma cor. Texto branco só sobre cor forte.
-- Cor nunca é o único sinal: todo estado tem ícone ou emoji e texto ("✓ Correto", "✗ Tente de novo").
-- Foco visível em todo elemento interativo: contorno de 3 px na cor forte do módulo (ou `--ink` na home), afastado 3 px.
 
 ## 3. Componentes
 
@@ -169,7 +169,7 @@ Toda página usa `base.html` com três regiões:
 2. **Cabeçalho** (altura 64 px, fundo branco, borda inferior `--line`): título `English Study Center` em Fredoka 22 px 700, cor `--ink`. Nada mais por enquanto.
 3. **Área principal**: fundo `--bg-soft`, conteúdo centralizado com largura máxima de 1120 px e margem de 32 px.
 
-**Telas de estudo** (aula, exercício, cartão): um único cartão principal, centralizado (largura máxima ~760 px), com o conteúdo centralizado dentro dele: contexto (bloco), título do item, estado (3.9), texto, controles e progresso (3.7). Sem painéis laterais de objetivos ou roteiro: a navegação é pela barra segmentada.
+**Telas de estudo** (aula, exercício, cartão): seguem o padrão 11A-4 (seção 4.1): cabeçalho da aula, cartão de progresso, palco sem cartão e player ou controles fixos embaixo, na largura da área principal. Sem painéis laterais de objetivos ou roteiro: a navegação é pelo mapa de blocos (ou pela barra segmentada, em sessões sem blocos, 3.7).
 
 Barra lateral e cabeçalho ficam fixos ao rolar. Uso só no PC: projetar para 1280–1920 px de largura; abaixo de 900 px os cartões viram uma coluna.
 

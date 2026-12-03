@@ -237,3 +237,21 @@ def test_no_inline_styles_and_local_assets_only(client, published):
     html = client.get("/m/guided_audio/fixture-past").get_data(as_text=True)
     assert "style=" not in html
     assert not re.search(r'(src|href)="https?://', html)
+
+
+def test_schema_accepts_optional_track_action_and_label_uses_it(client, env):
+    doc = env.package_doc(package_id="fixture-action")
+    doc["blocks"][0]["tracks"][0]["action"] = "Ouça"
+    pkg = env.staging(doc)
+    assert validate(pkg, "draft", env.paths).ok
+    publish(pkg, env.content_dir, env.paths)
+    html = client.get("/m/guided_audio/fixture-action").get_data(as_text=True)
+    first = player_data(html)["tracks"][0]
+    assert first["action"] == "Ouça" and first["subject"] == doc["blocks"][0]["tracks"][0]["title"]
+
+
+def test_every_item_is_followed_by_three_seconds():
+    # Frase x + 3 s + frase y, em qualquer idioma do clipe seguinte (decisão do usuário, 02/12/2026).
+    for nxt in (("cue", "pt-BR"), ("cue", "en-US"), ("model", "en-US"), ("instruction", "pt-BR")):
+        assert ga.gap_seconds("answer", "en-US", nxt[0], nxt[1], False) == 3.0
+        assert ga.gap_seconds("model", "en-US", nxt[0], nxt[1], False) == 3.0
